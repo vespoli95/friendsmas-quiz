@@ -1,0 +1,738 @@
+{
+  "title": "Friendsmas Trivia",
+  "subtitle": "Five realms, four choices, one holiday champion",
+  "categories": [
+    {
+      "id": "padel",
+      "name": "Padel",
+      "icon": "🎾",
+      "tagline": "Glass walls, bandejas & court craft"
+    },
+    {
+      "id": "lol",
+      "name": "League of Legends",
+      "icon": "⚔️",
+      "tagline": "Summoner's Rift, champs & Worlds lore"
+    },
+    {
+      "id": "mtg",
+      "name": "Magic: The Gathering",
+      "icon": "🧙",
+      "tagline": "Mana curves, stacks & mythic cards"
+    },
+    {
+      "id": "lotr",
+      "name": "Lord of the Rings",
+      "icon": "💍",
+      "tagline": "Middle-earth quests, blades & riddles"
+    },
+    {
+      "id": "friends-lore",
+      "name": "Friends Lore",
+      "icon": "🎄",
+      "tagline": "Inside jokes & Friendsmas legends (editable!)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "padel-1",
+      "category_id": "padel",
+      "prompt": "How does point scoring work inside a standard game of Padel?",
+      "choices": [
+        "Same as tennis: 15, 30, 40, game",
+        "Rally scoring to 11 points, win by 2",
+        "Rally scoring to 21 points like badminton",
+        "First to 5 points with alternating serves"
+      ],
+      "correct_index": 0,
+      "difficulty": 1,
+      "explanation": "Padel borrows tennis scoring (15-30-40-game), with many social and tour matches using a Golden Point at 40-40."
+    },
+    {
+      "id": "padel-2",
+      "category_id": "padel",
+      "prompt": "What is the name of the signature defensive overhead slice shot in padel, literally meaning 'tray' in Spanish?",
+      "choices": [
+        "Chiquita",
+        "Bandeja",
+        "Bajada",
+        "Globo"
+      ],
+      "correct_index": 1,
+      "difficulty": 2,
+      "explanation": "The Bandeja keeps you at the net after a lob without giving opponents an easy counter off the back glass."
+    },
+    {
+      "id": "padel-3",
+      "category_id": "padel",
+      "prompt": "Which serving technique is strictly required on every legal padel serve?",
+      "choices": [
+        "Overhead serve tossed above the shoulder",
+        "Underhand hit after one bounce at or below waist height",
+        "Direct volley serve without letting the ball bounce",
+        "Bouncing the ball off your own back glass first"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "Padel serves must be struck underhand at or below waist level after bouncing once behind the service line."
+    },
+    {
+      "id": "padel-4",
+      "category_id": "padel",
+      "prompt": "In padel tactics, what is a 'Chiquita'?",
+      "choices": [
+        "A soft, low ball played slowly to the feet of opponents at the net",
+        "A smash that bounces out of the court over the 3-meter side fence",
+        "A high defensive lob hit off the back glass",
+        "A serve aimed directly at the side glass corner"
+      ],
+      "correct_index": 0,
+      "difficulty": 4,
+      "explanation": "A crisp Chiquita forces net players to volley upwards from below net height, helping you reclaim the net."
+    },
+    {
+      "id": "padel-5",
+      "category_id": "padel",
+      "prompt": "What are the official interior dimensions of a standard doubles padel court?",
+      "choices": [
+        "20 meters long by 10 meters wide",
+        "24 meters long by 12 meters wide",
+        "18 meters long by 9 meters wide",
+        "23.77 meters long by 10.97 meters wide"
+      ],
+      "correct_index": 0,
+      "difficulty": 5,
+      "explanation": "A regulation padel court is 20m × 10m — roughly one-third the footprint of a full tennis court."
+    },
+    {
+      "id": "padel-6",
+      "category_id": "padel",
+      "prompt": "In which country was modern padel invented by Enrique Corcuera in 1969?",
+      "choices": [
+        "Spain",
+        "Argentina",
+        "Mexico",
+        "Sweden"
+      ],
+      "correct_index": 2,
+      "difficulty": 3,
+      "explanation": "Enrique Corcuera built the very first enclosed padel court at his home in Acapulco, Mexico in 1969."
+    },
+    {
+      "id": "padel-7",
+      "category_id": "padel",
+      "prompt": "How many players are on the court during a standard official padel match?",
+      "choices": [
+        "2 players (1v1 singles)",
+        "4 players (2v2 doubles)",
+        "6 players (3v3 triples)",
+        "Either 2 or 4 depending on the set"
+      ],
+      "correct_index": 1,
+      "difficulty": 1,
+      "explanation": "Padel is almost exclusively played as 2v2 doubles on the standard 20m × 10m court."
+    },
+    {
+      "id": "padel-8",
+      "category_id": "padel",
+      "prompt": "What happens if your shot hits the opponent's back glass directly BEFORE bouncing on their floor?",
+      "choices": [
+        "Play continues normally off the rebound",
+        "It is a fault (out) and you lose the point",
+        "The point is replayed as a let",
+        "You win a bonus point for style"
+      ],
+      "correct_index": 1,
+      "difficulty": 2,
+      "explanation": "You can rebound off your OWN glass to send the ball over the net, but it must always bounce on the opponent's floor before touching their walls."
+    },
+    {
+      "id": "padel-9",
+      "category_id": "padel",
+      "prompt": "What is the faster, aggressive sidespin cousin of the Bandeja called in padel?",
+      "choices": [
+        "Víbora ('Viper')",
+        "Globo ('Balloon')",
+        "Boast",
+        "Tweener"
+      ],
+      "correct_index": 0,
+      "difficulty": 4,
+      "explanation": "The Víbora cuts across the ball with heavy sidespin and pace so it skids low off the back glass instead of sitting up."
+    },
+    {
+      "id": "padel-10",
+      "category_id": "padel",
+      "prompt": "What do padel players call a dramatic smash that bounces in the opponent's court and flies out over the 3-meter side wall?",
+      "choices": [
+        "Por Tres (x3)",
+        "Por Cuatro (x4)",
+        "Remate Plano",
+        "Salida de Pared"
+      ],
+      "correct_index": 0,
+      "difficulty": 5,
+      "explanation": "'Por Tres' (x3) exits over the 3m side wall (allowing crazy out-of-court recoveries!), while 'Por Cuatro' (x4) clears the 4m back glass."
+    },
+    {
+      "id": "lol-1",
+      "category_id": "lol",
+      "prompt": "Which epic neutral monster spawns in the top-side river pit and grants a minion-empowering siege buff?",
+      "choices": [
+        "Elder Dragon",
+        "Baron Nashor",
+        "Rift Scuttler",
+        "Blue Sentinel"
+      ],
+      "correct_index": 1,
+      "difficulty": 1,
+      "explanation": "Slaying Baron Nashor grants Hand of Baron: faster recall, adaptive stats, and supercharged nearby minions."
+    },
+    {
+      "id": "lol-2",
+      "category_id": "lol",
+      "prompt": "How many Elemental Drakes must a single team slay to claim the permanent Dragon Soul?",
+      "choices": [
+        "2 drakes",
+        "3 drakes",
+        "4 drakes",
+        "5 drakes"
+      ],
+      "correct_index": 2,
+      "difficulty": 2,
+      "explanation": "The first team to secure 4 Elemental Drakes claims the Rift's Dragon Soul, unlocking Elder Dragon spawns."
+    },
+    {
+      "id": "lol-3",
+      "category_id": "lol",
+      "prompt": "Which champion's ultimate ability is called 'Chronobreak', rewinding them back 4 seconds in time?",
+      "choices": [
+        "Zilean",
+        "Ekko",
+        "LeBlanc",
+        "Kassadin"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "Ekko returns to where his hologram was 4 seconds earlier, healing and blasting nearby enemies."
+    },
+    {
+      "id": "lol-4",
+      "category_id": "lol",
+      "prompt": "Which iconic mage item activates Stasis for 2.5 seconds, making you untargetable and invulnerable?",
+      "choices": [
+        "Rabadon's Deathcap",
+        "Zhonya's Hourglass",
+        "Banshee's Veil",
+        "Seraph's Embrace"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "Golden statue plays with Zhonya's Hourglass have saved (and occasionally doomed) countless teamfights."
+    },
+    {
+      "id": "lol-5",
+      "category_id": "lol",
+      "prompt": "Which legendary mid-laner captained T1 to back-to-back Worlds titles in 2023 and 2024?",
+      "choices": [
+        "Chovy",
+        "Caps",
+        "Faker",
+        "ShowMaker"
+      ],
+      "correct_index": 2,
+      "difficulty": 4,
+      "explanation": "Lee 'Faker' Sang-hyeok claimed his fourth and fifth World Championships with T1 in 2023 and 2024."
+    },
+    {
+      "id": "lol-6",
+      "category_id": "lol",
+      "prompt": "In Runeterra (and Arcane), which undercity region are sisters Vi and Jinx originally from?",
+      "choices": [
+        "Noxus",
+        "Zaun",
+        "Demacia",
+        "Bilgewater"
+      ],
+      "correct_index": 1,
+      "difficulty": 2,
+      "explanation": "Vi and Jinx grew up in the lanes of Zaun, beneath the gleaming spires of Piltover."
+    },
+    {
+      "id": "lol-7",
+      "category_id": "lol",
+      "prompt": "What is the name of League of Legends' flagship 5v5 competitive map?",
+      "choices": [
+        "Howling Abyss",
+        "Summoner's Rift",
+        "Twisted Treeline",
+        "Crystal Scar"
+      ],
+      "correct_index": 1,
+      "difficulty": 1,
+      "explanation": "Summoner's Rift features Top, Jungle, Mid, Bot, and Support battling across three lanes to destroy the enemy Nexus."
+    },
+    {
+      "id": "lol-8",
+      "category_id": "lol",
+      "prompt": "Which support champion throws a lantern ('Dark Passage') that allies can click to dash to safety — assuming they actually click it?",
+      "choices": [
+        "Blitzcrank",
+        "Thresh",
+        "Nautilus",
+        "Pyke"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "Flashing right past Thresh's lantern instead of clicking it is a sacred League of Legends rite of passage."
+    },
+    {
+      "id": "lol-9",
+      "category_id": "lol",
+      "prompt": "What does the popular single-lane, snowballs-flying game mode 'ARAM' stand for?",
+      "choices": [
+        "All Ranked All Mid",
+        "All Random All Mid",
+        "Always Rush After Minions",
+        "Arena Rumble At Midnight"
+      ],
+      "correct_index": 1,
+      "difficulty": 4,
+      "explanation": "All Random All Mid takes place on the frozen bridge of the Howling Abyss with nonstop 5v5 skirmishes."
+    },
+    {
+      "id": "lol-10",
+      "category_id": "lol",
+      "prompt": "Which early-game neutral monsters spawn in the Baron pit and grant a teamwide turret-melting Voidmite buff?",
+      "choices": [
+        "Voidgrubs",
+        "Raptors",
+        "Gromps",
+        "Krugs"
+      ],
+      "correct_index": 0,
+      "difficulty": 5,
+      "explanation": "Securing Voidgrubs grants Touch of the Void, dealing bonus true damage to structures and summoning helpful Voidmites."
+    },
+    {
+      "id": "mtg-1",
+      "category_id": "mtg",
+      "prompt": "What are the five classic colors of mana in Magic: The Gathering (WUBRG)?",
+      "choices": [
+        "White, Blue, Black, Red, Green",
+        "White, Gold, Black, Red, Green",
+        "Silver, Blue, Purple, Red, Green",
+        "White, Blue, Brown, Red, Yellow"
+      ],
+      "correct_index": 0,
+      "difficulty": 1,
+      "explanation": "WUBRG stands for White, blUe, Black, Red, and Green — arranged in clockwise order on the back of every card."
+    },
+    {
+      "id": "mtg-2",
+      "category_id": "mtg",
+      "prompt": "How much damage does the iconic 1-mana red instant 'Lightning Bolt' deal to any target?",
+      "choices": [
+        "2 damage",
+        "3 damage",
+        "4 damage",
+        "5 damage"
+      ],
+      "correct_index": 1,
+      "difficulty": 2,
+      "explanation": "'Bolt the Bird!' — Lightning Bolt's clean 3 damage for 1 red mana is the gold standard of Magic efficiency."
+    },
+    {
+      "id": "mtg-3",
+      "category_id": "mtg",
+      "prompt": "In the popular Commander (EDH) format, exactly how many cards make up a legal deck (including your commander)?",
+      "choices": [
+        "60 cards",
+        "80 cards",
+        "100 cards",
+        "120 cards"
+      ],
+      "correct_index": 2,
+      "difficulty": 3,
+      "explanation": "Commander decks are strictly 100-card singleton decks (except basic lands), led by a legendary creature."
+    },
+    {
+      "id": "mtg-4",
+      "category_id": "mtg",
+      "prompt": "In what order do spells and abilities resolve on the Stack in Magic: The Gathering?",
+      "choices": [
+        "First-In, First-Out (FIFO)",
+        "Last-In, First-Out (LIFO)",
+        "Lowest mana value resolves first",
+        "Active player chooses the exact order"
+      ],
+      "correct_index": 1,
+      "difficulty": 4,
+      "explanation": "The Stack is Last-In, First-Out — which is why a Counterspell cast in response resolves before the spell below it."
+    },
+    {
+      "id": "mtg-5",
+      "category_id": "mtg",
+      "prompt": "What does the keyword ability 'Trample' allow an attacking creature to do?",
+      "choices": [
+        "Attack the same turn it enters the battlefield",
+        "Deal combat damage before creatures without First Strike",
+        "Assign excess combat damage past lethal blocker toughness to the defending player or planeswalker",
+        "Block creatures with Flying"
+      ],
+      "correct_index": 2,
+      "difficulty": 5,
+      "explanation": "If a 6/6 with Trample is blocked by a 2/2, 2 lethal damage goes to the blocker and 4 tramples over."
+    },
+    {
+      "id": "mtg-6",
+      "category_id": "mtg",
+      "prompt": "Which legendary 0-mana artifact from the Power Nine sacrifices to add three mana of any one color?",
+      "choices": [
+        "Sol Ring",
+        "Black Lotus",
+        "Mox Sapphire",
+        "Mana Crypt"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "Black Lotus is Magic's most famous and valuable card, originally printed in Alpha, Beta, and Unlimited."
+    },
+    {
+      "id": "mtg-7",
+      "category_id": "mtg",
+      "prompt": "In a standard 1v1 game of Magic: The Gathering (not Commander), how much starting life does each player begin with?",
+      "choices": [
+        "20 life",
+        "25 life",
+        "30 life",
+        "40 life"
+      ],
+      "correct_index": 0,
+      "difficulty": 1,
+      "explanation": "Classic 1v1 constructed and Limited Magic start at 20 life, while multiplayer Commander starts at 40."
+    },
+    {
+      "id": "mtg-8",
+      "category_id": "mtg",
+      "prompt": "What does the keyword ability 'Deathtouch' do when a creature deals any amount of damage to another creature?",
+      "choices": [
+        "Deals double damage to blocking creatures",
+        "Destroys that creature regardless of its toughness (unless indestructible)",
+        "Exiles the opposing player's graveyard",
+        "Gains you life equal to the damage dealt"
+      ],
+      "correct_index": 1,
+      "difficulty": 2,
+      "explanation": "Even a humble 1/1 creature with Deathtouch can trade with a colossal 12/12 dragon in combat."
+    },
+    {
+      "id": "mtg-9",
+      "category_id": "mtg",
+      "prompt": "Which 1-mana artifact — an auto-include in nearly every Commander deck — taps to add two colorless mana?",
+      "choices": [
+        "Arcane Signet",
+        "Sol Ring",
+        "Command Tower",
+        "Thought Vessel"
+      ],
+      "correct_index": 1,
+      "difficulty": 4,
+      "explanation": "Turn-1 Land into Sol Ring is the universal signal for the entire Commander table to immediately target you."
+    },
+    {
+      "id": "mtg-10",
+      "category_id": "mtg",
+      "prompt": "Under normal Magic rules, what happens if you must draw a card from an empty library?",
+      "choices": [
+        "You reshuffle your graveyard into a new library",
+        "You lose the game",
+        "You lose 5 life and skip your draw step",
+        "The game immediately ends in a draw"
+      ],
+      "correct_index": 1,
+      "difficulty": 5,
+      "explanation": "Running out of cards to draw ('decking out') loses you the game — unless you have a sneaky win-con like Laboratory Maniac!"
+    },
+    {
+      "id": "lotr-1",
+      "category_id": "lotr",
+      "prompt": "How many companions originally set out from Rivendell in the Fellowship of the Ring?",
+      "choices": [
+        "7 companions",
+        "8 companions",
+        "9 companions",
+        "12 companions"
+      ],
+      "correct_index": 2,
+      "difficulty": 1,
+      "explanation": "Nine Walkers to stand against the Nine Riders: Frodo, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli, and Boromir."
+    },
+    {
+      "id": "lotr-2",
+      "category_id": "lotr",
+      "prompt": "What Elvish word must be spoken to open the Doors of Durin into the Mines of Moria?",
+      "choices": [
+        "Mellon ('Friend')",
+        "Mithril ('True-silver')",
+        "Elen ('Star')",
+        "Valar ('Powers')"
+      ],
+      "correct_index": 0,
+      "difficulty": 2,
+      "explanation": "Speak 'Friend' and enter — Frodo cracked the riddle that stumped even Gandalf outside the West-gate."
+    },
+    {
+      "id": "lotr-3",
+      "category_id": "lotr",
+      "prompt": "What name is given to the sword reforged from the shards of Narsil for Aragorn?",
+      "choices": [
+        "Glamdring",
+        "Sting",
+        "Andúril",
+        "Orcrist"
+      ],
+      "correct_index": 2,
+      "difficulty": 3,
+      "explanation": "Andúril means 'Flame of the West', forged anew by the Elven smiths of Rivendell for the heir of Isildur."
+    },
+    {
+      "id": "lotr-4",
+      "category_id": "lotr",
+      "prompt": "What unforgettable parting gift does Lady Galadriel give to Gimli in Lothlórien?",
+      "choices": [
+        "An Elven-forged battle axe",
+        "Three strands of her golden hair",
+        "A phial of starlight",
+        "A silver belt of Lorien"
+      ],
+      "correct_index": 1,
+      "difficulty": 4,
+      "explanation": "Gimli humbly asked for just one strand; Galadriel gave him three — a legendary honor she once denied even Fëanor."
+    },
+    {
+      "id": "lotr-5",
+      "category_id": "lotr",
+      "prompt": "What is the name of the ancient giant spider lurking in the pass of Cirith Ungol?",
+      "choices": [
+        "Ungoliant",
+        "Shelob",
+        "Glaurung",
+        "Caradhras"
+      ],
+      "correct_index": 1,
+      "difficulty": 5,
+      "explanation": "Shelob is the last great offspring of Ungoliant, driven back by Samwise wielding Sting and the Phial of Galadriel."
+    },
+    {
+      "id": "lotr-6",
+      "category_id": "lotr",
+      "prompt": "What was Gollum's original name before he encountered the One Ring?",
+      "choices": [
+        "Déagol",
+        "Sméagol",
+        "Bandobras",
+        "Beregond"
+      ],
+      "correct_index": 1,
+      "difficulty": 2,
+      "explanation": "Sméagol's cousin Déagol actually fished the Ring out of the River Anduin on Sméagol's birthday."
+    },
+    {
+      "id": "lotr-7",
+      "category_id": "lotr",
+      "prompt": "Which peaceful Shire village is home to Bilbo and Frodo Baggins at Bag End?",
+      "choices": [
+        "Hobbiton",
+        "Bree",
+        "Edoras",
+        "Rivendell"
+      ],
+      "correct_index": 0,
+      "difficulty": 1,
+      "explanation": "Bag End sits proudly at the top of Bagshot Row in Hobbiton, famed for its round green door and well-stocked pantry."
+    },
+    {
+      "id": "lotr-8",
+      "category_id": "lotr",
+      "prompt": "What is the name of Gandalf's swift, silver-grey steed, Lord of all horses?",
+      "choices": [
+        "Brego",
+        "Shadowfax",
+        "Asfaloth",
+        "Bill"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "Shadowfax is one of the Mearas of Rohan, capable of understanding human speech and outrunning the wind."
+    },
+    {
+      "id": "lotr-9",
+      "category_id": "lotr",
+      "prompt": "Who delivers the iconic line 'I am no man!' before vanquishing the Witch-king of Angmar at Pelennor Fields?",
+      "choices": [
+        "Arwen",
+        "Éowyn",
+        "Galadriel",
+        "Rosie Cotton"
+      ],
+      "correct_index": 1,
+      "difficulty": 4,
+      "explanation": "With crucial help from Merry's Barrow-blade, Éowyn fulfilled Glorfindel's ancient prophecy that no man could kill the Witch-king."
+    },
+    {
+      "id": "lotr-10",
+      "category_id": "lotr",
+      "prompt": "Which treacherous mountain pass forces the Fellowship to turn back and brave the Mines of Moria instead?",
+      "choices": [
+        "The Pass of Caradhras",
+        "The Gap of Rohan",
+        "Cirith Ungol",
+        "The Paths of the Dead"
+      ],
+      "correct_index": 0,
+      "difficulty": 5,
+      "explanation": "Caradhras ('the Cruel') buried the Misty Mountains pass in relentless snow, leaving Moria as the Fellowship's reluctant route."
+    },
+    {
+      "id": "friends-1",
+      "category_id": "friends-lore",
+      "prompt": "Group Chat Law: When a friend texts 'Literally walking out the door right now,' what are they actually doing?",
+      "choices": [
+        "Already parked outside waiting patiently",
+        "Just stepping into the shower",
+        "Halfway down the block in a sprint",
+        "Picking up snacks for everyone"
+      ],
+      "correct_index": 1,
+      "difficulty": 1,
+      "explanation": "Universal friend-group physics! Tip: Open Question Studio anytime to swap Friends Lore questions with your own group's inside jokes."
+    },
+    {
+      "id": "friends-2",
+      "category_id": "friends-lore",
+      "prompt": "Late-Night Gaming Lore: What is the #1 reflex excuse right after losing a totally winnable match?",
+      "choices": [
+        "'I was clearly outplayed, fair play to them'",
+        "'My ping spiked right as I pressed it!'",
+        "'Let's review the VOD calmly'",
+        "'I intentionally gave them a head start'"
+      ],
+      "correct_index": 1,
+      "difficulty": 2,
+      "explanation": "Blaming the ISP or a mysterious lag spike is an unbroken tradition since the dawn of Discord."
+    },
+    {
+      "id": "friends-3",
+      "category_id": "friends-lore",
+      "prompt": "Group Trip Lore: What usually happens after someone proposes 'We should book a weekend cabin trip'?",
+      "choices": [
+        "Flights and Airbnb are booked within 20 minutes",
+        "Someone builds a gorgeous spreadsheet that nobody opens again",
+        "Everyone agrees on the exact same weekend immediately",
+        "The cabin owner sends a holiday discount"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "Pour one out for the mythical group-trip Google Sheet. (Customize this question in Studio with your group's real trip chaos!)"
+    },
+    {
+      "id": "friends-4",
+      "category_id": "friends-lore",
+      "prompt": "Secret Santa Lore: What is the undisputed champion of 'bought 90 minutes before Friendsmas' gifts?",
+      "choices": [
+        "A hand-carved cedar jewelry box",
+        "A scented candle paired with fancy grocery-store chocolate",
+        "A custom oil painting of their pet",
+        "First-edition hardcover books"
+      ],
+      "correct_index": 1,
+      "difficulty": 4,
+      "explanation": "Zero shame — a great candle and good chocolate still beat an awkward novelty mug!"
+    },
+    {
+      "id": "friends-5",
+      "category_id": "friends-lore",
+      "prompt": "Friendsmas Feast Law: Which dish mysteriously vanishes before anyone even sits down for dinner?",
+      "choices": [
+        "The decorative raw celery platter",
+        "Warm garlic bread / pigs in a blanket straight off the tray",
+        "The mysterious untouched fruitcake",
+        "Plain sparkling water"
+      ],
+      "correct_index": 1,
+      "difficulty": 5,
+      "explanation": "The kitchen counter graze tax claims at least 40% of appetizers before dinner is announced."
+    },
+    {
+      "id": "friends-6",
+      "category_id": "friends-lore",
+      "prompt": "Board Game Night Lore: What phrase guarantees a peaceful Friendsmas evening is about to get intensely competitive?",
+      "choices": [
+        "'Don't worry, this game is super chill'",
+        "'Let's just read the rulebook quietly'",
+        "'We're all winners here'",
+        "'Let's put on some lo-fi holiday jazz'"
+      ],
+      "correct_index": 0,
+      "difficulty": 2,
+      "explanation": "'Super chill' is famous last words right before a three-way alliance betrayal! Edit Friends Lore in Studio to add your crew's stories."
+    },
+    {
+      "id": "friends-7",
+      "category_id": "friends-lore",
+      "prompt": "Group Dinner Lore: What inevitably happens the exact millisecond the server drops the bill on the table?",
+      "choices": [
+        "Everyone splits tax and tip mentally in 3 seconds flat",
+        "Everyone suddenly forgets basic third-grade multiplication",
+        "Someone insists on paying exclusively in quarters",
+        "The restaurant comps the meal out of admiration"
+      ],
+      "correct_index": 1,
+      "difficulty": 1,
+      "explanation": "Even with a room full of engineers and spreadsheets, splitting shared apps + tip somehow takes 14 minutes."
+    },
+    {
+      "id": "friends-8",
+      "category_id": "friends-lore",
+      "prompt": "Voice Note Lore: When a friend drops a 6-minute voice note into the group chat, what is the opening line 95% of the time?",
+      "choices": [
+        "'I have prepared three concise bullet points'",
+        "'Okay, super quick update—'",
+        "'Zero drama to report today'",
+        "'Please listen at 0.5x speed'"
+      ],
+      "correct_index": 1,
+      "difficulty": 3,
+      "explanation": "'Super quick update' is universally followed by a 3-act screenplay with subplots."
+    },
+    {
+      "id": "friends-9",
+      "category_id": "friends-lore",
+      "prompt": "Friday Night Lore: What is the most painfully honest excuse for bailing on late plans?",
+      "choices": [
+        "'I accidentally sat on my couch for 3 minutes and my body powered down'",
+        "'I am training for a midnight ultramarathon'",
+        "'I misplaced every single shoe I own simultaneously'",
+        "'My houseplant needed emotional support'"
+      ],
+      "correct_index": 0,
+      "difficulty": 4,
+      "explanation": "Once sweatpants go on after 8 PM, the activation energy required to leave the house approaches infinity."
+    },
+    {
+      "id": "friends-10",
+      "category_id": "friends-lore",
+      "prompt": "Friendsmas Trophy Lore: Who is statistically most likely to win tonight's quiz after claiming 'I barely even know this stuff'?",
+      "choices": [
+        "The person currently leaning forward at a 45-degree angle",
+        "Whoever brought the strongest holiday snacks",
+        "The quiet one who hasn't missed a single question yet",
+        "Whoever loses the first round and locks in for revenge"
+      ],
+      "correct_index": 2,
+      "difficulty": 5,
+      "explanation": "Tip: Swap these 4 choices in Question Studio with four real names from your friend group before party night!"
+    }
+  ]
+}

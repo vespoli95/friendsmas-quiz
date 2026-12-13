@@ -1,0 +1,16 @@
+# Rust backend build & runtime data
+backend/target/
+backend/data/
+
+# Node / Vite frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
