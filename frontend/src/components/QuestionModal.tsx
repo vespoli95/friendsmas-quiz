@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Pause, Play, Sparkles, XCircle } from 'lucide-react';
-import type { ActiveQuestionView, PlayerState } from '../types';
+import { ArrowRight, CheckCircle2, Pause, Play, XCircle } from 'lucide-react';
+import { getCategoryTheme } from '../categoryThemes';
 import { sound } from '../sound';
+import type { ActiveQuestionView, PlayerState } from '../types';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -10,9 +11,10 @@ interface QuestionModalProps {
   players: PlayerState[];
   timerSeconds: number | null;
   soundEnabled: boolean;
+  cardNumber?: number;
+  categoryTotal?: number;
+  categoryIndex?: number;
   onSubmitAnswer: (choiceIndex: number | null) => void;
-  onPickStealer: (playerId: string) => void;
-  onSkipSteal: () => void;
   onContinue: () => void;
   busy: boolean;
 }
@@ -22,9 +24,10 @@ export function QuestionModal({
   players,
   timerSeconds,
   soundEnabled,
+  cardNumber = 1,
+  categoryTotal = 1,
+  categoryIndex = 0,
   onSubmitAnswer,
-  onPickStealer,
-  onSkipSteal,
   onContinue,
   busy,
 }: QuestionModalProps) {
@@ -33,23 +36,14 @@ export function QuestionModal({
   const timeoutSubmittedRef = useRef(false);
 
   const answeringPlayer = players.find((p) => p.id === question.answering_player_id);
-  const eligibleStealers = players.filter((p) => !question.attempted_player_ids.includes(p.id));
+  const theme = getCategoryTheme(question.category_id, categoryIndex);
 
-  // Reset timer when opening a new question or when a stealer is chosen
-  useEffect(() => {
-    setSecondsLeft(timerSeconds);
-    setPaused(false);
-    timeoutSubmittedRef.current = false;
-  }, [question.cell_id, question.answering_player_id, question.awaiting_steal_pick, timerSeconds]);
-
-  // Countdown tick
   useEffect(() => {
     if (
       timerSeconds === null ||
       secondsLeft === null ||
       paused ||
       question.resolved ||
-      question.awaiting_steal_pick ||
       busy
     ) {
       return;
@@ -77,13 +71,11 @@ export function QuestionModal({
     secondsLeft,
     paused,
     question.resolved,
-    question.awaiting_steal_pick,
     busy,
     onSubmitAnswer,
     soundEnabled,
   ]);
 
-  // Keyboard shortcuts: 1-4 or A-D to answer, Enter/Space to continue when resolved
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (busy) return;
@@ -94,7 +86,6 @@ export function QuestionModal({
         }
         return;
       }
-      if (question.awaiting_steal_pick) return;
 
       const key = e.key.toUpperCase();
       const map: Record<string, number> = {
@@ -109,10 +100,8 @@ export function QuestionModal({
       };
       if (key in map) {
         const idx = map[key];
-        if (!question.eliminated_choices.includes(idx)) {
-          e.preventDefault();
-          onSubmitAnswer(idx);
-        }
+        e.preventDefault();
+        onSubmitAnswer(idx);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -125,173 +114,142 @@ export function QuestionModal({
       : 100;
 
   const timerClass = timerPct <= 25 ? 'danger' : timerPct <= 50 ? 'warning' : '';
-
-  const pointsDisplay = question.is_steal_phase ? question.steal_points : question.points;
+  const pointsDisplay = question.points;
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="active-q-prompt">
-      <div className="parchment-panel question-modal">
-        <div className="q-modal-header">
-          <div className="q-meta-left">
-            <span className="q-category-tag">
-              <span aria-hidden="true">{question.category_icon}</span>
-              <span>{question.category_name}</span>
+      <div className="ceramic-box question-modal">
+        <div
+          className="q-card-ribbon"
+          data-pattern={theme.pattern}
+          style={{
+            ['--cat-bg' as string]: theme.bg,
+            ['--cat-ink' as string]: theme.ink,
+            ['--cat-accent' as string]: theme.accent,
+          }}
+        >
+          <div className="q-ribbon-left">
+            <span className="q-ribbon-emoji" aria-hidden="true">
+              {question.category_icon}
             </span>
-            <span className="q-points-tag">
-              {question.is_steal_phase ? `Steal · +${pointsDisplay}` : `${pointsDisplay} pts`}
+            <span className="q-category-name">{question.category_name}</span>
+            <span className="q-card-index">
+              CARD {cardNumber}/{categoryTotal}
             </span>
           </div>
 
-          {answeringPlayer && !question.awaiting_steal_pick && (
-            <span className="q-player-pill">
-              <span aria-hidden="true">{answeringPlayer.avatar}</span>
-              <span>
-                {question.is_steal_phase
-                  ? `${answeringPlayer.name} stealing`
-                  : `${answeringPlayer.name}'s turn`}
+          <div className="q-ribbon-right">
+            <span className="q-points-tag">+{pointsDisplay} PTS</span>
+            {answeringPlayer && (
+              <span className="q-player-pill">
+                <span aria-hidden="true">{answeringPlayer.avatar}</span>
+                <span>{answeringPlayer.name}&apos;s turn</span>
               </span>
-            </span>
-          )}
-        </div>
-
-        {/* Optional Countdown Timer */}
-        {timerSeconds !== null && !question.resolved && !question.awaiting_steal_pick && (
-          <div className="timer-row">
-            <div className="timer-track" aria-hidden="true">
-              <div className={`timer-fill ${timerClass}`} style={{ width: `${timerPct}%` }} />
-            </div>
-            <span className="timer-digits">{secondsLeft ?? 0}s</span>
-            <button
-              id="timer-pause-btn"
-              type="button"
-              className="btn btn-light btn-sm"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Resume timer' : 'Pause timer'}
-            >
-              {paused ? <Play size={13} /> : <Pause size={13} />}
-              {paused ? 'Resume' : 'Pause'}
-            </button>
+            )}
           </div>
-        )}
-
-        <h2 id="active-q-prompt" className="q-prompt">
-          {question.prompt}
-        </h2>
-
-        <div className="choices-grid">
-          {question.choices.map((choiceText, idx) => {
-            const isEliminated = question.eliminated_choices.includes(idx) && !question.resolved;
-            const isCorrect = question.resolved && question.correct_index === idx;
-            const isWrongPick =
-              question.resolved &&
-              question.selected_index === idx &&
-              question.correct_index !== idx;
-
-            const classNames = [
-              'choice-btn',
-              isEliminated ? 'eliminated' : '',
-              isCorrect ? 'correct' : '',
-              isWrongPick ? 'wrong' : '',
-            ]
-              .filter(Boolean)
-              .join(' ');
-
-            return (
-              <button
-                key={idx}
-                id={`choice-btn-${idx}`}
-                type="button"
-                className={classNames}
-                disabled={
-                  busy || question.resolved || question.awaiting_steal_pick || isEliminated
-                }
-                onClick={() => onSubmitAnswer(idx)}
-              >
-                <span className="choice-letter">{LETTERS[idx]}</span>
-                <span>{choiceText}</span>
-              </button>
-            );
-          })}
         </div>
 
-        {/* Steal Selection Panel */}
-        {question.awaiting_steal_pick && !question.resolved && (
-          <div className="steal-panel" role="region" aria-label="Steal Opportunity">
-            <p className="steal-title">
-              <Sparkles size={16} style={{ verticalAlign: '-2px', marginRight: '0.35rem' }} />
-              {question.outcome_message ?? `Steal is open for +${question.steal_points} pts!`}
-            </p>
-            <div className="steal-players">
-              {eligibleStealers.map((p) => (
-                <button
-                  key={p.id}
-                  id={`steal-pick-${p.id}`}
-                  type="button"
-                  className="btn btn-gold btn-sm"
-                  disabled={busy}
-                  onClick={() => onPickStealer(p.id)}
-                >
-                  <span>{p.avatar}</span>
-                  <span>{p.name} Steals</span>
-                </button>
-              ))}
+        <div className="q-card-body">
+          {timerSeconds !== null && !question.resolved && (
+            <div className="timer-row">
+              <div className="timer-track" aria-hidden="true">
+                <div className={`timer-fill ${timerClass}`} style={{ width: `${timerPct}%` }} />
+              </div>
+              <span className="timer-digits">{secondsLeft ?? 0}s</span>
               <button
-                id="skip-steal-btn"
+                id="timer-pause-btn"
                 type="button"
                 className="btn btn-light btn-sm"
-                disabled={busy}
-                onClick={onSkipSteal}
+                onClick={() => setPaused((p) => !p)}
+                aria-label={paused ? 'Resume timer' : 'Pause timer'}
               >
-                No Steal · Reveal Answer
+                {paused ? <Play size={13} /> : <Pause size={13} />}
+                {paused ? 'Resume' : 'Pause'}
               </button>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Resolved Feedback & Explanation */}
-        {question.resolved && (
-          <>
-            <div className={`resolution-box ${question.was_correct ? 'success' : 'miss'}`}>
-              <p className="resolution-headline">
-                {question.was_correct ? (
-                  <CheckCircle2
-                    size={19}
-                    style={{ verticalAlign: '-3px', marginRight: '0.45rem', color: 'var(--accent-pine)' }}
-                  />
-                ) : (
-                  <XCircle
-                    size={19}
-                    style={{ verticalAlign: '-3px', marginRight: '0.45rem', color: 'var(--accent-crimson)' }}
-                  />
+          <h2 id="active-q-prompt" className="q-prompt">
+            {question.prompt}
+          </h2>
+
+          <div className="choices-grid">
+            {question.choices.map((choiceText, idx) => {
+              const isCorrect = question.resolved && question.correct_index === idx;
+              const isWrongPick =
+                question.resolved &&
+                question.selected_index === idx &&
+                question.correct_index !== idx;
+
+              const classNames = [
+                'choice-btn',
+                isCorrect ? 'correct' : '',
+                isWrongPick ? 'wrong' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
+
+              return (
+                <button
+                  key={idx}
+                  id={`choice-btn-${idx}`}
+                  type="button"
+                  data-choice-idx={idx}
+                  className={classNames}
+                  disabled={busy || question.resolved}
+                  onClick={() => onSubmitAnswer(idx)}
+                >
+                  <span className="choice-letter">{LETTERS[idx]}</span>
+                  <span className="choice-text">{choiceText}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {question.resolved && (
+            <>
+              <div className={`resolution-box ${question.was_correct ? 'success' : 'miss'}`}>
+                <p className="resolution-headline">
+                  {question.was_correct ? (
+                    <CheckCircle2
+                      size={20}
+                      style={{ verticalAlign: '-3px', marginRight: '0.45rem', color: '#0E4D2F' }}
+                    />
+                  ) : (
+                    <XCircle
+                      size={20}
+                      style={{ verticalAlign: '-3px', marginRight: '0.45rem', color: '#A3160E' }}
+                    />
+                  )}
+                  {question.outcome_message}
+                </p>
+                {question.explanation && (
+                  <p className="resolution-explanation">{question.explanation}</p>
                 )}
-                {question.outcome_message}
-              </p>
-              {question.explanation && (
-                <p className="resolution-explanation">{question.explanation}</p>
-              )}
-            </div>
+              </div>
 
+              <div className="resolution-footer">
+                <span className="shortcut-hint">PRESS ENTER TO RETURN TO STAGE</span>
+                <button
+                  id="continue-board-btn"
+                  type="button"
+                  className="btn btn-lime"
+                  disabled={busy}
+                  onClick={onContinue}
+                >
+                  Back to Stage
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            </>
+          )}
+
+          {!question.resolved && (
             <div className="resolution-footer">
-              <span className="shortcut-hint">Tip: Press Enter to return to the board</span>
-              <button
-                id="continue-board-btn"
-                type="button"
-                className="btn btn-primary"
-                disabled={busy}
-                onClick={onContinue}
-              >
-                Back to Board
-                <ArrowRight size={16} />
-              </button>
+              <span className="shortcut-hint">SHORTCUTS: KEYS A–D OR 1–4</span>
             </div>
-          </>
-        )}
-
-        {!question.resolved && !question.awaiting_steal_pick && (
-          <div className="resolution-footer">
-            <span className="shortcut-hint">Shortcuts: keys A–D or 1–4</span>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

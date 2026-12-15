@@ -1,6 +1,6 @@
 # Friendsmas Trivia
 
-A configurable, Jeopardy-inspired multiple-choice quiz game built for Friendsmas game night with a **Rust (Axum)** backend and a **React + TypeScript (Vite)** frontend.
+A configurable, category-deck multiple-choice quiz game built for Friendsmas game night with a **Rust (Axum)** backend and a **React + TypeScript (Vite)** frontend.
 
 **Live GitHub Pages Demo:** <https://vespoli95.github.io/friendsmas-quiz/>
 
@@ -8,21 +8,20 @@ A configurable, Jeopardy-inspired multiple-choice quiz game built for Friendsmas
 
 ## Features
 
-- **5 Built-in Categories (50 sample questions ready to play — 10 per category):**
+- **5 Built-in Category Decks (50 sample questions ready to play — 10 per category):**
   - 🎾 **Padel**
   - ⚔️ **League of Legends**
   - 🧙 **Magic: The Gathering**
   - 💍 **Lord of the Rings**
   - 🎄 **Friends Lore** (playable out of the box & one-click customizable for your friend group's inside jokes!)
-- **Jeopardy-Lite Board & 4-Choice Gameplay:**
-  - Pick any category & point tier on your turn
+- **Category-Deck Card Draw & 4-Choice Gameplay:**
+  - Pick any category deck on your turn to draw the next question immediately
   - 4 crisp multiple-choice answers (`A`–`D` or keyboard `1`–`4`)
   - Optional countdown timer with Pause/Resume
-  - Optional **Steal on Miss** (50% or 100% points)
   - Explanations/lore notes revealed after each question
 - **Super Configurable:**
-  - **Players:** 1 to 12 players, editable names, holiday avatars, turn-order shuffle, plus host score (`±50`) and turn-override controls
-  - **Rules:** Questions per category (3–6+), custom point scales (`100–500`, `200–1000`, flat, or custom values), timer length, wrong-answer penalty (`None`, `−50%`, `−100%`), turn rotation (`Rotate Turns` vs `Winner Picks Next`), question & choice shuffling
+  - **Players:** 1 to 12 players, editable names, holiday avatars, turn-order shuffle, plus host score and turn-override controls
+  - **Rules:** Cards per category (3, 4, 5, 6, or 10), flat points per question (`10`, `50`, `100`, `250`), timer length, wrong-answer penalty (`None`, `−50%`, `−100%`), turn rotation (`Rotate Turns` vs `Winner Picks Next`), deck & choice shuffling
   - **Config Studio:** Full CRUD for categories and questions, event title/subtitle branding, JSON pack export/import, and restore defaults
 
 ## Host Authentication

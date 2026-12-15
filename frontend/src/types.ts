@@ -56,13 +56,11 @@ export interface PlayerSetup {
 export interface GameConfig {
   selected_category_ids: string[];
   questions_per_category: number;
-  point_values: number[];
+  points_per_question: number;
   players: PlayerSetup[];
   timer_seconds: number | null;
   wrong_penalty: WrongAnswerPenalty;
   turn_rotation: TurnRotationMode;
-  allow_steal: boolean;
-  steal_points_fraction: number;
   shuffle_questions: boolean;
   shuffle_choices: boolean;
 }
@@ -75,7 +73,6 @@ export interface PlayerState {
   score: number;
   correct_count: number;
   wrong_count: number;
-  steals_count: number;
   current_streak: number;
   best_streak: number;
 }
@@ -96,14 +93,9 @@ export interface ActiveQuestionView {
   category_name: string;
   category_icon: string;
   points: number;
-  steal_points: number;
   prompt: string;
   choices: [string, string, string, string];
   answering_player_id: string;
-  is_steal_phase: boolean;
-  awaiting_steal_pick: boolean;
-  eliminated_choices: number[];
-  attempted_player_ids: string[];
   resolved: boolean;
   correct_index: number | null;
   selected_index: number | null;
@@ -119,7 +111,6 @@ export interface HistoryEntry {
   points: number;
   player_name: string;
   was_correct: boolean;
-  was_steal: boolean;
   points_delta: number;
 }
 

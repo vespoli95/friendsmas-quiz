@@ -254,6 +254,14 @@ export const api = {
           body: JSON.stringify({ cell_id }),
         }),
 
+  selectCategory: (category_id: string) =>
+    activeMode === 'browser'
+      ? Promise.resolve(localEngine.selectCategory(category_id))
+      : request<GameStateView>('/api/game/select-category', {
+          method: 'POST',
+          body: JSON.stringify({ category_id }),
+        }),
+
   submitAnswer: (choice_index: number | null) =>
     activeMode === 'browser'
       ? Promise.resolve(localEngine.submitAnswer(choice_index))
@@ -261,19 +269,6 @@ export const api = {
           method: 'POST',
           body: JSON.stringify({ choice_index }),
         }),
-
-  pickStealer: (player_id: string) =>
-    activeMode === 'browser'
-      ? Promise.resolve(localEngine.pickStealer(player_id))
-      : request<GameStateView>('/api/game/steal/pick', {
-          method: 'POST',
-          body: JSON.stringify({ player_id }),
-        }),
-
-  skipSteal: () =>
-    activeMode === 'browser'
-      ? Promise.resolve(localEngine.skipSteal())
-      : request<GameStateView>('/api/game/steal/skip', { method: 'POST' }),
 
   continueGame: () =>
     activeMode === 'browser'

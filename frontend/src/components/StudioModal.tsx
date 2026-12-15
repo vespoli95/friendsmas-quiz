@@ -19,6 +19,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 interface StudioModalProps {
   pack: QuizPack;
   initialCategoryId?: string;
+  storageMode?: 'backend' | 'browser';
   onPackUpdated: (pack: QuizPack) => void;
   onClose: () => void;
 }
@@ -38,6 +39,7 @@ interface QuestionDraft {
 export function StudioModal({
   pack,
   initialCategoryId,
+  storageMode = 'browser',
   onPackUpdated,
   onClose,
 }: StudioModalProps) {
@@ -279,12 +281,14 @@ export function StudioModal({
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Question & Category Studio">
-      <div className="parchment-panel studio-modal">
+      <div className="paper-sheet studio-modal">
         <div className="studio-header">
           <div>
             <h2>Friendsmas Config Studio</h2>
             <p className="panel-hint" style={{ margin: '0.15rem 0 0' }}>
-              All edits persist automatically to the Rust server&apos;s JSON store.
+              {storageMode === 'backend'
+                ? 'All edits persist automatically to the Rust server’s JSON store.'
+                : 'All edits persist automatically to this browser’s local storage.'}
             </p>
           </div>
           <button
@@ -338,7 +342,7 @@ export function StudioModal({
             </div>
           )}
           {statusMsg && (
-            <div className="lore-tip-banner" style={{ background: 'var(--accent-pine-soft)', borderColor: 'hsla(150, 56%, 34%, 0.3)' }}>
+            <div className="notice-banner">
               {statusMsg}
             </div>
           )}
@@ -412,7 +416,7 @@ export function StudioModal({
 
                     <div className="field-group">
                       <label className="field-label" htmlFor="q-draft-difficulty">
-                        Difficulty Row (1 = Easiest, 5 = Hardest)
+                        Difficulty (1 = Chill, 5 = Hard)
                       </label>
                       <select
                         id="q-draft-difficulty"
@@ -427,7 +431,7 @@ export function StudioModal({
                       >
                         {[1, 2, 3, 4, 5].map((d) => (
                           <option key={d} value={d}>
-                            Tier {d} {d === 1 ? '(Warm-up)' : d === 5 ? '(Boss)' : ''}
+                            Level {d} {d === 1 ? '(Warm-up)' : d === 5 ? '(Boss)' : ''}
                           </option>
                         ))}
                       </select>
@@ -536,8 +540,8 @@ export function StudioModal({
                     <div key={q.id} className="studio-question-row">
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <p className="studio-q-prompt">
-                          <span style={{ color: 'var(--accent-gold-deep)', marginRight: '0.4rem' }}>
-                            [T{q.difficulty}]
+                          <span style={{ color: 'var(--cobalt)', marginRight: '0.4rem', fontFamily: 'var(--font-mono)', fontSize: '0.82rem' }}>
+                            [L{q.difficulty}]
                           </span>
                           {q.prompt}
                         </p>

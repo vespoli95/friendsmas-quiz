@@ -23,7 +23,7 @@ use crate::game::GameEngine;
 use crate::models::{
     AdjustScoreRequest, AuthTokenResponse, Category, ChangePasscodeRequest, CreateCategoryRequest,
     CreateQuestionRequest, GameConfig, GameStateView, HostAuthStatus, PasscodeRequest,
-    PickStealerRequest, PublicPackSummary, Question, QuizPack, SelectCellRequest,
+    PublicPackSummary, Question, QuizPack, SelectCategoryRequest, SelectCellRequest,
     SetGateAllRequest, SetTurnRequest, SubmitAnswerRequest, UpdateCategoryRequest,
     UpdateQuestionRequest,
 };
@@ -124,9 +124,8 @@ fn build_router(state: AppState) -> Router {
         .route("/api/game", get(get_game))
         .route("/api/game/start", post(start_game))
         .route("/api/game/select", post(select_cell))
+        .route("/api/game/select-category", post(select_category))
         .route("/api/game/answer", post(submit_answer))
-        .route("/api/game/steal/pick", post(pick_stealer))
-        .route("/api/game/steal/skip", post(skip_steal))
         .route("/api/game/continue", post(continue_game))
         .route("/api/game/adjust-score", post(adjust_score))
         .route("/api/game/set-turn", post(set_turn))
@@ -541,6 +540,20 @@ async fn select_cell(
     Ok(Json(guard.engine.view()))
 }
 
+async fn select_category(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(req): Json<SelectCategoryRequest>,
+) -> Result<Json<GameStateView>, ApiError> {
+    let mut guard = state.inner.lock().map_err(|_| server_error("State lock poisoned"))?;
+    require_if_gated(&guard, &headers)?;
+    guard
+        .engine
+        .select_category(&req.category_id)
+        .map_err(bad_request)?;
+    Ok(Json(guard.engine.view()))
+}
+
 async fn submit_answer(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -552,30 +565,6 @@ async fn submit_answer(
         .engine
         .submit_answer(req.choice_index)
         .map_err(bad_request)?;
-    Ok(Json(guard.engine.view()))
-}
-
-async fn pick_stealer(
-    State(state): State<AppState>,
-    headers: HeaderMap,
-    Json(req): Json<PickStealerRequest>,
-) -> Result<Json<GameStateView>, ApiError> {
-    let mut guard = state.inner.lock().map_err(|_| server_error("State lock poisoned"))?;
-    require_if_gated(&guard, &headers)?;
-    guard
-        .engine
-        .pick_stealer(&req.player_id)
-        .map_err(bad_request)?;
-    Ok(Json(guard.engine.view()))
-}
-
-async fn skip_steal(
-    State(state): State<AppState>,
-    headers: HeaderMap,
-) -> Result<Json<GameStateView>, ApiError> {
-    let mut guard = state.inner.lock().map_err(|_| server_error("State lock poisoned"))?;
-    require_if_gated(&guard, &headers)?;
-    guard.engine.skip_steal().map_err(bad_request)?;
     Ok(Json(guard.engine.view()))
 }
 

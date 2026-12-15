@@ -1,23 +1,21 @@
 import { Check, Minus, Play, Plus, Shuffle, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { getCategoryTheme } from '../categoryThemes';
 import type { GameConfig, PublicPackSummary } from '../types';
 
 const AVATAR_POOL = ['🎅', '🦌', '⛄', '🎁', '🧝', '🍪', '⭐', '🧣', '🔔', '🐧', '🕯️', '❄️'];
 const COLOR_POOL = [
-  '#B93848',
-  '#2D6A4F',
-  '#B6862C',
-  '#3A6B8C',
-  '#8C4A3A',
-  '#4A6B4F',
-  '#9E5A63',
-  '#5A6C7D',
+  '#FF3B2F',
+  '#00B87C',
+  '#FF9124',
+  '#2AE8FF',
+  '#FF6EC7',
+  '#B68CFF',
+  '#C8FF2E',
+  '#FFE347',
 ];
 
-const POINT_PRESETS: { label: string; values: number[] }[] = [
-  { label: 'Classic (100–500)', values: [100, 200, 300, 400, 500] },
-  { label: 'Double (200–1000)', values: [200, 400, 600, 800, 1000] },
-  { label: 'Flat 100', values: [100, 100, 100, 100, 100] },
-];
+const POINTS_OPTIONS = [10, 50, 100, 250];
+const CARDS_PER_DECK_OPTIONS = [3, 4, 5, 6, 10];
 
 interface LobbyViewProps {
   pack: PublicPackSummary;
@@ -85,22 +83,11 @@ export function LobbyView({
     if (exists) {
       nextIds = config.selected_category_ids.filter((id) => id !== catId);
     } else {
-      // Maintain pack category order
       nextIds = pack.categories
         .map((c) => c.id)
         .filter((id) => id === catId || config.selected_category_ids.includes(id));
     }
     onChangeConfig({ ...config, selected_category_ids: nextIds });
-  };
-
-  const handlePointsTextChange = (raw: string) => {
-    const parsed = raw
-      .split(',')
-      .map((s) => parseInt(s.trim(), 10))
-      .filter((n) => !Number.isNaN(n) && n > 0);
-    if (parsed.length > 0) {
-      onChangeConfig({ ...config, point_values: parsed });
-    }
   };
 
   const plannedTotalQuestions = config.selected_category_ids.reduce((acc, catId) => {
@@ -114,76 +101,86 @@ export function LobbyView({
     plannedTotalQuestions >= 1;
 
   return (
-    <section aria-label="Game Setup">
+    <section aria-label="Game Setup" className="lobby-stage">
+      {/* Zone 1: Hero Stage Banner */}
       <div className="lobby-hero">
-        <div>
+        <div className="lobby-hero-copy">
+          <span className="hero-sticker">CH.25 HOLIDAY SPECIAL · LIVE QUIZ SHOW</span>
           <h1>{pack.title}</h1>
           <p>{pack.subtitle}</p>
         </div>
         <button
           id="lobby-open-studio-btn"
           type="button"
-          className="btn btn-ghost"
+          className="btn btn-gold"
           onClick={() => onOpenStudio()}
         >
           <SlidersHorizontal size={16} />
-          Edit Questions &amp; Categories
+          Edit Questions &amp; Decks
         </button>
       </div>
 
-      <div className="lobby-grid">
-        {/* Left: Players & Game Rules */}
-        <div className="parchment-panel panel-section">
-          <div className="panel-header">
-            <div>
-              <h2>Players ({config.players.length})</h2>
-              <p className="panel-hint">Click an icon to change avatars. Supports 1 to 12 players.</p>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+      {/* Zone 2: Full-Width Contestant Backstage Passes */}
+      <div className="ceramic-box contestants-strip">
+        <div className="panel-header">
+          <div>
+            <h2>Contestants ({config.players.length})</h2>
+            <p className="panel-hint">Tap any avatar badge to swap icons. Supports 1–12 players.</p>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+            <button
+              id="shuffle-players-btn"
+              type="button"
+              className="btn btn-light btn-sm"
+              onClick={shufflePlayers}
+              title="Randomize turn order"
+            >
+              <Shuffle size={14} />
+              Shuffle Order
+            </button>
+            <div className="stepper" aria-label="Number of players">
               <button
-                id="shuffle-players-btn"
+                id="players-dec-btn"
                 type="button"
-                className="btn btn-light btn-sm"
-                onClick={shufflePlayers}
-                title="Randomize turn order"
+                className="stepper-btn"
+                onClick={() => setPlayerCount(config.players.length - 1)}
+                disabled={config.players.length <= 1}
+                aria-label="Decrease players"
               >
-                <Shuffle size={14} />
-                Order
+                <Minus size={14} />
               </button>
-              <div className="stepper" aria-label="Number of players">
-                <button
-                  id="players-dec-btn"
-                  type="button"
-                  className="stepper-btn"
-                  onClick={() => setPlayerCount(config.players.length - 1)}
-                  disabled={config.players.length <= 1}
-                  aria-label="Decrease players"
-                >
-                  <Minus size={14} />
-                </button>
-                <span className="stepper-val">{config.players.length}</span>
-                <button
-                  id="players-inc-btn"
-                  type="button"
-                  className="stepper-btn"
-                  onClick={() => setPlayerCount(config.players.length + 1)}
-                  disabled={config.players.length >= 12}
-                  aria-label="Increase players"
-                >
-                  <Plus size={14} />
-                </button>
-              </div>
+              <span className="stepper-val">{config.players.length}</span>
+              <button
+                id="players-inc-btn"
+                type="button"
+                className="stepper-btn"
+                onClick={() => setPlayerCount(config.players.length + 1)}
+                disabled={config.players.length >= 12}
+                aria-label="Increase players"
+              >
+                <Plus size={14} />
+              </button>
             </div>
           </div>
+        </div>
 
-          <div className="player-setup-list">
-            {config.players.map((player, idx) => (
-              <div key={idx} className="player-setup-row">
+        <div className="contestants-rail">
+          {config.players.map((player, idx) => (
+            <div
+              key={idx}
+              className="contestant-pass"
+              style={{ ['--player-accent' as string]: player.color }}
+            >
+              <div className="pass-top-band">
+                <span className="pass-hole" aria-hidden="true" />
+                <span className="pad-index">NO.{String(idx + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="pass-body">
                 <button
                   id={`player-avatar-btn-${idx}`}
                   type="button"
                   className="avatar-cycle-btn"
-                  style={{ background: `${player.color}22` }}
+                  style={{ background: player.color }}
                   onClick={() => cycleAvatar(idx)}
                   title="Cycle holiday avatar"
                 >
@@ -200,23 +197,108 @@ export function LobbyView({
                   aria-label={`Player ${idx + 1} name`}
                 />
               </div>
-            ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Zone 3: Asymmetric Lower Split — Deck Vault (Left) & Hardware Control Box (Right) */}
+      <div className="lobby-lower-split">
+        {/* Left: Collectible Cartridge Vault */}
+        <div className="ceramic-box vault-console">
+          <div className="panel-header">
+            <div>
+              <h2>
+                The Deck Vault ({config.selected_category_ids.length}/{pack.categories.length})
+              </h2>
+              <p className="panel-hint">Snap foil cartridges into tonight&apos;s lineup.</p>
+            </div>
+            <button
+              id="studio-friends-lore-btn"
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => onOpenStudio('friends-lore')}
+              title="Customize Friends Lore questions"
+            >
+              <Sparkles size={14} />
+              Customize Lore
+            </button>
           </div>
 
-          <div className="rules-divider" />
+          <div className="vault-grid">
+            {pack.categories.map((cat, idx) => {
+              const selected = config.selected_category_ids.includes(cat.id);
+              const count = questionCountByCategory(cat.id);
+              const theme = getCategoryTheme(cat.id, idx);
 
-          <div className="panel-header" style={{ marginBottom: '0.9rem' }}>
+              return (
+                <button
+                  key={cat.id}
+                  id={`cat-toggle-${cat.id}`}
+                  type="button"
+                  className={`vault-cartridge ${selected ? 'selected' : ''}`}
+                  style={{
+                    ['--cat-bg' as string]: theme.bg,
+                    ['--cat-ink' as string]: theme.ink,
+                    ['--cat-accent' as string]: theme.accent,
+                  }}
+                  onClick={() => toggleCategory(cat.id)}
+                >
+                  <div className="cartridge-top">
+                    <span className="cartridge-suit" aria-hidden="true">
+                      {theme.suit}
+                    </span>
+                    <span className={`cartridge-stamp ${selected ? 'on' : 'off'}`}>
+                      {selected ? (
+                        <>
+                          <Check size={11} strokeWidth={3} />
+                          IN PLAY
+                        </>
+                      ) : (
+                        'BENCHED'
+                      )}
+                    </span>
+                  </div>
+
+                  <div className="cartridge-mid">
+                    <span className="cartridge-emoji" aria-hidden="true">
+                      {cat.icon}
+                    </span>
+                    <div className="cartridge-name">{cat.name}</div>
+                    <div className="cartridge-tagline">{cat.tagline}</div>
+                  </div>
+
+                  <div className="cartridge-bottom">
+                    <span className="count-chip">{count} CARDS</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Right: Butter Yellow Hardware Control Box */}
+        <div className="rules-console">
+          <div className="console-screws" aria-hidden="true">
+            <span className="screw-dot" />
+            <span className="screw-dot" />
+          </div>
+
+          <div className="panel-header">
             <div>
-              <h2>Game Rules</h2>
-              <p className="panel-hint">Tune board depth, timer, steals, and scoring to fit your party.</p>
+              <h2>Control Deck</h2>
+              <p className="panel-hint">Dial in rules before going live on air.</p>
             </div>
           </div>
 
-          <div className="rules-grid">
-            <div className="field-group">
-              <span className="field-label">Questions per Category</span>
+          <div className="rules-ledger">
+            <div className="rule-line">
+              <div className="rule-copy">
+                <span className="rule-title">Cards per Category</span>
+                <span className="rule-sub">How many questions in each pack</span>
+              </div>
               <div className="segmented">
-                {[3, 4, 5, 6].map((n) => (
+                {CARDS_PER_DECK_OPTIONS.map((n) => (
                   <button
                     key={n}
                     id={`rows-count-btn-${n}`}
@@ -230,8 +312,31 @@ export function LobbyView({
               </div>
             </div>
 
-            <div className="field-group">
-              <span className="field-label">Question Timer</span>
+            <div className="rule-line">
+              <div className="rule-copy">
+                <span className="rule-title">Points per Question</span>
+                <span className="rule-sub">Flat value for every card drawn</span>
+              </div>
+              <div className="segmented">
+                {POINTS_OPTIONS.map((pts) => (
+                  <button
+                    key={pts}
+                    id={`points-per-q-btn-${pts}`}
+                    type="button"
+                    className={`seg-btn ${config.points_per_question === pts ? 'active' : ''}`}
+                    onClick={() => onChangeConfig({ ...config, points_per_question: pts })}
+                  >
+                    {pts}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rule-line">
+              <div className="rule-copy">
+                <span className="rule-title">Shot Clock</span>
+                <span className="rule-sub">Countdown to lock in an answer</span>
+              </div>
               <div className="segmented">
                 {[null, 15, 25, 30, 45].map((sec) => (
                   <button
@@ -247,38 +352,11 @@ export function LobbyView({
               </div>
             </div>
 
-            <div className="field-group full-span">
-              <span className="field-label">Point Values per Row</span>
-              <div className="segmented" style={{ marginBottom: '0.45rem' }}>
-                {POINT_PRESETS.map((preset) => {
-                  const isMatch =
-                    preset.values.join(',') === config.point_values.slice(0, 5).join(',');
-                  return (
-                    <button
-                      key={preset.label}
-                      type="button"
-                      className={`seg-btn ${isMatch ? 'active' : ''}`}
-                      onClick={() => onChangeConfig({ ...config, point_values: [...preset.values] })}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
+            <div className="rule-line">
+              <div className="rule-copy">
+                <span className="rule-title">Wrong Answer Penalty</span>
+                <span className="rule-sub">Deduction for missed guesses</span>
               </div>
-              <input
-                id="custom-points-input"
-                type="text"
-                className="text-input"
-                defaultValue={config.point_values.join(', ')}
-                key={config.point_values.join(',')}
-                onBlur={(e) => handlePointsTextChange(e.target.value)}
-                placeholder="100, 200, 300, 400, 500"
-                aria-label="Custom comma-separated point values"
-              />
-            </div>
-
-            <div className="field-group">
-              <span className="field-label">Wrong Answer Penalty</span>
               <div className="segmented">
                 {(
                   [
@@ -300,8 +378,11 @@ export function LobbyView({
               </div>
             </div>
 
-            <div className="field-group">
-              <span className="field-label">Board Control</span>
+            <div className="rule-line">
+              <div className="rule-copy">
+                <span className="rule-title">Turn Order</span>
+                <span className="rule-sub">Who picks the next foil pack</span>
+              </div>
               <div className="segmented">
                 <button
                   id="turn-always-next-btn"
@@ -322,156 +403,61 @@ export function LobbyView({
               </div>
             </div>
 
-            <div className="field-group full-span">
-              <div className="toggle-row">
-                <div className="toggle-copy">
-                  <span className="toggle-title">Steal on Miss</span>
-                  <span className="toggle-sub">
-                    When someone misses, another player can jump in for{' '}
-                    {Math.round(config.steal_points_fraction * 100)}% points.
-                  </span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  {config.allow_steal && (
-                    <button
-                      id="steal-fraction-toggle-btn"
-                      type="button"
-                      className="btn btn-light btn-sm"
-                      onClick={() =>
-                        onChangeConfig({
-                          ...config,
-                          steal_points_fraction: config.steal_points_fraction === 0.5 ? 1.0 : 0.5,
-                        })
-                      }
-                    >
-                      {config.steal_points_fraction === 0.5 ? '50% pts' : '100% pts'}
-                    </button>
-                  )}
-                  <button
-                    id="allow-steal-switch"
-                    type="button"
-                    role="switch"
-                    aria-checked={config.allow_steal}
-                    className={`switch ${config.allow_steal ? 'on' : ''}`}
-                    onClick={() =>
-                      onChangeConfig({ ...config, allow_steal: !config.allow_steal })
-                    }
-                  />
-                </div>
+            <div className="rule-line">
+              <div className="rule-copy">
+                <span className="rule-title">Shuffle Decks</span>
+                <span className="rule-sub">Draw cards in a fresh order each game</span>
               </div>
+              <button
+                id="shuffle-questions-switch"
+                type="button"
+                role="switch"
+                aria-checked={config.shuffle_questions}
+                className={`switch ${config.shuffle_questions ? 'on' : ''}`}
+                onClick={() =>
+                  onChangeConfig({ ...config, shuffle_questions: !config.shuffle_questions })
+                }
+              />
             </div>
 
-            <div className="field-group">
-              <div className="toggle-row">
-                <div className="toggle-copy">
-                  <span className="toggle-title">Shuffle Questions</span>
-                  <span className="toggle-sub">Mix pool each game</span>
-                </div>
-                <button
-                  id="shuffle-questions-switch"
-                  type="button"
-                  role="switch"
-                  aria-checked={config.shuffle_questions}
-                  className={`switch ${config.shuffle_questions ? 'on' : ''}`}
-                  onClick={() =>
-                    onChangeConfig({ ...config, shuffle_questions: !config.shuffle_questions })
-                  }
-                />
+            <div className="rule-line">
+              <div className="rule-copy">
+                <span className="rule-title">Shuffle Choices</span>
+                <span className="rule-sub">Randomize A–D option positions</span>
               </div>
+              <button
+                id="shuffle-choices-switch"
+                type="button"
+                role="switch"
+                aria-checked={config.shuffle_choices}
+                className={`switch ${config.shuffle_choices ? 'on' : ''}`}
+                onClick={() =>
+                  onChangeConfig({ ...config, shuffle_choices: !config.shuffle_choices })
+                }
+              />
             </div>
-
-            <div className="field-group">
-              <div className="toggle-row">
-                <div className="toggle-copy">
-                  <span className="toggle-title">Shuffle Choices</span>
-                  <span className="toggle-sub">Randomize A–D order</span>
-                </div>
-                <button
-                  id="shuffle-choices-switch"
-                  type="button"
-                  role="switch"
-                  aria-checked={config.shuffle_choices}
-                  className={`switch ${config.shuffle_choices ? 'on' : ''}`}
-                  onClick={() =>
-                    onChangeConfig({ ...config, shuffle_choices: !config.shuffle_choices })
-                  }
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Category Picker & Launch */}
-        <div className="spruce-panel panel-section">
-          <div className="panel-header">
-            <div>
-              <h2>Categories ({config.selected_category_ids.length}/{pack.categories.length})</h2>
-              <p className="panel-hint">Pick which categories appear on tonight&apos;s board.</p>
-            </div>
-            <button
-              id="studio-friends-lore-btn"
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => onOpenStudio('friends-lore')}
-              title="Customize Friends Lore questions"
-            >
-              <Sparkles size={14} />
-              Customize Lore
-            </button>
-          </div>
-
-          <div className="category-select-list">
-            {pack.categories.map((cat) => {
-              const selected = config.selected_category_ids.includes(cat.id);
-              const count = questionCountByCategory(cat.id);
-              return (
-                <button
-                  key={cat.id}
-                  id={`cat-toggle-${cat.id}`}
-                  type="button"
-                  className={`category-pick-item ${selected ? 'selected' : ''}`}
-                  onClick={() => toggleCategory(cat.id)}
-                >
-                  <div className="cat-pick-left">
-                    <span className="cat-icon-badge" aria-hidden="true">
-                      {cat.icon}
-                    </span>
-                    <div style={{ minWidth: 0 }}>
-                      <div className="cat-pick-name">{cat.name}</div>
-                      <div className="cat-pick-tagline">{cat.tagline}</div>
-                    </div>
-                  </div>
-                  <div className="cat-pick-meta">
-                    <span className="count-chip">{count} Qs</span>
-                    <span className="cat-check" aria-hidden="true">
-                      {selected ? <Check size={14} /> : null}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
           </div>
 
           <div className="summary-footer">
             <div className="summary-stats">
               <span>
-                Board size: <strong>{plannedTotalQuestions} questions</strong>
+                DECK: <strong>{plannedTotalQuestions} CARDS</strong>
               </span>
               <span>
-                Max row: <strong>{config.point_values[Math.min(config.questions_per_category - 1, config.point_values.length - 1)] ?? config.questions_per_category * 100} pts</strong>
+                VALUE: <strong>{config.points_per_question} PTS/CARD</strong>
               </span>
             </div>
 
             <button
               id="start-game-btn"
               type="button"
-              className="btn btn-primary btn-lg"
+              className="btn btn-lime btn-lg buzzer-start-btn"
               disabled={!canStart || busy}
               onClick={onStartGame}
               style={{ width: '100%' }}
             >
-              <Play size={18} />
-              {busy ? 'Setting up board…' : 'Start Friendsmas Night'}
+              <Play size={20} />
+              {busy ? 'DEALING PACKS…' : 'DEAL & START GAME NIGHT'}
             </button>
           </div>
         </div>

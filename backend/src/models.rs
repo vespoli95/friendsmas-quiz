@@ -76,17 +76,20 @@ pub struct PlayerSetup {
     pub color: String,
 }
 
+fn default_points_per_question() -> i32 {
+    100
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameConfig {
     pub selected_category_ids: Vec<String>,
     pub questions_per_category: usize,
-    pub point_values: Vec<i32>,
+    #[serde(default = "default_points_per_question")]
+    pub points_per_question: i32,
     pub players: Vec<PlayerSetup>,
     pub timer_seconds: Option<u32>,
     pub wrong_penalty: WrongAnswerPenalty,
     pub turn_rotation: TurnRotationMode,
-    pub allow_steal: bool,
-    pub steal_points_fraction: f32,
     pub shuffle_questions: bool,
     pub shuffle_choices: bool,
 }
@@ -96,51 +99,34 @@ impl GameConfig {
         Self {
             selected_category_ids: pack.categories.iter().map(|c| c.id.clone()).collect(),
             questions_per_category: 5,
-            point_values: vec![100, 200, 300, 400, 500],
+            points_per_question: 100,
             players: vec![
                 PlayerSetup {
                     name: "Player 1".to_string(),
                     avatar: "🎅".to_string(),
-                    color: "#B93848".to_string(),
+                    color: "#FF3B2F".to_string(),
                 },
                 PlayerSetup {
                     name: "Player 2".to_string(),
                     avatar: "🦌".to_string(),
-                    color: "#2D6A4F".to_string(),
+                    color: "#00B87C".to_string(),
                 },
                 PlayerSetup {
                     name: "Player 3".to_string(),
                     avatar: "⛄".to_string(),
-                    color: "#B6862C".to_string(),
+                    color: "#FF9124".to_string(),
                 },
                 PlayerSetup {
                     name: "Player 4".to_string(),
                     avatar: "🎁".to_string(),
-                    color: "#3A6B8C".to_string(),
+                    color: "#2AE8FF".to_string(),
                 },
             ],
             timer_seconds: Some(30),
             wrong_penalty: WrongAnswerPenalty::None,
             turn_rotation: TurnRotationMode::AlwaysNext,
-            allow_steal: true,
-            steal_points_fraction: 0.5,
             shuffle_questions: true,
             shuffle_choices: true,
-        }
-    }
-
-    pub fn points_for_row(&self, row_index: usize) -> i32 {
-        if let Some(&val) = self.point_values.get(row_index) {
-            val
-        } else if let Some(&last) = self.point_values.last() {
-            let step = if self.point_values.len() >= 2 {
-                (last - self.point_values[self.point_values.len() - 2]).max(50)
-            } else {
-                100
-            };
-            last + step * ((row_index + 1 - self.point_values.len()) as i32)
-        } else {
-            ((row_index + 1) as i32) * 100
         }
     }
 }
@@ -154,7 +140,6 @@ pub struct PlayerState {
     pub score: i32,
     pub correct_count: usize,
     pub wrong_count: usize,
-    pub steals_count: usize,
     pub current_streak: usize,
     pub best_streak: usize,
 }
@@ -193,14 +178,9 @@ pub struct ActiveQuestionView {
     pub category_name: String,
     pub category_icon: String,
     pub points: i32,
-    pub steal_points: i32,
     pub prompt: String,
     pub choices: [String; 4],
     pub answering_player_id: String,
-    pub is_steal_phase: bool,
-    pub awaiting_steal_pick: bool,
-    pub eliminated_choices: Vec<usize>,
-    pub attempted_player_ids: Vec<String>,
     pub resolved: bool,
     pub correct_index: Option<usize>,
     pub selected_index: Option<usize>,
@@ -217,7 +197,6 @@ pub struct HistoryEntry {
     pub points: i32,
     pub player_name: String,
     pub was_correct: bool,
-    pub was_steal: bool,
     pub points_delta: i32,
 }
 
@@ -277,14 +256,14 @@ pub struct SelectCellRequest {
 }
 
 #[derive(Debug, Deserialize)]
-pub struct SubmitAnswerRequest {
-    /// None indicates timer expired without selection
-    pub choice_index: Option<usize>,
+pub struct SelectCategoryRequest {
+    pub category_id: String,
 }
 
 #[derive(Debug, Deserialize)]
-pub struct PickStealerRequest {
-    pub player_id: String,
+pub struct SubmitAnswerRequest {
+    /// None indicates timer expired without selection
+    pub choice_index: Option<usize>,
 }
 
 #[derive(Debug, Deserialize)]

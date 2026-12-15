@@ -46,11 +46,6 @@ interface ActiveQuestionInternal {
   cell_index: number;
   original_picker_index: number;
   answering_player_id: string;
-  steal_points: number;
-  is_steal_phase: boolean;
-  awaiting_steal_pick: boolean;
-  eliminated_choices: number[];
-  attempted_player_ids: string[];
   resolved: boolean;
   selected_index: number | null;
   was_correct: boolean | null;
@@ -66,36 +61,19 @@ function defaultConfigForPack(pack: QuizPack): GameConfig {
   return {
     selected_category_ids: pack.categories.map((c) => c.id),
     questions_per_category: 5,
-    point_values: [100, 200, 300, 400, 500],
+    points_per_question: 100,
     players: [
-      { name: 'Player 1', avatar: '🎅', color: '#B93848' },
-      { name: 'Player 2', avatar: '🦌', color: '#2D6A4F' },
-      { name: 'Player 3', avatar: '⛄', color: '#B6862C' },
-      { name: 'Player 4', avatar: '🎁', color: '#3A6B8C' },
+      { name: 'Player 1', avatar: '🎅', color: '#FF3B2F' },
+      { name: 'Player 2', avatar: '🦌', color: '#00B87C' },
+      { name: 'Player 3', avatar: '⛄', color: '#FF9124' },
+      { name: 'Player 4', avatar: '🎁', color: '#2AE8FF' },
     ],
     timer_seconds: 30,
     wrong_penalty: 'none',
     turn_rotation: 'always_next',
-    allow_steal: true,
-    steal_points_fraction: 0.5,
     shuffle_questions: true,
     shuffle_choices: true,
   };
-}
-
-function pointsForRow(config: GameConfig, rowIndex: number): number {
-  if (rowIndex < config.point_values.length) {
-    return config.point_values[rowIndex];
-  }
-  if (config.point_values.length > 0) {
-    const last = config.point_values[config.point_values.length - 1];
-    const step =
-      config.point_values.length >= 2
-        ? Math.max(50, last - config.point_values[config.point_values.length - 2])
-        : 100;
-    return last + step * (rowIndex + 1 - config.point_values.length);
-  }
-  return (rowIndex + 1) * 100;
 }
 
 function shuffleInPlace<T>(items: T[]): T[] {
@@ -609,6 +587,9 @@ class LocalQuizEngine {
     if (config.questions_per_category <= 0) {
       config.questions_per_category = 1;
     }
+    if (!Number.isFinite(config.points_per_question) || config.points_per_question <= 0) {
+      config.points_per_question = 100;
+    }
 
     const activeCategories = config.selected_category_ids
       .map((id) => this.pack.categories.find((c) => c.id === id))
@@ -628,7 +609,6 @@ class LocalQuizEngine {
         shuffleInPlace(catQuestions);
       }
       catQuestions.splice(config.questions_per_category);
-      catQuestions.sort((a, b) => a.difficulty - b.difficulty);
 
       catQuestions.forEach((q, rowIndex) => {
         let choices = [...q.choices] as [string, string, string, string];
@@ -651,7 +631,7 @@ class LocalQuizEngine {
           category_name: cat.name,
           category_icon: cat.icon,
           row_index: rowIndex,
-          points: pointsForRow(config, rowIndex),
+          points: config.points_per_question,
           prompt: q.prompt,
           choices,
           correct_index: correctIndex,
@@ -677,7 +657,6 @@ class LocalQuizEngine {
       score: 0,
       correct_count: 0,
       wrong_count: 0,
-      steals_count: 0,
       current_streak: 0,
       best_streak: 0,
     }));
@@ -710,18 +689,10 @@ class LocalQuizEngine {
       throw new Error('No active player found.');
     }
 
-    const frac = Math.min(1, Math.max(0.1, this.config.steal_points_fraction));
-    const stealPoints = Math.max(25, Math.round(this.board[cellIndex].points * frac));
-
     this.activeQuestion = {
       cell_index: cellIndex,
       original_picker_index: this.currentPlayerIndex,
       answering_player_id: currentPlayer.id,
-      steal_points: stealPoints,
-      is_steal_phase: false,
-      awaiting_steal_pick: false,
-      eliminated_choices: [],
-      attempted_player_ids: [],
       resolved: false,
       selected_index: null,
       was_correct: null,
@@ -730,6 +701,23 @@ class LocalQuizEngine {
     };
     this.phase = 'question';
     return this.view();
+  }
+
+  selectCategory(categoryId: string): GameStateView {
+    this.requireIfGated();
+    if (this.phase !== 'board') {
+      throw new Error('Cannot select a question right now.');
+    }
+    if (!this.categories.some((c) => c.id === categoryId)) {
+      throw new Error(`Category '${categoryId}' not found.`);
+    }
+    const nextCell = this.board.find(
+      (c) => c.category_id === categoryId && c.status === 'available'
+    );
+    if (!nextCell) {
+      throw new Error('No questions left in that category.');
+    }
+    return this.selectCell(nextCell.cell_id);
   }
 
   submitAnswer(choiceIndex: number | null): GameStateView {
@@ -741,15 +729,9 @@ class LocalQuizEngine {
     if (active.resolved) {
       throw new Error('This question is already resolved.');
     }
-    if (active.awaiting_steal_pick) {
-      throw new Error('Choose a player to steal or skip steal first.');
-    }
     if (choiceIndex !== null) {
       if (choiceIndex < 0 || choiceIndex > 3) {
         throw new Error('Choice index must be between 0 and 3.');
-      }
-      if (active.eliminated_choices.includes(choiceIndex)) {
-        throw new Error('That choice was already eliminated.');
       }
     }
 
@@ -760,12 +742,9 @@ class LocalQuizEngine {
     }
     const player = this.players[playerIdx];
     const isCorrect = choiceIndex === cell.correct_index;
-    const valueAtStake = active.is_steal_phase ? active.steal_points : cell.points;
+    const valueAtStake = cell.points;
 
     active.selected_index = choiceIndex;
-    if (!active.attempted_player_ids.includes(active.answering_player_id)) {
-      active.attempted_player_ids.push(active.answering_player_id);
-    }
 
     if (isCorrect) {
       player.score += valueAtStake;
@@ -773,9 +752,6 @@ class LocalQuizEngine {
       player.current_streak += 1;
       if (player.current_streak > player.best_streak) {
         player.best_streak = player.current_streak;
-      }
-      if (active.is_steal_phase) {
-        player.steals_count += 1;
       }
 
       cell.status = 'answered';
@@ -785,9 +761,7 @@ class LocalQuizEngine {
       active.resolved = true;
       active.was_correct = true;
       active.points_delta = valueAtStake;
-      active.outcome_message = active.is_steal_phase
-        ? `${player.name} stole it for +${valueAtStake} pts!`
-        : `${player.name} nailed it for +${valueAtStake} pts!`;
+      active.outcome_message = `${player.name} nailed it for +${valueAtStake} pts!`;
 
       this.history.push({
         cell_id: cell.cell_id,
@@ -795,7 +769,6 @@ class LocalQuizEngine {
         points: valueAtStake,
         player_name: player.name,
         was_correct: true,
-        was_steal: active.is_steal_phase,
         points_delta: valueAtStake,
       });
 
@@ -815,103 +788,32 @@ class LocalQuizEngine {
       player.wrong_count += 1;
       player.current_streak = 0;
 
-      if (choiceIndex !== null && !active.eliminated_choices.includes(choiceIndex)) {
-        active.eliminated_choices.push(choiceIndex);
-      }
-
       this.history.push({
         cell_id: cell.cell_id,
         category_name: cell.category_name,
         points: valueAtStake,
         player_name: player.name,
         was_correct: false,
-        was_steal: active.is_steal_phase,
         points_delta: penalty,
       });
 
-      const canOfferSteal =
-        this.config.allow_steal &&
-        !active.is_steal_phase &&
-        this.players.length > 1 &&
-        active.eliminated_choices.length < 4;
+      cell.status = 'answered';
+      cell.answered_by_player_id = null;
+      cell.was_correct = false;
 
-      if (canOfferSteal) {
-        active.is_steal_phase = true;
-        active.awaiting_steal_pick = true;
-        active.was_correct = false;
-        active.points_delta = penalty;
-        active.outcome_message =
-          choiceIndex === null
-            ? `Time's up for ${player.name}! Steal is open for +${active.steal_points} pts.`
-            : penalty < 0
-              ? `${player.name} missed (${penalty} pts). Steal is open for +${active.steal_points} pts!`
-              : `${player.name} missed! Anyone want to steal for +${active.steal_points} pts?`;
-      } else {
-        cell.status = 'answered';
-        cell.answered_by_player_id = null;
-        cell.was_correct = false;
+      active.resolved = true;
+      active.was_correct = false;
+      active.points_delta = penalty;
+      active.outcome_message =
+        choiceIndex === null
+          ? `Time's up for ${player.name}!`
+          : penalty < 0
+            ? `${player.name} missed (${penalty} pts).`
+            : `${player.name} missed! Better luck next round.`;
 
-        active.resolved = true;
-        active.was_correct = false;
-        active.points_delta = penalty;
-        active.outcome_message =
-          choiceIndex === null
-            ? `Time's up for ${player.name}!`
-            : penalty < 0
-              ? `${player.name} missed (${penalty} pts).`
-              : `${player.name} missed! Better luck next round.`;
-
-        this.currentPlayerIndex = (active.original_picker_index + 1) % this.players.length;
-      }
+      this.currentPlayerIndex = (active.original_picker_index + 1) % this.players.length;
     }
 
-    return this.view();
-  }
-
-  pickStealer(playerId: string): GameStateView {
-    this.requireIfGated();
-    if (this.phase !== 'question' || !this.activeQuestion) {
-      throw new Error('Not currently in a question.');
-    }
-    const active = this.activeQuestion;
-    if (!active.awaiting_steal_pick || active.resolved) {
-      throw new Error('Steal selection is not active.');
-    }
-    if (!this.players.some((p) => p.id === playerId)) {
-      throw new Error('Selected player does not exist.');
-    }
-    if (active.attempted_player_ids.includes(playerId)) {
-      throw new Error('That player already attempted this question.');
-    }
-
-    active.answering_player_id = playerId;
-    active.awaiting_steal_pick = false;
-    active.selected_index = null;
-    active.was_correct = null;
-    active.outcome_message = null;
-    active.points_delta = null;
-    return this.view();
-  }
-
-  skipSteal(): GameStateView {
-    this.requireIfGated();
-    if (this.phase !== 'question' || !this.activeQuestion) {
-      throw new Error('Not currently in a question.');
-    }
-    const active = this.activeQuestion;
-    if (!active.awaiting_steal_pick || active.resolved) {
-      throw new Error('Steal selection is not active.');
-    }
-    const cell = this.board[active.cell_index];
-    cell.status = 'answered';
-    cell.answered_by_player_id = null;
-    cell.was_correct = false;
-
-    active.awaiting_steal_pick = false;
-    active.resolved = true;
-    active.was_correct = false;
-    active.outcome_message = 'No steal — here is the right answer!';
-    this.currentPlayerIndex = (active.original_picker_index + 1) % this.players.length;
     return this.view();
   }
 
@@ -987,14 +889,9 @@ class LocalQuizEngine {
         category_name: cell.category_name,
         category_icon: String(cell.category_icon),
         points: cell.points,
-        steal_points: aq.steal_points,
         prompt: cell.prompt,
         choices: [...cell.choices] as [string, string, string, string],
         answering_player_id: aq.answering_player_id,
-        is_steal_phase: aq.is_steal_phase,
-        awaiting_steal_pick: aq.awaiting_steal_pick,
-        eliminated_choices: [...aq.eliminated_choices],
-        attempted_player_ids: [...aq.attempted_player_ids],
         resolved: aq.resolved,
         correct_index: aq.resolved ? cell.correct_index : null,
         selected_index: aq.selected_index,

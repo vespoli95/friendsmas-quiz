@@ -19,7 +19,6 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
   const third = ranked[2];
 
   const streakLeader = [...game.players].sort((a, b) => b.best_streak - a.best_streak)[0];
-  const stealLeader = [...game.players].sort((a, b) => b.steals_count - a.steals_count)[0];
   const sharpShooter = [...game.players]
     .filter((p) => p.correct_count + p.wrong_count > 0)
     .sort((a, b) => {
@@ -30,22 +29,33 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
 
   return (
     <section className="victory-container" aria-label="Final Results">
-      <div style={{ color: 'var(--accent-gold)', fontSize: '2rem', marginBottom: '0.2rem' }}>
-        <Trophy size={38} />
+      <div className="victory-hero">
+        <div className="victory-confetti" aria-hidden="true">
+          <span className="confetti-shape s1">★</span>
+          <span className="confetti-shape s2">◆</span>
+          <span className="confetti-shape s3">●</span>
+          <span className="confetti-shape s4">▲</span>
+          <span className="confetti-shape s5">✦</span>
+          <span className="confetti-shape s6">★</span>
+        </div>
+
+        <div className="victory-trophy-badge" aria-hidden="true">
+          <Trophy size={34} />
+        </div>
+        <h1 className="victory-title">
+          {winner ? `${winner.avatar} ${winner.name} Wins Friendsmas!` : 'Friendsmas Trivia Complete!'}
+        </h1>
+        <p className="victory-subtitle">
+          {game.answered_cells} {game.answered_cells === 1 ? 'CARD' : 'CARDS'} PLAYED ACROSS{' '}
+          {game.categories.length} {game.categories.length === 1 ? 'PACK' : 'PACKS'}
+        </p>
       </div>
-      <h1 className="victory-title">
-        {winner ? `${winner.avatar} ${winner.name} Wins Friendsmas!` : 'Friendsmas Trivia Complete!'}
-      </h1>
-      <p style={{ color: 'var(--text-light-muted)', margin: 0 }}>
-        {game.answered_cells} {game.answered_cells === 1 ? 'question' : 'questions'} played across{' '}
-        {game.categories.length} {game.categories.length === 1 ? 'category' : 'categories'}
-      </p>
 
       {/* Top 3 Podium */}
       <div className="podium-grid">
         {second && (
           <div className="podium-place second">
-            <span className="podium-rank">2nd Place</span>
+            <span className="podium-rank">2ND PLACE</span>
             <span className="podium-avatar" aria-hidden="true">
               {second.avatar}
             </span>
@@ -56,7 +66,7 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
 
         {winner && (
           <div className="podium-place first">
-            <span className="podium-rank">Champion</span>
+            <span className="podium-rank">★ CHAMPION ★</span>
             <span className="podium-avatar" aria-hidden="true">
               {winner.avatar}
             </span>
@@ -67,7 +77,7 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
 
         {third && (
           <div className="podium-place third">
-            <span className="podium-rank">3rd Place</span>
+            <span className="podium-rank">3RD PLACE</span>
             <span className="podium-avatar" aria-hidden="true">
               {third.avatar}
             </span>
@@ -86,18 +96,6 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
               {streakLeader.avatar} {streakLeader.name}
             </div>
             <div className="award-detail">{streakLeader.best_streak} right in a row</div>
-          </div>
-        )}
-
-        {stealLeader && stealLeader.steals_count > 0 && (
-          <div className="award-card">
-            <div className="award-label">Holiday Bandit</div>
-            <div className="award-winner">
-              {stealLeader.avatar} {stealLeader.name}
-            </div>
-            <div className="award-detail">
-              {stealLeader.steals_count} successful steal{stealLeader.steals_count > 1 ? 's' : ''}
-            </div>
           </div>
         )}
 
@@ -121,14 +119,13 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
       </div>
 
       {/* Full Standings Table */}
-      <div className="parchment-panel" style={{ overflow: 'hidden', marginBottom: '1.75rem' }}>
+      <div className="ceramic-box" style={{ overflow: 'hidden', marginBottom: '1.75rem' }}>
         <table className="standings-table">
           <thead>
             <tr>
               <th>Rank</th>
               <th>Player</th>
               <th>Correct</th>
-              <th>Steals</th>
               <th>Best Streak</th>
               <th style={{ textAlign: 'right' }}>Score</th>
             </tr>
@@ -143,9 +140,8 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
                 <td>
                   {player.correct_count} / {player.correct_count + player.wrong_count}
                 </td>
-                <td>{player.steals_count}</td>
                 <td>{player.best_streak}</td>
-                <td style={{ textAlign: 'right', fontFamily: 'var(--font-display)', fontWeight: 800 }}>
+                <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
                   {player.score}
                 </td>
               </tr>
@@ -158,7 +154,7 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
         <button
           id="play-again-btn"
           type="button"
-          className="btn btn-primary btn-lg"
+          className="btn btn-lime btn-lg"
           onClick={onPlayAgain}
           disabled={busy}
         >

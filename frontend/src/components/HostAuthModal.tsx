@@ -139,7 +139,7 @@ export function HostAuthModal({
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Host Authentication">
-      <div className="parchment-panel auth-modal">
+      <div className="paper-sheet auth-modal">
         <div className="auth-modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <span className="auth-badge-icon" aria-hidden="true">
@@ -183,13 +183,7 @@ export function HostAuthModal({
           </div>
         )}
         {notice && (
-          <div
-            className="lore-tip-banner"
-            style={{
-              background: 'var(--accent-pine-soft)',
-              borderColor: 'hsla(150, 56%, 34%, 0.3)',
-            }}
-          >
+          <div className="notice-banner">
             {notice}
           </div>
         )}
@@ -199,8 +193,7 @@ export function HostAuthModal({
           <form onSubmit={handleSetup} className="auth-form">
             <p className="auth-description">
               Set a simple Host Passcode to protect Question Studio answers, custom category edits,
-              and live host controls (<code>±50</code> score tweaks, turn overrides, and early game
-              finish).
+              and live host controls (score tweaks, turn overrides, and early game finish).
             </p>
             <div className="field-group">
               <label className="field-label" htmlFor="setup-passcode-input">

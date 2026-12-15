@@ -109,9 +109,9 @@ export default function App() {
     runAction(() => api.startGame(draftConfig), () => sound.selectTile(soundEnabled));
   };
 
-  const handleSelectCell = (cellId: string) => {
+  const handleSelectCategory = (categoryId: string) => {
     sound.selectTile(soundEnabled);
-    runAction(() => api.selectCell(cellId));
+    runAction(() => api.selectCategory(categoryId));
   };
 
   const handleSubmitAnswer = (choiceIndex: number | null) => {
@@ -125,15 +125,6 @@ export default function App() {
         }
       }
     );
-  };
-
-  const handlePickStealer = (playerId: string) => {
-    sound.selectTile(soundEnabled);
-    runAction(() => api.pickStealer(playerId));
-  };
-
-  const handleSkipSteal = () => {
-    runAction(() => api.skipSteal());
   };
 
   const handleContinue = () => {
@@ -252,10 +243,10 @@ export default function App() {
 
   const modeLabel =
     auth?.mode === 'backend'
-      ? 'Rust Server'
+      ? 'CH.25 · RUST SERVER'
       : auth?.mode === 'browser'
-        ? 'Browser Mode'
-        : 'Starting…';
+        ? 'CH.25 · BROWSER'
+        : 'TUNING IN…';
 
   const authBtnLabel = !auth?.configured
     ? 'Set Host PIN'
@@ -263,86 +254,121 @@ export default function App() {
       ? 'Host Unlocked'
       : 'Host Locked';
 
+  const activeCategoryIndex =
+    game?.active_question
+      ? Math.max(
+          0,
+          game.categories.findIndex((c) => c.id === game.active_question?.category_id)
+        )
+      : 0;
+
+  const activeCategoryCells = game?.active_question
+    ? game.board
+        .filter((cell) => cell.category_id === game.active_question?.category_id)
+        .sort((a, b) => a.row_index - b.row_index)
+    : [];
+
+  const activeCardNumber = game?.active_question
+    ? Math.max(
+        1,
+        activeCategoryCells.findIndex((c) => c.cell_id === game.active_question?.cell_id) + 1
+      )
+    : 1;
+
+  const tickerText = `★ ${publicPack?.title?.toUpperCase() ?? 'FRIENDSMAS TRIVIA'} ★ CH.25 YULE-O-MATIC BROADCAST ★ RIP A FOIL PACK ★ LOCK YOUR ANSWER ★ NO MERCY ON THE BUZZER ★ `;
+
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="brand">
-          <div className="brand-mark" aria-hidden="true">
-            🎄
-          </div>
-          <div>
-            <p className="brand-title font-display">{publicPack?.title ?? 'Friendsmas Trivia'}</p>
-            <p className="brand-subtitle">
-              {game?.phase === 'board' || game?.phase === 'question'
-                ? `Live Game Night · ${modeLabel}`
-                : `Configurable Holiday Quiz · ${modeLabel}`}
+      <div className="broadcast-marquee" aria-label="Broadcast ticker">
+        <div className="marquee-track">
+          <span>{tickerText.repeat(3)}</span>
+          <span aria-hidden="true">{tickerText.repeat(3)}</span>
+        </div>
+      </div>
+
+      <header className="broadcast-dock">
+        <div className="broadcast-dock-inner">
+          <div className="channel-plaque">
+            <div className="channel-badge-row">
+              <span className="on-air-pill">
+                <span className="on-air-dot" aria-hidden="true" />
+                ON AIR
+              </span>
+              <span className="masthead-stamp">
+                {game?.phase === 'board' || game?.phase === 'question'
+                  ? `LIVE STAGE · ${modeLabel}`
+                  : `BACKSTAGE · ${modeLabel}`}
+              </span>
+            </div>
+            <p className="masthead-title font-display">
+              {publicPack?.title ?? 'Friendsmas Trivia'}
             </p>
           </div>
-        </div>
 
-        <div className="topbar-actions">
-          <button
-            id="toggle-sound-btn"
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={() => setSoundEnabled((s) => !s)}
-            title={soundEnabled ? 'Mute sound effects' : 'Unmute sound effects'}
-          >
-            {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
-            {soundEnabled ? 'Sound On' : 'Muted'}
-          </button>
-
-          {auth && (
+          <div className="masthead-actions">
             <button
-              id="host-auth-btn"
+              id="toggle-sound-btn"
               type="button"
-              className={`btn btn-sm ${
-                !auth.configured
-                  ? 'btn-ghost'
-                  : auth.authenticated
-                    ? 'btn-gold'
-                    : 'btn-primary'
-              }`}
-              onClick={() => {
-                setPendingStudio({ open: false });
-                setAuthModalOpen(true);
-              }}
+              className={`btn btn-sm ${soundEnabled ? 'btn-lime' : 'btn-ghost'}`}
+              onClick={() => setSoundEnabled((s) => !s)}
+              title={soundEnabled ? 'Mute sound effects' : 'Unmute sound effects'}
             >
-              {!auth.configured ? (
-                <KeyRound size={15} />
-              ) : auth.authenticated ? (
-                <Unlock size={15} />
-              ) : (
-                <Lock size={15} />
-              )}
-              {authBtnLabel}
+              {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+              {soundEnabled ? 'SFX On' : 'Muted'}
             </button>
-          )}
 
-          {!isLockedGate && (
-            <button
-              id="topbar-studio-btn"
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => handleOpenStudio()}
-            >
-              <SlidersHorizontal size={15} />
-              Question Studio
-            </button>
-          )}
+            {auth && (
+              <button
+                id="host-auth-btn"
+                type="button"
+                className={`btn btn-sm ${
+                  !auth.configured
+                    ? 'btn-ghost'
+                    : auth.authenticated
+                      ? 'btn-gold'
+                      : 'btn-primary'
+                }`}
+                onClick={() => {
+                  setPendingStudio({ open: false });
+                  setAuthModalOpen(true);
+                }}
+              >
+                {!auth.configured ? (
+                  <KeyRound size={15} />
+                ) : auth.authenticated ? (
+                  <Unlock size={15} />
+                ) : (
+                  <Lock size={15} />
+                )}
+                {authBtnLabel}
+              </button>
+            )}
 
-          {!isLockedGate && game && game.phase !== 'lobby' && (
-            <button
-              id="topbar-lobby-btn"
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={handleResetToLobby}
-              disabled={busy}
-            >
-              <RotateCcw size={15} />
-              New Setup
-            </button>
-          )}
+            {!isLockedGate && (
+              <button
+                id="topbar-studio-btn"
+                type="button"
+                className="btn btn-cyan btn-sm"
+                onClick={() => handleOpenStudio()}
+              >
+                <SlidersHorizontal size={15} />
+                Question Studio
+              </button>
+            )}
+
+            {!isLockedGate && game && game.phase !== 'lobby' && (
+              <button
+                id="topbar-lobby-btn"
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={handleResetToLobby}
+                disabled={busy}
+              >
+                <RotateCcw size={15} />
+                New Setup
+              </button>
+            )}
+          </div>
         </div>
       </header>
 
@@ -362,13 +388,13 @@ export default function App() {
 
         {isLockedGate ? (
           <section className="gate-wrapper" aria-label="Host Passcode Gate">
-            <div className="parchment-panel gate-card">
+            <div className="paper-sheet gate-card">
               <div className="gate-icon" aria-hidden="true">
-                <Lock size={28} />
+                <Lock size={26} />
               </div>
-              <h1 style={{ margin: '0 0 0.45rem', fontSize: '1.9rem' }}>Friendsmas Trivia</h1>
+              <h1 style={{ margin: '0 0 0.45rem', fontSize: '1.85rem' }}>Friendsmas Trivia</h1>
               <p className="panel-hint" style={{ margin: '0 0 1.35rem' }}>
-                Enter the Host Passcode to unlock tonight&apos;s game board.
+                Enter the Host Passcode to unlock tonight&apos;s quiz table.
               </p>
 
               {gateError && (
@@ -403,11 +429,11 @@ export default function App() {
           </section>
         ) : !publicPack || !game || !draftConfig ? (
           <div
-            className="spruce-panel panel-section"
+            className="paper-sheet panel-section"
             style={{ textAlign: 'center', padding: '3rem' }}
           >
             <h2 className="font-display">Loading Friendsmas Trivia…</h2>
-            <p className="panel-hint">Checking backend status and loading categories.</p>
+            <p className="panel-hint">Checking backend status and loading category decks.</p>
           </div>
         ) : game.phase === 'lobby' ? (
           <LobbyView
@@ -429,7 +455,7 @@ export default function App() {
           <GameBoardView
             game={game}
             canUseHostControls={canUseHostControls}
-            onSelectCell={handleSelectCell}
+            onSelectCategory={handleSelectCategory}
             onAdjustScore={handleAdjustScore}
             onSetTurn={handleSetTurn}
             onFinishEarly={handleFinishEarly}
@@ -440,13 +466,15 @@ export default function App() {
 
       {game?.phase === 'question' && game.active_question && !isLockedGate && (
         <QuestionModal
+          key={`${game.active_question.cell_id}:${game.active_question.answering_player_id}`}
           question={game.active_question}
           players={game.players}
           timerSeconds={game.config.timer_seconds}
           soundEnabled={soundEnabled}
+          cardNumber={activeCardNumber}
+          categoryTotal={Math.max(1, activeCategoryCells.length)}
+          categoryIndex={activeCategoryIndex}
           onSubmitAnswer={handleSubmitAnswer}
-          onPickStealer={handlePickStealer}
-          onSkipSteal={handleSkipSteal}
           onContinue={handleContinue}
           busy={busy}
         />
@@ -456,6 +484,7 @@ export default function App() {
         <StudioModal
           pack={studioPack}
           initialCategoryId={studioCategoryId}
+          storageMode={auth?.mode ?? 'browser'}
           onPackUpdated={handlePackUpdated}
           onClose={() => setStudioOpen(false)}
         />

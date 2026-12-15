@@ -1,10 +1,11 @@
-import { Flame, Trophy } from 'lucide-react';
+import { ArrowRight, Flame, Trophy } from 'lucide-react';
+import { getCategoryTheme } from '../categoryThemes';
 import type { GameStateView } from '../types';
 
 interface GameBoardViewProps {
   game: GameStateView;
   canUseHostControls: boolean;
-  onSelectCell: (cellId: string) => void;
+  onSelectCategory: (categoryId: string) => void;
   onAdjustScore: (playerId: string, delta: number) => void;
   onSetTurn: (playerIndex: number) => void;
   onFinishEarly: () => void;
@@ -14,20 +15,21 @@ interface GameBoardViewProps {
 export function GameBoardView({
   game,
   canUseHostControls,
-  onSelectCell,
+  onSelectCategory,
   onAdjustScore,
   onSetTurn,
   onFinishEarly,
   busy,
 }: GameBoardViewProps) {
   const activePlayer = game.players[game.current_player_index];
+  const adjustStep = Math.max(1, Math.round(game.config.points_per_question / 2));
 
   const getPlayerById = (id: string | null) =>
     id ? game.players.find((p) => p.id === id) : undefined;
 
   return (
-    <section aria-label="Quiz Board">
-      {/* Scoreboard Strip */}
+    <section aria-label="Quiz Table">
+      {/* Contestant Podium Strip with Arcade LED Readouts */}
       <div className="scoreboard-strip" role="region" aria-label="Player Scores">
         {game.players.map((player, index) => {
           const isActive = index === game.current_player_index;
@@ -47,31 +49,35 @@ export function GameBoardView({
                     ? 'Click to pass turn to this player'
                     : undefined
               }
-              style={{ cursor: canPassTurn ? 'pointer' : 'default' }}
+              style={{
+                ['--player-accent' as string]: player.color,
+                cursor: canPassTurn ? 'pointer' : 'default',
+              }}
             >
               <div className="player-score-top">
                 <div className="player-id-group">
                   <span
                     className="player-avatar-dot"
-                    style={{ background: `${player.color}28` }}
+                    style={{ background: player.color }}
                     aria-hidden="true"
                   >
                     {player.avatar}
                   </span>
                   <span className="player-card-name">{player.name}</span>
                 </div>
-                {isActive && <span className="turn-tag">Picking</span>}
+                {isActive && <span className="turn-tag">★ ON STAGE</span>}
               </div>
 
               <div className="player-score-bottom">
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.45rem' }}>
-                  <span className="player-points">{player.score}</span>
+                <div className="led-score-group">
+                  <span className="led-score-screen">{player.score}</span>
                   {player.current_streak >= 2 && (
                     <span className="streak-badge" title="Current answer streak">
                       <Flame size={12} style={{ verticalAlign: '-1px' }} /> {player.current_streak}
                     </span>
                   )}
                 </div>
+
                 {canUseHostControls && (
                   <div
                     className="player-mini-controls"
@@ -81,21 +87,21 @@ export function GameBoardView({
                       id={`score-minus-${player.id}`}
                       type="button"
                       className="mini-adjust"
-                      onClick={() => onAdjustScore(player.id, -50)}
-                      title="Subtract 50 points"
+                      onClick={() => onAdjustScore(player.id, -adjustStep)}
+                      title={`Subtract ${adjustStep} points`}
                       disabled={busy}
                     >
-                      −50
+                      −{adjustStep}
                     </button>
                     <button
                       id={`score-plus-${player.id}`}
                       type="button"
                       className="mini-adjust"
-                      onClick={() => onAdjustScore(player.id, 50)}
-                      title="Add 50 points"
+                      onClick={() => onAdjustScore(player.id, adjustStep)}
+                      title={`Add ${adjustStep} points`}
                       disabled={busy}
                     >
-                      +50
+                      +{adjustStep}
                     </button>
                   </div>
                 )}
@@ -105,27 +111,36 @@ export function GameBoardView({
         })}
       </div>
 
-      {/* Turn Status Bar */}
-      <div className="board-status-bar">
+      {/* Turn Chyron Banner */}
+      <div className="table-status-bar">
         <div className="turn-announcement">
           {activePlayer ? (
             <>
-              <span aria-hidden="true">{activePlayer.avatar}</span>{' '}
-              <strong>{activePlayer.name}</strong>&apos;s pick — choose a category &amp; point value
+              <span
+                className="chyron-avatar"
+                style={{ background: activePlayer.color }}
+                aria-hidden="true"
+              >
+                {activePlayer.avatar}
+              </span>
+              <span>
+                <strong>{activePlayer.name}</strong>&apos;s turn — Rip a foil pack to draw!
+              </span>
             </>
           ) : (
-            'Pick a tile to begin'
+            <span>Pick a foil pack to draw a card</span>
           )}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+        <div className="table-status-right">
           <span className="board-progress">
-            {game.answered_cells} / {game.total_cells} played
+            {String(game.answered_cells).padStart(2, '0')} /{' '}
+            {String(game.total_cells).padStart(2, '0')} PLAYED
           </span>
           {canUseHostControls && game.answered_cells > 0 && (
             <button
               id="finish-early-btn"
               type="button"
-              className="btn btn-ghost btn-sm"
+              className="btn btn-gold btn-sm"
               onClick={onFinishEarly}
               disabled={busy}
             >
@@ -136,59 +151,97 @@ export function GameBoardView({
         </div>
       </div>
 
-      {/* Jeopardy-Lite Board */}
-      <div
-        className="jeopardy-board"
-        style={{ ['--board-cols' as string]: Math.max(1, game.categories.length) }}
-      >
-        {game.categories.map((cat) => {
+      {/* Collectible Foil-Pack Category Decks */}
+      <div className="deck-grid">
+        {game.categories.map((cat, idx) => {
           const cells = game.board
             .filter((cell) => cell.category_id === cat.id)
             .sort((a, b) => a.row_index - b.row_index);
 
+          const remaining = cells.filter((c) => c.status === 'available').length;
+          const depleted = remaining === 0;
+          const stackDepth = remaining >= 3 ? 3 : remaining;
+          const theme = getCategoryTheme(cat.id, idx);
+
+          const winners = cells
+            .map((c) => getPlayerById(c.answered_by_player_id))
+            .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
           return (
-            <div key={cat.id} className="board-column">
-              <div className="category-header-tile">
-                <span className="category-header-icon" aria-hidden="true">
-                  {cat.icon}
+            <button
+              key={cat.id}
+              id={`category-deck-${cat.id}`}
+              type="button"
+              className={`category-deck-btn ${depleted ? 'depleted' : ''}`}
+              data-stack={stackDepth}
+              data-pattern={theme.pattern}
+              style={{
+                ['--cat-bg' as string]: theme.bg,
+                ['--cat-ink' as string]: theme.ink,
+                ['--cat-accent' as string]: theme.accent,
+              }}
+              disabled={depleted || busy}
+              onClick={() => onSelectCategory(cat.id)}
+              aria-label={
+                depleted
+                  ? `${cat.name} deck is empty`
+                  : `Draw next ${cat.name} question (${remaining} of ${cells.length} cards left)`
+              }
+            >
+              <span className="deck-crimp-top" aria-hidden="true" />
+
+              <div className="deck-top-row">
+                <span className="deck-counter-chip">
+                  {depleted
+                    ? '00 LEFT'
+                    : `${String(remaining).padStart(2, '0')} / ${String(cells.length).padStart(2, '0')}`}
                 </span>
-                <span className="category-header-name">{cat.name}</span>
+                <span className="deck-suit" aria-hidden="true">
+                  {theme.suit}
+                </span>
               </div>
 
-              {cells.map((cell) => {
-                const answered = cell.status === 'answered';
-                const winner = getPlayerById(cell.answered_by_player_id);
+              <div className="deck-center">
+                <span className="deck-medallion" aria-hidden="true">
+                  <span className="deck-icon">{cat.icon}</span>
+                </span>
+                <span className="deck-title">{cat.name}</span>
+                {cat.tagline && <span className="deck-tagline">{cat.tagline}</span>}
+              </div>
 
-                return (
-                  <button
-                    key={cell.cell_id}
-                    id={`board-cell-${cell.cell_id}`}
-                    type="button"
-                    className={`board-cell-btn ${answered ? 'answered' : ''}`}
-                    disabled={answered || busy}
-                    onClick={() => onSelectCell(cell.cell_id)}
-                    aria-label={
-                      answered
-                        ? `${cat.name} for ${cell.points}, already played`
-                        : `Select ${cat.name} for ${cell.points} points`
-                    }
-                  >
-                    {answered ? (
-                      winner ? (
-                        <span className="cell-winner-pill">
-                          <span>{winner.avatar}</span>
-                          <span>{winner.name}</span>
-                        </span>
-                      ) : (
-                        <span>—</span>
-                      )
-                    ) : (
-                      <span>{cell.points}</span>
+              <div className="deck-footer">
+                <div className="deck-pips" aria-hidden="true">
+                  {cells.map((cell) => (
+                    <span
+                      key={cell.cell_id}
+                      className={`deck-pip ${cell.status === 'answered' ? 'played' : ''}`}
+                    />
+                  ))}
+                </div>
+
+                {depleted ? (
+                  <div className="deck-depleted-bar">
+                    <span className="deck-cleared-stamp">CLEARED!</span>
+                    {winners.length > 0 && (
+                      <div className="deck-winners-row">
+                        {winners.map((w, wIdx) => (
+                          <span key={`${w.id}-${wIdx}`} title={w.name}>
+                            {w.avatar}
+                          </span>
+                        ))}
+                      </div>
                     )}
-                  </button>
-                );
-              })}
-            </div>
+                  </div>
+                ) : (
+                  <div className="deck-action-bar">
+                    <span>RIP PACK</span>
+                    <ArrowRight size={14} strokeWidth={2.8} />
+                  </div>
+                )}
+              </div>
+
+              <span className="deck-crimp-bottom" aria-hidden="true" />
+            </button>
           );
         })}
       </div>
