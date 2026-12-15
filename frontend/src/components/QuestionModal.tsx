@@ -114,7 +114,6 @@ export function QuestionModal({
       : 100;
 
   const timerClass = timerPct <= 25 ? 'danger' : timerPct <= 50 ? 'warning' : '';
-  const pointsDisplay = question.points;
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="active-q-prompt">
@@ -139,7 +138,6 @@ export function QuestionModal({
           </div>
 
           <div className="q-ribbon-right">
-            <span className="q-points-tag">+{pointsDisplay} PTS</span>
             {answeringPlayer && (
               <span className="q-player-pill">
                 <span aria-hidden="true">{answeringPlayer.avatar}</span>

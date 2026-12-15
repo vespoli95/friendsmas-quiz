@@ -407,7 +407,6 @@ async fn create_question(
             req.choices[3].trim().to_string(),
         ],
         correct_index: req.correct_index,
-        difficulty: req.difficulty.clamp(1, 5),
         explanation: req
             .explanation
             .map(|e| e.trim().to_string())
@@ -455,7 +454,6 @@ async fn update_question(
             req.choices[3].trim().to_string(),
         ];
         q.correct_index = req.correct_index;
-        q.difficulty = req.difficulty.clamp(1, 5);
         q.explanation = req
             .explanation
             .map(|e| e.trim().to_string())

@@ -21,12 +21,12 @@ A configurable, category-deck multiple-choice quiz game built for Friendsmas gam
   - Explanations/lore notes revealed after each question
 - **Super Configurable:**
   - **Players:** 1 to 12 players, editable names, holiday avatars, turn-order shuffle, plus host score and turn-override controls
-  - **Rules:** Cards per category (3, 4, 5, 6, or 10), flat points per question (`10`, `50`, `100`, `250`), timer length, wrong-answer penalty (`None`, `−50%`, `−100%`), turn rotation (`Rotate Turns` vs `Winner Picks Next`), deck & choice shuffling
+  - **Rules:** All questions in each selected category deck, 1 point per correct answer, timer length, turn rotation (`Rotate Turns` vs `Winner Picks Next`), automatic deck & choice shuffling
   - **Config Studio:** Full CRUD for categories and questions, event title/subtitle branding, JSON pack export/import, and restore defaults
 
 ## Host Authentication
 
-You can protect **Question Studio** (question prompts, answers, edits), **live host controls** (`±50`, turn overrides, `Crown Winner`), or optionally **lock the entire app** (`Lock Entire App When Signed Out`):
+You can protect **Question Studio** (question prompts, answers, edits), **live host controls** (`±1`, turn overrides, `Crown Winner`), or optionally **lock the entire app** (`Lock Entire App When Signed Out`):
 
 1. **Quick In-App Setup:** Click **Set Host PIN** in the top bar (or open **Host Mode**) to set a passcode (minimum 4 characters). Only a salted SHA-256 hash is stored (`backend/data/host_auth.json` on the server, or `localStorage` in Browser Mode). Use **Lock Host Mode** / **Host Locked** anytime.
 2. **GitHub Pages Repo Secret (`HOST_PASSCODE`):** To enforce the same host passcode across all browsers visiting your GitHub Pages site:

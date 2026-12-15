@@ -32,7 +32,6 @@ interface QuestionDraft {
   prompt: string;
   choices: [string, string, string, string];
   correct_index: number;
-  difficulty: number;
   explanation: string;
 }
 
@@ -86,7 +85,6 @@ export function StudioModal({
       prompt: '',
       choices: ['', '', '', ''],
       correct_index: 0,
-      difficulty: 2,
       explanation: '',
     });
   };
@@ -98,7 +96,6 @@ export function StudioModal({
       prompt: q.prompt,
       choices: [...q.choices] as [string, string, string, string],
       correct_index: q.correct_index,
-      difficulty: q.difficulty,
       explanation: q.explanation ?? '',
     });
   };
@@ -114,7 +111,6 @@ export function StudioModal({
         prompt: editingDraft.prompt,
         choices: editingDraft.choices,
         correct_index: editingDraft.correct_index,
-        difficulty: editingDraft.difficulty,
         explanation: editingDraft.explanation.trim() ? editingDraft.explanation.trim() : null,
       };
       if (editingDraft.id) {
@@ -275,9 +271,7 @@ export function StudioModal({
     }
   };
 
-  const filteredQuestions = pack.questions
-    .filter((q) => q.category_id === selectedCatId)
-    .sort((a, b) => a.difficulty - b.difficulty);
+  const filteredQuestions = pack.questions.filter((q) => q.category_id === selectedCatId);
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Question & Category Studio">
@@ -394,7 +388,7 @@ export function StudioModal({
                   </h3>
 
                   <div className="rules-grid">
-                    <div className="field-group">
+                    <div className="field-group full-span">
                       <label className="field-label" htmlFor="q-draft-category">
                         Category
                       </label>
@@ -409,29 +403,6 @@ export function StudioModal({
                         {pack.categories.map((c) => (
                           <option key={c.id} value={c.id}>
                             {c.icon} {c.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="field-group">
-                      <label className="field-label" htmlFor="q-draft-difficulty">
-                        Difficulty (1 = Chill, 5 = Hard)
-                      </label>
-                      <select
-                        id="q-draft-difficulty"
-                        className="select-input"
-                        value={editingDraft.difficulty}
-                        onChange={(e) =>
-                          setEditingDraft({
-                            ...editingDraft,
-                            difficulty: parseInt(e.target.value, 10),
-                          })
-                        }
-                      >
-                        {[1, 2, 3, 4, 5].map((d) => (
-                          <option key={d} value={d}>
-                            Level {d} {d === 1 ? '(Warm-up)' : d === 5 ? '(Boss)' : ''}
                           </option>
                         ))}
                       </select>
@@ -539,12 +510,7 @@ export function StudioModal({
                   filteredQuestions.map((q) => (
                     <div key={q.id} className="studio-question-row">
                       <div style={{ minWidth: 0, flex: 1 }}>
-                        <p className="studio-q-prompt">
-                          <span style={{ color: 'var(--cobalt)', marginRight: '0.4rem', fontFamily: 'var(--font-mono)', fontSize: '0.82rem' }}>
-                            [L{q.difficulty}]
-                          </span>
-                          {q.prompt}
-                        </p>
+                        <p className="studio-q-prompt">{q.prompt}</p>
                         <div className="studio-q-choices">
                           {q.choices.map((c, idx) => (
                             <span

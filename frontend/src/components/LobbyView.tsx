@@ -14,9 +14,6 @@ const COLOR_POOL = [
   '#FFE347',
 ];
 
-const POINTS_OPTIONS = [10, 50, 100, 250];
-const CARDS_PER_DECK_OPTIONS = [3, 4, 5, 6, 10];
-
 interface LobbyViewProps {
   pack: PublicPackSummary;
   config: GameConfig;
@@ -91,8 +88,7 @@ export function LobbyView({
   };
 
   const plannedTotalQuestions = config.selected_category_ids.reduce((acc, catId) => {
-    const available = questionCountByCategory(catId);
-    return acc + Math.min(available, config.questions_per_category);
+    return acc + questionCountByCategory(catId);
   }, 0);
 
   const canStart =
@@ -294,46 +290,6 @@ export function LobbyView({
           <div className="rules-ledger">
             <div className="rule-line">
               <div className="rule-copy">
-                <span className="rule-title">Cards per Category</span>
-                <span className="rule-sub">How many questions in each pack</span>
-              </div>
-              <div className="segmented">
-                {CARDS_PER_DECK_OPTIONS.map((n) => (
-                  <button
-                    key={n}
-                    id={`rows-count-btn-${n}`}
-                    type="button"
-                    className={`seg-btn ${config.questions_per_category === n ? 'active' : ''}`}
-                    onClick={() => onChangeConfig({ ...config, questions_per_category: n })}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="rule-line">
-              <div className="rule-copy">
-                <span className="rule-title">Points per Question</span>
-                <span className="rule-sub">Flat value for every card drawn</span>
-              </div>
-              <div className="segmented">
-                {POINTS_OPTIONS.map((pts) => (
-                  <button
-                    key={pts}
-                    id={`points-per-q-btn-${pts}`}
-                    type="button"
-                    className={`seg-btn ${config.points_per_question === pts ? 'active' : ''}`}
-                    onClick={() => onChangeConfig({ ...config, points_per_question: pts })}
-                  >
-                    {pts}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="rule-line">
-              <div className="rule-copy">
                 <span className="rule-title">Shot Clock</span>
                 <span className="rule-sub">Countdown to lock in an answer</span>
               </div>
@@ -347,32 +303,6 @@ export function LobbyView({
                     onClick={() => onChangeConfig({ ...config, timer_seconds: sec })}
                   >
                     {sec === null ? 'Off' : `${sec}s`}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="rule-line">
-              <div className="rule-copy">
-                <span className="rule-title">Wrong Answer Penalty</span>
-                <span className="rule-sub">Deduction for missed guesses</span>
-              </div>
-              <div className="segmented">
-                {(
-                  [
-                    ['none', 'None'],
-                    ['half', '−50%'],
-                    ['full', '−100%'],
-                  ] as const
-                ).map(([val, label]) => (
-                  <button
-                    key={val}
-                    id={`penalty-btn-${val}`}
-                    type="button"
-                    className={`seg-btn ${config.wrong_penalty === val ? 'active' : ''}`}
-                    onClick={() => onChangeConfig({ ...config, wrong_penalty: val })}
-                  >
-                    {label}
                   </button>
                 ))}
               </div>
@@ -402,49 +332,15 @@ export function LobbyView({
                 </button>
               </div>
             </div>
-
-            <div className="rule-line">
-              <div className="rule-copy">
-                <span className="rule-title">Shuffle Decks</span>
-                <span className="rule-sub">Draw cards in a fresh order each game</span>
-              </div>
-              <button
-                id="shuffle-questions-switch"
-                type="button"
-                role="switch"
-                aria-checked={config.shuffle_questions}
-                className={`switch ${config.shuffle_questions ? 'on' : ''}`}
-                onClick={() =>
-                  onChangeConfig({ ...config, shuffle_questions: !config.shuffle_questions })
-                }
-              />
-            </div>
-
-            <div className="rule-line">
-              <div className="rule-copy">
-                <span className="rule-title">Shuffle Choices</span>
-                <span className="rule-sub">Randomize A–D option positions</span>
-              </div>
-              <button
-                id="shuffle-choices-switch"
-                type="button"
-                role="switch"
-                aria-checked={config.shuffle_choices}
-                className={`switch ${config.shuffle_choices ? 'on' : ''}`}
-                onClick={() =>
-                  onChangeConfig({ ...config, shuffle_choices: !config.shuffle_choices })
-                }
-              />
-            </div>
           </div>
 
           <div className="summary-footer">
             <div className="summary-stats">
               <span>
-                DECK: <strong>{plannedTotalQuestions} CARDS</strong>
+                PACKS: <strong>{config.selected_category_ids.length} SELECTED</strong>
               </span>
               <span>
-                VALUE: <strong>{config.points_per_question} PTS/CARD</strong>
+                TOTAL: <strong>{plannedTotalQuestions} CARDS</strong>
               </span>
             </div>
 

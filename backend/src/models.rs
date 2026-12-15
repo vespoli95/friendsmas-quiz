@@ -17,8 +17,6 @@ pub struct Question {
     pub prompt: String,
     pub choices: [String; 4],
     pub correct_index: usize,
-    /// Difficulty tier 1 (easiest) to 5 (hardest)
-    pub difficulty: u8,
     #[serde(default)]
     pub explanation: Option<String>,
 }
@@ -56,14 +54,6 @@ pub struct AuthTokenResponse {
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
-pub enum WrongAnswerPenalty {
-    None,
-    Half,
-    Full,
-}
-
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
 pub enum TurnRotationMode {
     AlwaysNext,
     WinnerKeepsTurn,
@@ -76,30 +66,18 @@ pub struct PlayerSetup {
     pub color: String,
 }
 
-fn default_points_per_question() -> i32 {
-    100
-}
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameConfig {
     pub selected_category_ids: Vec<String>,
-    pub questions_per_category: usize,
-    #[serde(default = "default_points_per_question")]
-    pub points_per_question: i32,
     pub players: Vec<PlayerSetup>,
     pub timer_seconds: Option<u32>,
-    pub wrong_penalty: WrongAnswerPenalty,
     pub turn_rotation: TurnRotationMode,
-    pub shuffle_questions: bool,
-    pub shuffle_choices: bool,
 }
 
 impl GameConfig {
     pub fn default_for_pack(pack: &QuizPack) -> Self {
         Self {
             selected_category_ids: pack.categories.iter().map(|c| c.id.clone()).collect(),
-            questions_per_category: 5,
-            points_per_question: 100,
             players: vec![
                 PlayerSetup {
                     name: "Player 1".to_string(),
@@ -123,10 +101,7 @@ impl GameConfig {
                 },
             ],
             timer_seconds: Some(30),
-            wrong_penalty: WrongAnswerPenalty::None,
             turn_rotation: TurnRotationMode::AlwaysNext,
-            shuffle_questions: true,
-            shuffle_choices: true,
         }
     }
 }
@@ -156,7 +131,6 @@ pub struct BoardCellView {
     pub cell_id: String,
     pub category_id: String,
     pub row_index: usize,
-    pub points: i32,
     pub status: CellStatus,
     pub answered_by_player_id: Option<String>,
     pub was_correct: Option<bool>,
@@ -177,7 +151,6 @@ pub struct ActiveQuestionView {
     pub category_id: String,
     pub category_name: String,
     pub category_icon: String,
-    pub points: i32,
     pub prompt: String,
     pub choices: [String; 4],
     pub answering_player_id: String,
@@ -187,17 +160,14 @@ pub struct ActiveQuestionView {
     pub was_correct: Option<bool>,
     pub explanation: Option<String>,
     pub outcome_message: Option<String>,
-    pub points_delta: Option<i32>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HistoryEntry {
     pub cell_id: String,
     pub category_name: String,
-    pub points: i32,
     pub player_name: String,
     pub was_correct: bool,
-    pub points_delta: i32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -236,7 +206,6 @@ pub struct CreateQuestionRequest {
     pub prompt: String,
     pub choices: [String; 4],
     pub correct_index: usize,
-    pub difficulty: u8,
     pub explanation: Option<String>,
 }
 
@@ -246,7 +215,6 @@ pub struct UpdateQuestionRequest {
     pub prompt: String,
     pub choices: [String; 4],
     pub correct_index: usize,
-    pub difficulty: u8,
     pub explanation: Option<String>,
 }
 

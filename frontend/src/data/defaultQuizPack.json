@@ -45,7 +45,6 @@
         "First to 5 points with alternating serves"
       ],
       "correct_index": 0,
-      "difficulty": 1,
       "explanation": "Padel borrows tennis scoring (15-30-40-game), with many social and tour matches using a Golden Point at 40-40."
     },
     {
@@ -59,7 +58,6 @@
         "Globo"
       ],
       "correct_index": 1,
-      "difficulty": 2,
       "explanation": "The Bandeja keeps you at the net after a lob without giving opponents an easy counter off the back glass."
     },
     {
@@ -73,7 +71,6 @@
         "Bouncing the ball off your own back glass first"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "Padel serves must be struck underhand at or below waist level after bouncing once behind the service line."
     },
     {
@@ -87,7 +84,6 @@
         "A serve aimed directly at the side glass corner"
       ],
       "correct_index": 0,
-      "difficulty": 4,
       "explanation": "A crisp Chiquita forces net players to volley upwards from below net height, helping you reclaim the net."
     },
     {
@@ -101,7 +97,6 @@
         "23.77 meters long by 10.97 meters wide"
       ],
       "correct_index": 0,
-      "difficulty": 5,
       "explanation": "A regulation padel court is 20m × 10m — roughly one-third the footprint of a full tennis court."
     },
     {
@@ -115,7 +110,6 @@
         "Sweden"
       ],
       "correct_index": 2,
-      "difficulty": 3,
       "explanation": "Enrique Corcuera built the very first enclosed padel court at his home in Acapulco, Mexico in 1969."
     },
     {
@@ -129,7 +123,6 @@
         "Either 2 or 4 depending on the set"
       ],
       "correct_index": 1,
-      "difficulty": 1,
       "explanation": "Padel is almost exclusively played as 2v2 doubles on the standard 20m × 10m court."
     },
     {
@@ -143,7 +136,6 @@
         "You win a bonus point for style"
       ],
       "correct_index": 1,
-      "difficulty": 2,
       "explanation": "You can rebound off your OWN glass to send the ball over the net, but it must always bounce on the opponent's floor before touching their walls."
     },
     {
@@ -157,7 +149,6 @@
         "Tweener"
       ],
       "correct_index": 0,
-      "difficulty": 4,
       "explanation": "The Víbora cuts across the ball with heavy sidespin and pace so it skids low off the back glass instead of sitting up."
     },
     {
@@ -171,7 +162,6 @@
         "Salida de Pared"
       ],
       "correct_index": 0,
-      "difficulty": 5,
       "explanation": "'Por Tres' (x3) exits over the 3m side wall (allowing crazy out-of-court recoveries!), while 'Por Cuatro' (x4) clears the 4m back glass."
     },
     {
@@ -185,7 +175,6 @@
         "Blue Sentinel"
       ],
       "correct_index": 1,
-      "difficulty": 1,
       "explanation": "Slaying Baron Nashor grants Hand of Baron: faster recall, adaptive stats, and supercharged nearby minions."
     },
     {
@@ -199,7 +188,6 @@
         "5 drakes"
       ],
       "correct_index": 2,
-      "difficulty": 2,
       "explanation": "The first team to secure 4 Elemental Drakes claims the Rift's Dragon Soul, unlocking Elder Dragon spawns."
     },
     {
@@ -213,7 +201,6 @@
         "Kassadin"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "Ekko returns to where his hologram was 4 seconds earlier, healing and blasting nearby enemies."
     },
     {
@@ -227,7 +214,6 @@
         "Seraph's Embrace"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "Golden statue plays with Zhonya's Hourglass have saved (and occasionally doomed) countless teamfights."
     },
     {
@@ -241,7 +227,6 @@
         "ShowMaker"
       ],
       "correct_index": 2,
-      "difficulty": 4,
       "explanation": "Lee 'Faker' Sang-hyeok claimed his fourth and fifth World Championships with T1 in 2023 and 2024."
     },
     {
@@ -255,7 +240,6 @@
         "Bilgewater"
       ],
       "correct_index": 1,
-      "difficulty": 2,
       "explanation": "Vi and Jinx grew up in the lanes of Zaun, beneath the gleaming spires of Piltover."
     },
     {
@@ -269,7 +253,6 @@
         "Crystal Scar"
       ],
       "correct_index": 1,
-      "difficulty": 1,
       "explanation": "Summoner's Rift features Top, Jungle, Mid, Bot, and Support battling across three lanes to destroy the enemy Nexus."
     },
     {
@@ -283,7 +266,6 @@
         "Pyke"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "Flashing right past Thresh's lantern instead of clicking it is a sacred League of Legends rite of passage."
     },
     {
@@ -297,7 +279,6 @@
         "Arena Rumble At Midnight"
       ],
       "correct_index": 1,
-      "difficulty": 4,
       "explanation": "All Random All Mid takes place on the frozen bridge of the Howling Abyss with nonstop 5v5 skirmishes."
     },
     {
@@ -311,7 +292,6 @@
         "Krugs"
       ],
       "correct_index": 0,
-      "difficulty": 5,
       "explanation": "Securing Voidgrubs grants Touch of the Void, dealing bonus true damage to structures and summoning helpful Voidmites."
     },
     {
@@ -325,7 +305,6 @@
         "White, Blue, Brown, Red, Yellow"
       ],
       "correct_index": 0,
-      "difficulty": 1,
       "explanation": "WUBRG stands for White, blUe, Black, Red, and Green — arranged in clockwise order on the back of every card."
     },
     {
@@ -339,7 +318,6 @@
         "5 damage"
       ],
       "correct_index": 1,
-      "difficulty": 2,
       "explanation": "'Bolt the Bird!' — Lightning Bolt's clean 3 damage for 1 red mana is the gold standard of Magic efficiency."
     },
     {
@@ -353,7 +331,6 @@
         "120 cards"
       ],
       "correct_index": 2,
-      "difficulty": 3,
       "explanation": "Commander decks are strictly 100-card singleton decks (except basic lands), led by a legendary creature."
     },
     {
@@ -367,7 +344,6 @@
         "Active player chooses the exact order"
       ],
       "correct_index": 1,
-      "difficulty": 4,
       "explanation": "The Stack is Last-In, First-Out — which is why a Counterspell cast in response resolves before the spell below it."
     },
     {
@@ -381,7 +357,6 @@
         "Block creatures with Flying"
       ],
       "correct_index": 2,
-      "difficulty": 5,
       "explanation": "If a 6/6 with Trample is blocked by a 2/2, 2 lethal damage goes to the blocker and 4 tramples over."
     },
     {
@@ -395,7 +370,6 @@
         "Mana Crypt"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "Black Lotus is Magic's most famous and valuable card, originally printed in Alpha, Beta, and Unlimited."
     },
     {
@@ -409,7 +383,6 @@
         "40 life"
       ],
       "correct_index": 0,
-      "difficulty": 1,
       "explanation": "Classic 1v1 constructed and Limited Magic start at 20 life, while multiplayer Commander starts at 40."
     },
     {
@@ -423,7 +396,6 @@
         "Gains you life equal to the damage dealt"
       ],
       "correct_index": 1,
-      "difficulty": 2,
       "explanation": "Even a humble 1/1 creature with Deathtouch can trade with a colossal 12/12 dragon in combat."
     },
     {
@@ -437,7 +409,6 @@
         "Thought Vessel"
       ],
       "correct_index": 1,
-      "difficulty": 4,
       "explanation": "Turn-1 Land into Sol Ring is the universal signal for the entire Commander table to immediately target you."
     },
     {
@@ -451,7 +422,6 @@
         "The game immediately ends in a draw"
       ],
       "correct_index": 1,
-      "difficulty": 5,
       "explanation": "Running out of cards to draw ('decking out') loses you the game — unless you have a sneaky win-con like Laboratory Maniac!"
     },
     {
@@ -465,7 +435,6 @@
         "12 companions"
       ],
       "correct_index": 2,
-      "difficulty": 1,
       "explanation": "Nine Walkers to stand against the Nine Riders: Frodo, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli, and Boromir."
     },
     {
@@ -479,7 +448,6 @@
         "Valar ('Powers')"
       ],
       "correct_index": 0,
-      "difficulty": 2,
       "explanation": "Speak 'Friend' and enter — Frodo cracked the riddle that stumped even Gandalf outside the West-gate."
     },
     {
@@ -493,7 +461,6 @@
         "Orcrist"
       ],
       "correct_index": 2,
-      "difficulty": 3,
       "explanation": "Andúril means 'Flame of the West', forged anew by the Elven smiths of Rivendell for the heir of Isildur."
     },
     {
@@ -507,7 +474,6 @@
         "A silver belt of Lorien"
       ],
       "correct_index": 1,
-      "difficulty": 4,
       "explanation": "Gimli humbly asked for just one strand; Galadriel gave him three — a legendary honor she once denied even Fëanor."
     },
     {
@@ -521,7 +487,6 @@
         "Caradhras"
       ],
       "correct_index": 1,
-      "difficulty": 5,
       "explanation": "Shelob is the last great offspring of Ungoliant, driven back by Samwise wielding Sting and the Phial of Galadriel."
     },
     {
@@ -535,7 +500,6 @@
         "Beregond"
       ],
       "correct_index": 1,
-      "difficulty": 2,
       "explanation": "Sméagol's cousin Déagol actually fished the Ring out of the River Anduin on Sméagol's birthday."
     },
     {
@@ -549,7 +513,6 @@
         "Rivendell"
       ],
       "correct_index": 0,
-      "difficulty": 1,
       "explanation": "Bag End sits proudly at the top of Bagshot Row in Hobbiton, famed for its round green door and well-stocked pantry."
     },
     {
@@ -563,7 +526,6 @@
         "Bill"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "Shadowfax is one of the Mearas of Rohan, capable of understanding human speech and outrunning the wind."
     },
     {
@@ -577,7 +539,6 @@
         "Rosie Cotton"
       ],
       "correct_index": 1,
-      "difficulty": 4,
       "explanation": "With crucial help from Merry's Barrow-blade, Éowyn fulfilled Glorfindel's ancient prophecy that no man could kill the Witch-king."
     },
     {
@@ -591,7 +552,6 @@
         "The Paths of the Dead"
       ],
       "correct_index": 0,
-      "difficulty": 5,
       "explanation": "Caradhras ('the Cruel') buried the Misty Mountains pass in relentless snow, leaving Moria as the Fellowship's reluctant route."
     },
     {
@@ -605,7 +565,6 @@
         "Picking up snacks for everyone"
       ],
       "correct_index": 1,
-      "difficulty": 1,
       "explanation": "Universal friend-group physics! Tip: Open Question Studio anytime to swap Friends Lore questions with your own group's inside jokes."
     },
     {
@@ -619,7 +578,6 @@
         "'I intentionally gave them a head start'"
       ],
       "correct_index": 1,
-      "difficulty": 2,
       "explanation": "Blaming the ISP or a mysterious lag spike is an unbroken tradition since the dawn of Discord."
     },
     {
@@ -633,7 +591,6 @@
         "The cabin owner sends a holiday discount"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "Pour one out for the mythical group-trip Google Sheet. (Customize this question in Studio with your group's real trip chaos!)"
     },
     {
@@ -647,7 +604,6 @@
         "First-edition hardcover books"
       ],
       "correct_index": 1,
-      "difficulty": 4,
       "explanation": "Zero shame — a great candle and good chocolate still beat an awkward novelty mug!"
     },
     {
@@ -661,7 +617,6 @@
         "Plain sparkling water"
       ],
       "correct_index": 1,
-      "difficulty": 5,
       "explanation": "The kitchen counter graze tax claims at least 40% of appetizers before dinner is announced."
     },
     {
@@ -675,7 +630,6 @@
         "'Let's put on some lo-fi holiday jazz'"
       ],
       "correct_index": 0,
-      "difficulty": 2,
       "explanation": "'Super chill' is famous last words right before a three-way alliance betrayal! Edit Friends Lore in Studio to add your crew's stories."
     },
     {
@@ -689,7 +643,6 @@
         "The restaurant comps the meal out of admiration"
       ],
       "correct_index": 1,
-      "difficulty": 1,
       "explanation": "Even with a room full of engineers and spreadsheets, splitting shared apps + tip somehow takes 14 minutes."
     },
     {
@@ -703,7 +656,6 @@
         "'Please listen at 0.5x speed'"
       ],
       "correct_index": 1,
-      "difficulty": 3,
       "explanation": "'Super quick update' is universally followed by a 3-act screenplay with subplots."
     },
     {
@@ -717,7 +669,6 @@
         "'My houseplant needed emotional support'"
       ],
       "correct_index": 0,
-      "difficulty": 4,
       "explanation": "Once sweatpants go on after 8 PM, the activation energy required to leave the house approaches infinity."
     },
     {
@@ -731,7 +682,6 @@
         "Whoever loses the first round and locks in for revenge"
       ],
       "correct_index": 2,
-      "difficulty": 5,
       "explanation": "Tip: Swap these 4 choices in Question Studio with four real names from your friend group before party night!"
     }
   ]

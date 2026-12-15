@@ -3,7 +3,7 @@ use rand::rng;
 
 use crate::models::{
     ActiveQuestionView, BoardCellView, Category, CellStatus, GameConfig, GamePhase, GameStateView,
-    HistoryEntry, PlayerState, Question, QuizPack, TurnRotationMode, WrongAnswerPenalty,
+    HistoryEntry, PlayerState, Question, QuizPack, TurnRotationMode,
 };
 
 #[derive(Debug, Clone)]
@@ -13,7 +13,6 @@ struct BoardCellInternal {
     category_name: String,
     category_icon: String,
     row_index: usize,
-    points: i32,
     prompt: String,
     choices: [String; 4],
     correct_index: usize,
@@ -32,7 +31,6 @@ struct ActiveQuestionInternal {
     selected_index: Option<usize>,
     was_correct: Option<bool>,
     outcome_message: Option<String>,
-    points_delta: Option<i32>,
 }
 
 pub struct GameEngine {
@@ -60,18 +58,12 @@ impl GameEngine {
         }
     }
 
-    pub fn start_game(&mut self, pack: &QuizPack, mut config: GameConfig) -> Result<(), String> {
+    pub fn start_game(&mut self, pack: &QuizPack, config: GameConfig) -> Result<(), String> {
         if config.players.is_empty() {
             return Err("Add at least 1 player to start the game.".to_string());
         }
         if config.selected_category_ids.is_empty() {
             return Err("Select at least 1 category to build the board.".to_string());
-        }
-        if config.questions_per_category == 0 {
-            config.questions_per_category = 1;
-        }
-        if config.points_per_question <= 0 {
-            config.points_per_question = 100;
         }
 
         let active_categories: Vec<Category> = config
@@ -95,27 +87,18 @@ impl GameEngine {
                 .cloned()
                 .collect();
 
-            if config.shuffle_questions {
-                cat_questions.shuffle(&mut rng);
-            }
-
-            cat_questions.truncate(config.questions_per_category);
+            cat_questions.shuffle(&mut rng);
 
             for (row_index, q) in cat_questions.into_iter().enumerate() {
-                let (choices, correct_index) = if config.shuffle_choices {
-                    shuffle_question_choices(&q.choices, q.correct_index, &mut rng)
-                } else {
-                    (q.choices.clone(), q.correct_index.min(3))
-                };
+                let (choices, correct_index) =
+                    shuffle_question_choices(&q.choices, q.correct_index, &mut rng);
 
-                let points = config.points_per_question;
                 board.push(BoardCellInternal {
                     cell_id: format!("{}:{}", cat.id, row_index),
                     category_id: cat.id.clone(),
                     category_name: cat.name.clone(),
                     category_icon: cat.icon.clone(),
                     row_index,
-                    points,
                     prompt: q.prompt,
                     choices,
                     correct_index,
@@ -204,7 +187,6 @@ impl GameEngine {
             selected_index: None,
             was_correct: None,
             outcome_message: None,
-            points_delta: None,
         });
         self.phase = GamePhase::Question;
         Ok(())
@@ -255,13 +237,12 @@ impl GameEngine {
             .ok_or_else(|| "Answering player not found.".to_string())?;
 
         let is_correct = choice_index == Some(cell.correct_index);
-        let value_at_stake = cell.points;
 
         active.selected_index = choice_index;
 
         if is_correct {
             let player = &mut self.players[player_idx];
-            player.score += value_at_stake;
+            player.score += 1;
             player.correct_count += 1;
             player.current_streak += 1;
             if player.current_streak > player.best_streak {
@@ -277,16 +258,13 @@ impl GameEngine {
 
             active.resolved = true;
             active.was_correct = Some(true);
-            active.points_delta = Some(value_at_stake);
-            active.outcome_message = Some(format!("{player_name} nailed it for +{value_at_stake} pts!"));
+            active.outcome_message = Some(format!("{player_name} nailed it! Pick a gift!"));
 
             self.history.push(HistoryEntry {
                 cell_id: cell.cell_id.clone(),
                 category_name: cell.category_name.clone(),
-                points: value_at_stake,
                 player_name,
                 was_correct: true,
-                points_delta: value_at_stake,
             });
 
             // Update next turn according to rotation mode
@@ -297,14 +275,7 @@ impl GameEngine {
                 TurnRotationMode::WinnerKeepsTurn => player_idx,
             };
         } else {
-            let penalty = match self.config.wrong_penalty {
-                WrongAnswerPenalty::None => 0,
-                WrongAnswerPenalty::Half => -((value_at_stake as f32 * 0.5).round() as i32),
-                WrongAnswerPenalty::Full => -value_at_stake,
-            };
-
             let player = &mut self.players[player_idx];
-            player.score += penalty;
             player.wrong_count += 1;
             player.current_streak = 0;
             let player_name = player.name.clone();
@@ -312,10 +283,8 @@ impl GameEngine {
             self.history.push(HistoryEntry {
                 cell_id: cell.cell_id.clone(),
                 category_name: cell.category_name.clone(),
-                points: value_at_stake,
                 player_name: player_name.clone(),
                 was_correct: false,
-                points_delta: penalty,
             });
 
             cell.status = CellStatus::Answered;
@@ -324,11 +293,8 @@ impl GameEngine {
 
             active.resolved = true;
             active.was_correct = Some(false);
-            active.points_delta = Some(penalty);
             active.outcome_message = Some(if choice_index.is_none() {
                 format!("Time's up for {player_name}!")
-            } else if penalty < 0 {
-                format!("{player_name} missed ({penalty} pts).")
             } else {
                 format!("{player_name} missed! Better luck next round.")
             });
@@ -426,7 +392,6 @@ impl GameEngine {
                 cell_id: c.cell_id.clone(),
                 category_id: c.category_id.clone(),
                 row_index: c.row_index,
-                points: c.points,
                 status: c.status,
                 answered_by_player_id: c.answered_by_player_id.clone(),
                 was_correct: c.was_correct,
@@ -446,7 +411,6 @@ impl GameEngine {
                 category_id: cell.category_id.clone(),
                 category_name: cell.category_name.clone(),
                 category_icon: cell.category_icon.clone(),
-                points: cell.points,
                 prompt: cell.prompt.clone(),
                 choices: cell.choices.clone(),
                 answering_player_id: aq.answering_player_id.clone(),
@@ -464,7 +428,6 @@ impl GameEngine {
                     None
                 },
                 outcome_message: aq.outcome_message.clone(),
-                points_delta: aq.points_delta,
             }
         });
 
@@ -508,50 +471,100 @@ mod tests {
     use super::*;
     use crate::default_data::default_quiz_pack;
 
+    fn make_question(id: &str, category_id: &str, prompt: &str, correct_index: usize) -> Question {
+        Question {
+            id: id.to_string(),
+            category_id: category_id.to_string(),
+            prompt: prompt.to_string(),
+            choices: [
+                "Option A".to_string(),
+                "Option B".to_string(),
+                "Option C".to_string(),
+                "Option D".to_string(),
+            ],
+            correct_index,
+            explanation: None,
+        }
+    }
+
+    fn make_two_cat_pack() -> QuizPack {
+        QuizPack {
+            title: "Test Pack".to_string(),
+            subtitle: "Test".to_string(),
+            categories: vec![
+                Category {
+                    id: "cat-a".to_string(),
+                    name: "Cat A".to_string(),
+                    icon: "🎄".to_string(),
+                    tagline: "A".to_string(),
+                },
+                Category {
+                    id: "cat-b".to_string(),
+                    name: "Cat B".to_string(),
+                    icon: "🎁".to_string(),
+                    tagline: "B".to_string(),
+                },
+            ],
+            questions: vec![
+                make_question("q-a1", "cat-a", "Question A1", 0),
+                make_question("q-a2", "cat-a", "Question A2", 1),
+                make_question("q-b1", "cat-b", "Question B1", 2),
+                make_question("q-b2", "cat-b", "Question B2", 3),
+                make_question("q-b3", "cat-b", "Question B3", 0),
+            ],
+        }
+    }
+
     #[test]
-    fn builds_board_with_configurable_categories_and_flat_points() {
+    fn builds_board_with_all_questions_for_selected_categories() {
         let pack = default_quiz_pack();
         let mut engine = GameEngine::new_lobby(&pack);
         let mut config = GameConfig::default_for_pack(&pack);
         config.selected_category_ids = vec!["padel".to_string(), "lotr".to_string()];
-        config.questions_per_category = 3;
-        config.points_per_question = 150;
-        config.shuffle_questions = false;
-        config.shuffle_choices = false;
 
         engine.start_game(&pack, config).expect("should start game");
         let view = engine.view();
         assert_eq!(view.phase, GamePhase::Board);
         assert_eq!(view.categories.len(), 2);
-        assert_eq!(view.board.len(), 6);
-        assert!(view.board.iter().all(|c| c.points == 150));
+        assert_eq!(view.board.len(), 20);
+
+        let custom_pack = make_two_cat_pack();
+        let mut custom_engine = GameEngine::new_lobby(&custom_pack);
+        let custom_config = GameConfig::default_for_pack(&custom_pack);
+        custom_engine
+            .start_game(&custom_pack, custom_config)
+            .expect("should start custom game");
+        let custom_view = custom_engine.view();
+        assert_eq!(custom_view.categories.len(), 2);
+        assert_eq!(custom_view.board.len(), 5);
     }
 
     #[test]
     fn handles_correct_and_wrong_answer_flow() {
-        let pack = default_quiz_pack();
+        let mut pack = make_two_cat_pack();
+        pack.questions.retain(|q| q.id != "q-b2" && q.id != "q-b3");
         let mut engine = GameEngine::new_lobby(&pack);
-        let mut config = GameConfig::default_for_pack(&pack);
-        config.selected_category_ids = vec!["padel".to_string(), "lotr".to_string()];
-        config.questions_per_category = 2;
-        config.shuffle_questions = false;
-        config.shuffle_choices = false;
-        config.wrong_penalty = WrongAnswerPenalty::None;
+        let config = GameConfig::default_for_pack(&pack);
 
         engine.start_game(&pack, config).unwrap();
 
-        // Player 1 selects padel deck -> draws padel-1 (correct_index = 0)
-        engine.select_category("padel").unwrap();
+        // Player 1 selects cat-a
+        engine.select_category("cat-a").unwrap();
         let v = engine.view();
         assert!(v.active_question.as_ref().unwrap().correct_index.is_none());
 
-        // Player 1 answers wrong (index 1) -> resolves immediately and rotates turn to Player 2
-        engine.submit_answer(Some(1)).unwrap();
+        let first_correct = engine.board[engine.active_question.as_ref().unwrap().cell_index].correct_index;
+        let wrong_idx = (first_correct + 1) % 4;
+
+        // Player 1 answers wrong -> resolves immediately, no penalty, rotates turn to Player 2
+        engine.submit_answer(Some(wrong_idx)).unwrap();
         let v = engine.view();
         let aq = v.active_question.as_ref().unwrap();
         assert!(aq.resolved);
         assert_eq!(aq.was_correct, Some(false));
-        assert_eq!(aq.correct_index, Some(0));
+        assert_eq!(aq.correct_index, Some(first_correct));
+        assert_eq!(v.players[0].score, 0);
+        assert_eq!(v.players[0].wrong_count, 1);
         assert_eq!(v.current_player_index, 1);
 
         // Continue back to board
@@ -559,37 +572,66 @@ mod tests {
         assert_eq!(engine.view().phase, GamePhase::Board);
         assert_eq!(engine.view().answered_cells, 1);
 
-        // Player 2 draws the 2nd padel card (padel-2, correct_index = 1) and answers right
-        engine.select_category("padel").unwrap();
-        engine.submit_answer(Some(1)).unwrap();
+        // Player 2 draws the 2nd cat-a card and answers right -> +1 score
+        engine.select_category("cat-a").unwrap();
+        let second_correct = engine.board[engine.active_question.as_ref().unwrap().cell_index].correct_index;
+        engine.submit_answer(Some(second_correct)).unwrap();
         let v = engine.view();
         let aq = v.active_question.as_ref().unwrap();
         assert!(aq.resolved);
         assert_eq!(aq.was_correct, Some(true));
-        assert_eq!(v.players[1].score, 100);
+        assert_eq!(v.players[1].score, 1);
         assert_eq!(v.players[1].correct_count, 1);
         assert_eq!(v.players[1].current_streak, 1);
         engine.continue_after_question().unwrap();
 
-        // Now padel deck is empty even though lotr remains
-        let err = engine.select_category("padel").unwrap_err();
+        // Now cat-a deck is empty even though cat-b remains
+        let err = engine.select_category("cat-a").unwrap_err();
         assert_eq!(err, "No questions left in that category.");
     }
 
     #[test]
     fn finishes_game_when_last_cell_is_resolved() {
-        let pack = default_quiz_pack();
+        let pack = QuizPack {
+            title: "Mini".to_string(),
+            subtitle: "Mini".to_string(),
+            categories: vec![Category {
+                id: "mtg".to_string(),
+                name: "MTG".to_string(),
+                icon: "🧙".to_string(),
+                tagline: "Cards".to_string(),
+            }],
+            questions: vec![make_question("mtg-1", "mtg", "One question", 2)],
+        };
         let mut engine = GameEngine::new_lobby(&pack);
-        let mut config = GameConfig::default_for_pack(&pack);
-        config.selected_category_ids = vec!["mtg".to_string()];
-        config.questions_per_category = 1;
-        config.shuffle_questions = false;
-        config.shuffle_choices = false;
+        let config = GameConfig::default_for_pack(&pack);
 
         engine.start_game(&pack, config).unwrap();
         engine.select_category("mtg").unwrap();
         engine.submit_answer(Some(0)).unwrap();
         engine.continue_after_question().unwrap();
         assert_eq!(engine.view().phase, GamePhase::Finished);
+    }
+
+    #[test]
+    fn shuffles_choices_while_preserving_correct_answer() {
+        let pack = default_quiz_pack();
+        let mut engine = GameEngine::new_lobby(&pack);
+        let config = GameConfig::default_for_pack(&pack);
+
+        engine.start_game(&pack, config).unwrap();
+        assert_eq!(engine.board.len(), pack.questions.len());
+
+        for cell in &engine.board {
+            let orig = pack
+                .questions
+                .iter()
+                .find(|q| q.prompt == cell.prompt)
+                .expect("cell prompt should match original question");
+            assert_eq!(
+                cell.choices[cell.correct_index],
+                orig.choices[orig.correct_index]
+            );
+        }
     }
 }

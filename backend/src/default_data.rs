@@ -47,7 +47,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "First to 5 points with alternating serves".to_string(),
             ],
             correct_index: 0,
-            difficulty: 1,
             explanation: Some(
                 "Padel borrows tennis scoring (15-30-40-game), with many social and tour matches using a Golden Point at 40-40."
                     .to_string(),
@@ -65,7 +64,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Globo".to_string(),
             ],
             correct_index: 1,
-            difficulty: 2,
             explanation: Some(
                 "The Bandeja keeps you at the net after a lob without giving opponents an easy counter off the back glass."
                     .to_string(),
@@ -82,7 +80,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Bouncing the ball off your own back glass first".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "Padel serves must be struck underhand at or below waist level after bouncing once behind the service line."
                     .to_string(),
@@ -99,7 +96,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "A serve aimed directly at the side glass corner".to_string(),
             ],
             correct_index: 0,
-            difficulty: 4,
             explanation: Some(
                 "A crisp Chiquita forces net players to volley upwards from below net height, helping you reclaim the net."
                     .to_string(),
@@ -116,7 +112,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "23.77 meters long by 10.97 meters wide".to_string(),
             ],
             correct_index: 0,
-            difficulty: 5,
             explanation: Some(
                 "A regulation padel court is 20m × 10m — roughly one-third the footprint of a full tennis court."
                     .to_string(),
@@ -133,7 +128,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Sweden".to_string(),
             ],
             correct_index: 2,
-            difficulty: 3,
             explanation: Some(
                 "Enrique Corcuera built the very first enclosed padel court at his home in Acapulco, Mexico in 1969."
                     .to_string(),
@@ -150,7 +144,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Either 2 or 4 depending on the set".to_string(),
             ],
             correct_index: 1,
-            difficulty: 1,
             explanation: Some(
                 "Padel is almost exclusively played as 2v2 doubles on the standard 20m × 10m court."
                     .to_string(),
@@ -167,7 +160,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "You win a bonus point for style".to_string(),
             ],
             correct_index: 1,
-            difficulty: 2,
             explanation: Some(
                 "You can rebound off your OWN glass to send the ball over the net, but it must always bounce on the opponent's floor before touching their walls."
                     .to_string(),
@@ -184,7 +176,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Tweener".to_string(),
             ],
             correct_index: 0,
-            difficulty: 4,
             explanation: Some(
                 "The Víbora cuts across the ball with heavy sidespin and pace so it skids low off the back glass instead of sitting up."
                     .to_string(),
@@ -201,7 +192,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Salida de Pared".to_string(),
             ],
             correct_index: 0,
-            difficulty: 5,
             explanation: Some(
                 "'Por Tres' (x3) exits over the 3m side wall (allowing crazy out-of-court recoveries!), while 'Por Cuatro' (x4) clears the 4m back glass."
                     .to_string(),
@@ -221,7 +211,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Blue Sentinel".to_string(),
             ],
             correct_index: 1,
-            difficulty: 1,
             explanation: Some(
                 "Slaying Baron Nashor grants Hand of Baron: faster recall, adaptive stats, and supercharged nearby minions."
                     .to_string(),
@@ -239,7 +228,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "5 drakes".to_string(),
             ],
             correct_index: 2,
-            difficulty: 2,
             explanation: Some(
                 "The first team to secure 4 Elemental Drakes claims the Rift's Dragon Soul, unlocking Elder Dragon spawns."
                     .to_string(),
@@ -257,7 +245,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Kassadin".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "Ekko returns to where his hologram was 4 seconds earlier, healing and blasting nearby enemies."
                     .to_string(),
@@ -275,7 +262,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Seraph's Embrace".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "Golden statue plays with Zhonya's Hourglass have saved (and occasionally doomed) countless teamfights."
                     .to_string(),
@@ -293,7 +279,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "ShowMaker".to_string(),
             ],
             correct_index: 2,
-            difficulty: 4,
             explanation: Some(
                 "Lee 'Faker' Sang-hyeok claimed his fourth and fifth World Championships with T1 in 2023 and 2024."
                     .to_string(),
@@ -311,7 +296,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Bilgewater".to_string(),
             ],
             correct_index: 1,
-            difficulty: 2,
             explanation: Some(
                 "Vi and Jinx grew up in the lanes of Zaun, beneath the gleaming spires of Piltover."
                     .to_string(),
@@ -328,7 +312,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Crystal Scar".to_string(),
             ],
             correct_index: 1,
-            difficulty: 1,
             explanation: Some(
                 "Summoner's Rift features Top, Jungle, Mid, Bot, and Support battling across three lanes to destroy the enemy Nexus."
                     .to_string(),
@@ -345,7 +328,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Pyke".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "Flashing right past Thresh's lantern instead of clicking it is a sacred League of Legends rite of passage."
                     .to_string(),
@@ -362,7 +344,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Arena Rumble At Midnight".to_string(),
             ],
             correct_index: 1,
-            difficulty: 4,
             explanation: Some(
                 "All Random All Mid takes place on the frozen bridge of the Howling Abyss with nonstop 5v5 skirmishes."
                     .to_string(),
@@ -379,7 +360,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Krugs".to_string(),
             ],
             correct_index: 0,
-            difficulty: 5,
             explanation: Some(
                 "Securing Voidgrubs grants Touch of the Void, dealing bonus true damage to structures and summoning helpful Voidmites."
                     .to_string(),
@@ -398,7 +378,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "White, Blue, Brown, Red, Yellow".to_string(),
             ],
             correct_index: 0,
-            difficulty: 1,
             explanation: Some(
                 "WUBRG stands for White, blUe, Black, Red, and Green — arranged in clockwise order on the back of every card."
                     .to_string(),
@@ -416,7 +395,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "5 damage".to_string(),
             ],
             correct_index: 1,
-            difficulty: 2,
             explanation: Some(
                 "'Bolt the Bird!' — Lightning Bolt's clean 3 damage for 1 red mana is the gold standard of Magic efficiency."
                     .to_string(),
@@ -434,7 +412,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "120 cards".to_string(),
             ],
             correct_index: 2,
-            difficulty: 3,
             explanation: Some(
                 "Commander decks are strictly 100-card singleton decks (except basic lands), led by a legendary creature."
                     .to_string(),
@@ -452,7 +429,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Active player chooses the exact order".to_string(),
             ],
             correct_index: 1,
-            difficulty: 4,
             explanation: Some(
                 "The Stack is Last-In, First-Out — which is why a Counterspell cast in response resolves before the spell below it."
                     .to_string(),
@@ -469,7 +445,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Block creatures with Flying".to_string(),
             ],
             correct_index: 2,
-            difficulty: 5,
             explanation: Some(
                 "If a 6/6 with Trample is blocked by a 2/2, 2 lethal damage goes to the blocker and 4 tramples over."
                     .to_string(),
@@ -487,7 +462,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Mana Crypt".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "Black Lotus is Magic's most famous and valuable card, originally printed in Alpha, Beta, and Unlimited."
                     .to_string(),
@@ -504,7 +478,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "40 life".to_string(),
             ],
             correct_index: 0,
-            difficulty: 1,
             explanation: Some(
                 "Classic 1v1 constructed and Limited Magic start at 20 life, while multiplayer Commander starts at 40."
                     .to_string(),
@@ -521,7 +494,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Gains you life equal to the damage dealt".to_string(),
             ],
             correct_index: 1,
-            difficulty: 2,
             explanation: Some(
                 "Even a humble 1/1 creature with Deathtouch can trade with a colossal 12/12 dragon in combat."
                     .to_string(),
@@ -538,7 +510,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Thought Vessel".to_string(),
             ],
             correct_index: 1,
-            difficulty: 4,
             explanation: Some(
                 "Turn-1 Land into Sol Ring is the universal signal for the entire Commander table to immediately target you."
                     .to_string(),
@@ -555,7 +526,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "The game immediately ends in a draw".to_string(),
             ],
             correct_index: 1,
-            difficulty: 5,
             explanation: Some(
                 "Running out of cards to draw ('decking out') loses you the game — unless you have a sneaky win-con like Laboratory Maniac!"
                     .to_string(),
@@ -575,7 +545,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "12 companions".to_string(),
             ],
             correct_index: 2,
-            difficulty: 1,
             explanation: Some(
                 "Nine Walkers to stand against the Nine Riders: Frodo, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli, and Boromir."
                     .to_string(),
@@ -593,7 +562,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Valar ('Powers')".to_string(),
             ],
             correct_index: 0,
-            difficulty: 2,
             explanation: Some(
                 "Speak 'Friend' and enter — Frodo cracked the riddle that stumped even Gandalf outside the West-gate."
                     .to_string(),
@@ -611,7 +579,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Orcrist".to_string(),
             ],
             correct_index: 2,
-            difficulty: 3,
             explanation: Some(
                 "Andúril means 'Flame of the West', forged anew by the Elven smiths of Rivendell for the heir of Isildur."
                     .to_string(),
@@ -629,7 +596,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "A silver belt of Lorien".to_string(),
             ],
             correct_index: 1,
-            difficulty: 4,
             explanation: Some(
                 "Gimli humbly asked for just one strand; Galadriel gave him three — a legendary honor she once denied even Fëanor."
                     .to_string(),
@@ -647,7 +613,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Caradhras".to_string(),
             ],
             correct_index: 1,
-            difficulty: 5,
             explanation: Some(
                 "Shelob is the last great offspring of Ungoliant, driven back by Samwise wielding Sting and the Phial of Galadriel."
                     .to_string(),
@@ -664,7 +629,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Beregond".to_string(),
             ],
             correct_index: 1,
-            difficulty: 2,
             explanation: Some(
                 "Sméagol's cousin Déagol actually fished the Ring out of the River Anduin on Sméagol's birthday."
                     .to_string(),
@@ -681,7 +645,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Rivendell".to_string(),
             ],
             correct_index: 0,
-            difficulty: 1,
             explanation: Some(
                 "Bag End sits proudly at the top of Bagshot Row in Hobbiton, famed for its round green door and well-stocked pantry."
                     .to_string(),
@@ -698,7 +661,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Bill".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "Shadowfax is one of the Mearas of Rohan, capable of understanding human speech and outrunning the wind."
                     .to_string(),
@@ -715,7 +677,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Rosie Cotton".to_string(),
             ],
             correct_index: 1,
-            difficulty: 4,
             explanation: Some(
                 "With crucial help from Merry's Barrow-blade, Éowyn fulfilled Glorfindel's ancient prophecy that no man could kill the Witch-king."
                     .to_string(),
@@ -732,7 +693,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "The Paths of the Dead".to_string(),
             ],
             correct_index: 0,
-            difficulty: 5,
             explanation: Some(
                 "Caradhras ('the Cruel') buried the Misty Mountains pass in relentless snow, leaving Moria as the Fellowship's reluctant route."
                     .to_string(),
@@ -752,7 +712,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Picking up snacks for everyone".to_string(),
             ],
             correct_index: 1,
-            difficulty: 1,
             explanation: Some(
                 "Universal friend-group physics! Tip: Open Question Studio anytime to swap Friends Lore questions with your own group's inside jokes."
                     .to_string(),
@@ -770,7 +729,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "'I intentionally gave them a head start'".to_string(),
             ],
             correct_index: 1,
-            difficulty: 2,
             explanation: Some(
                 "Blaming the ISP or a mysterious lag spike is an unbroken tradition since the dawn of Discord."
                     .to_string(),
@@ -788,7 +746,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "The cabin owner sends a holiday discount".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "Pour one out for the mythical group-trip Google Sheet. (Customize this question in Studio with your group's real trip chaos!)"
                     .to_string(),
@@ -806,7 +763,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "First-edition hardcover books".to_string(),
             ],
             correct_index: 1,
-            difficulty: 4,
             explanation: Some(
                 "Zero shame — a great candle and good chocolate still beat an awkward novelty mug!"
                     .to_string(),
@@ -824,7 +780,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Plain sparkling water".to_string(),
             ],
             correct_index: 1,
-            difficulty: 5,
             explanation: Some(
                 "The kitchen counter graze tax claims at least 40% of appetizers before dinner is announced."
                     .to_string(),
@@ -842,7 +797,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "'Let's put on some lo-fi holiday jazz'".to_string(),
             ],
             correct_index: 0,
-            difficulty: 2,
             explanation: Some(
                 "'Super chill' is famous last words right before a three-way alliance betrayal! Edit Friends Lore in Studio to add your crew's stories."
                     .to_string(),
@@ -859,7 +813,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "The restaurant comps the meal out of admiration".to_string(),
             ],
             correct_index: 1,
-            difficulty: 1,
             explanation: Some(
                 "Even with a room full of engineers and spreadsheets, splitting shared apps + tip somehow takes 14 minutes."
                     .to_string(),
@@ -876,7 +829,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "'Please listen at 0.5x speed'".to_string(),
             ],
             correct_index: 1,
-            difficulty: 3,
             explanation: Some(
                 "'Super quick update' is universally followed by a 3-act screenplay with subplots."
                     .to_string(),
@@ -893,7 +845,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "'My houseplant needed emotional support'".to_string(),
             ],
             correct_index: 0,
-            difficulty: 4,
             explanation: Some(
                 "Once sweatpants go on after 8 PM, the activation energy required to leave the house approaches infinity."
                     .to_string(),
@@ -910,7 +861,6 @@ pub fn default_quiz_pack() -> QuizPack {
                 "Whoever loses the first round and locks in for revenge".to_string(),
             ],
             correct_index: 2,
-            difficulty: 5,
             explanation: Some(
                 "Tip: Swap these 4 choices in Question Studio with four real names from your friend group before party night!"
                     .to_string(),

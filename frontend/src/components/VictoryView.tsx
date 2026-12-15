@@ -60,7 +60,9 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
               {second.avatar}
             </span>
             <span className="podium-name">{second.name}</span>
-            <span className="podium-score">{second.score} pts</span>
+            <span className="podium-score">
+              {second.score} {second.score === 1 ? 'pt' : 'pts'}
+            </span>
           </div>
         )}
 
@@ -71,7 +73,9 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
               {winner.avatar}
             </span>
             <span className="podium-name">{winner.name}</span>
-            <span className="podium-score">{winner.score} pts</span>
+            <span className="podium-score">
+              {winner.score} {winner.score === 1 ? 'pt' : 'pts'}
+            </span>
           </div>
         )}
 
@@ -82,7 +86,9 @@ export function VictoryView({ game, onPlayAgain, onBackToLobby, busy }: VictoryV
               {third.avatar}
             </span>
             <span className="podium-name">{third.name}</span>
-            <span className="podium-score">{third.score} pts</span>
+            <span className="podium-score">
+              {third.score} {third.score === 1 ? 'pt' : 'pts'}
+            </span>
           </div>
         )}
       </div>

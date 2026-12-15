@@ -32,7 +32,6 @@ interface BoardCellInternal {
   category_name: string;
   category_icon: string;
   row_index: number;
-  points: number;
   prompt: string;
   choices: [string, string, string, string];
   correct_index: number;
@@ -50,18 +49,25 @@ interface ActiveQuestionInternal {
   selected_index: number | null;
   was_correct: boolean | null;
   outcome_message: string | null;
-  points_delta: number | null;
+}
+
+function stripLegacyFields(pack: QuizPack): QuizPack {
+  return {
+    ...pack,
+    questions: (pack.questions ?? []).map((q) => {
+      const { id, category_id, prompt, choices, correct_index, explanation } = q;
+      return { id, category_id, prompt, choices, correct_index, explanation: explanation ?? null };
+    }),
+  };
 }
 
 function cloneDefaultPack(): QuizPack {
-  return structuredClone(rawDefaultPack) as QuizPack;
+  return stripLegacyFields(structuredClone(rawDefaultPack) as QuizPack);
 }
 
 function defaultConfigForPack(pack: QuizPack): GameConfig {
   return {
     selected_category_ids: pack.categories.map((c) => c.id),
-    questions_per_category: 5,
-    points_per_question: 100,
     players: [
       { name: 'Player 1', avatar: '🎅', color: '#FF3B2F' },
       { name: 'Player 2', avatar: '🦌', color: '#00B87C' },
@@ -69,10 +75,7 @@ function defaultConfigForPack(pack: QuizPack): GameConfig {
       { name: 'Player 4', avatar: '🎁', color: '#2AE8FF' },
     ],
     timer_seconds: 30,
-    wrong_penalty: 'none',
     turn_rotation: 'always_next',
-    shuffle_questions: true,
-    shuffle_choices: true,
   };
 }
 
@@ -209,7 +212,7 @@ class LocalQuizEngine {
       if (raw) {
         const parsed = JSON.parse(raw) as QuizPack;
         if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
-          return parsed;
+          return stripLegacyFields(parsed);
         }
       }
     } catch {
@@ -437,7 +440,7 @@ class LocalQuizEngine {
         throw new Error(`Question '${q.id}' has invalid correct_index ${q.correct_index}.`);
       }
     }
-    this.pack = structuredClone(nextPack);
+    this.pack = stripLegacyFields(structuredClone(nextPack));
     this.savePack(this.pack);
     this.syncLobbyCategories();
     return structuredClone(this.pack);
@@ -517,7 +520,6 @@ class LocalQuizEngine {
       prompt: payload.prompt.trim(),
       choices: payload.choices.map((c) => c.trim()) as [string, string, string, string],
       correct_index: payload.correct_index,
-      difficulty: Math.max(1, Math.min(5, payload.difficulty || 1)),
       explanation: payload.explanation?.trim() ? payload.explanation.trim() : null,
     };
     this.pack.questions.push(question);
@@ -537,7 +539,6 @@ class LocalQuizEngine {
     q.prompt = payload.prompt.trim();
     q.choices = payload.choices.map((c) => c.trim()) as [string, string, string, string];
     q.correct_index = payload.correct_index;
-    q.difficulty = Math.max(1, Math.min(5, payload.difficulty || 1));
     q.explanation = payload.explanation?.trim() ? payload.explanation.trim() : null;
     this.savePack(this.pack);
     return structuredClone(q);
@@ -584,12 +585,6 @@ class LocalQuizEngine {
     if (config.selected_category_ids.length === 0) {
       throw new Error('Select at least 1 category to build the board.');
     }
-    if (config.questions_per_category <= 0) {
-      config.questions_per_category = 1;
-    }
-    if (!Number.isFinite(config.points_per_question) || config.points_per_question <= 0) {
-      config.points_per_question = 100;
-    }
 
     const activeCategories = config.selected_category_ids
       .map((id) => this.pack.categories.find((c) => c.id === id))
@@ -605,25 +600,18 @@ class LocalQuizEngine {
         .filter((q) => q.category_id === cat.id)
         .map((q) => structuredClone(q));
 
-      if (config.shuffle_questions) {
-        shuffleInPlace(catQuestions);
-      }
-      catQuestions.splice(config.questions_per_category);
+      shuffleInPlace(catQuestions);
 
       catQuestions.forEach((q, rowIndex) => {
-        let choices = [...q.choices] as [string, string, string, string];
-        let correctIndex = Math.min(3, Math.max(0, q.correct_index));
-
-        if (config.shuffle_choices) {
-          const order = shuffleInPlace([0, 1, 2, 3]);
-          choices = [
-            q.choices[order[0]],
-            q.choices[order[1]],
-            q.choices[order[2]],
-            q.choices[order[3]],
-          ];
-          correctIndex = order.indexOf(correctIndex);
-        }
+        const clampedCorrect = Math.min(3, Math.max(0, q.correct_index));
+        const order = shuffleInPlace([0, 1, 2, 3]);
+        const choices: [string, string, string, string] = [
+          q.choices[order[0]],
+          q.choices[order[1]],
+          q.choices[order[2]],
+          q.choices[order[3]],
+        ];
+        const correctIndex = order.indexOf(clampedCorrect);
 
         board.push({
           cell_id: `${cat.id}:${rowIndex}`,
@@ -631,7 +619,6 @@ class LocalQuizEngine {
           category_name: cat.name,
           category_icon: cat.icon,
           row_index: rowIndex,
-          points: config.points_per_question,
           prompt: q.prompt,
           choices,
           correct_index: correctIndex,
@@ -697,7 +684,6 @@ class LocalQuizEngine {
       selected_index: null,
       was_correct: null,
       outcome_message: null,
-      points_delta: null,
     };
     this.phase = 'question';
     return this.view();
@@ -742,12 +728,11 @@ class LocalQuizEngine {
     }
     const player = this.players[playerIdx];
     const isCorrect = choiceIndex === cell.correct_index;
-    const valueAtStake = cell.points;
 
     active.selected_index = choiceIndex;
 
     if (isCorrect) {
-      player.score += valueAtStake;
+      player.score += 1;
       player.correct_count += 1;
       player.current_streak += 1;
       if (player.current_streak > player.best_streak) {
@@ -760,16 +745,13 @@ class LocalQuizEngine {
 
       active.resolved = true;
       active.was_correct = true;
-      active.points_delta = valueAtStake;
-      active.outcome_message = `${player.name} nailed it for +${valueAtStake} pts!`;
+      active.outcome_message = `${player.name} nailed it! Pick a gift!`;
 
       this.history.push({
         cell_id: cell.cell_id,
         category_name: cell.category_name,
-        points: valueAtStake,
         player_name: player.name,
         was_correct: true,
-        points_delta: valueAtStake,
       });
 
       this.currentPlayerIndex =
@@ -777,24 +759,14 @@ class LocalQuizEngine {
           ? playerIdx
           : (active.original_picker_index + 1) % this.players.length;
     } else {
-      const penalty =
-        this.config.wrong_penalty === 'none'
-          ? 0
-          : this.config.wrong_penalty === 'half'
-            ? -Math.round(valueAtStake * 0.5)
-            : -valueAtStake;
-
-      player.score += penalty;
       player.wrong_count += 1;
       player.current_streak = 0;
 
       this.history.push({
         cell_id: cell.cell_id,
         category_name: cell.category_name,
-        points: valueAtStake,
         player_name: player.name,
         was_correct: false,
-        points_delta: penalty,
       });
 
       cell.status = 'answered';
@@ -803,13 +775,10 @@ class LocalQuizEngine {
 
       active.resolved = true;
       active.was_correct = false;
-      active.points_delta = penalty;
       active.outcome_message =
         choiceIndex === null
           ? `Time's up for ${player.name}!`
-          : penalty < 0
-            ? `${player.name} missed (${penalty} pts).`
-            : `${player.name} missed! Better luck next round.`;
+          : `${player.name} missed! Better luck next round.`;
 
       this.currentPlayerIndex = (active.original_picker_index + 1) % this.players.length;
     }
@@ -872,7 +841,6 @@ class LocalQuizEngine {
       cell_id: c.cell_id,
       category_id: c.category_id,
       row_index: c.row_index,
-      points: c.points,
       status: c.status,
       answered_by_player_id: c.answered_by_player_id,
       was_correct: c.was_correct,
@@ -888,7 +856,6 @@ class LocalQuizEngine {
         category_id: cell.category_id,
         category_name: cell.category_name,
         category_icon: String(cell.category_icon),
-        points: cell.points,
         prompt: cell.prompt,
         choices: [...cell.choices] as [string, string, string, string],
         answering_player_id: aq.answering_player_id,
@@ -898,7 +865,6 @@ class LocalQuizEngine {
         was_correct: aq.was_correct,
         explanation: aq.resolved ? cell.explanation : null,
         outcome_message: aq.outcome_message,
-        points_delta: aq.points_delta,
       };
     }
 

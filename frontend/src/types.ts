@@ -11,7 +11,6 @@ export interface Question {
   prompt: string;
   choices: [string, string, string, string];
   correct_index: number;
-  difficulty: number;
   explanation?: string | null;
 }
 
@@ -42,7 +41,6 @@ export interface AuthTokenResponse {
   status: HostAuthStatus;
 }
 
-export type WrongAnswerPenalty = 'none' | 'half' | 'full';
 export type TurnRotationMode = 'always_next' | 'winner_keeps_turn';
 export type GamePhase = 'lobby' | 'board' | 'question' | 'finished';
 export type CellStatus = 'available' | 'answered';
@@ -55,14 +53,9 @@ export interface PlayerSetup {
 
 export interface GameConfig {
   selected_category_ids: string[];
-  questions_per_category: number;
-  points_per_question: number;
   players: PlayerSetup[];
   timer_seconds: number | null;
-  wrong_penalty: WrongAnswerPenalty;
   turn_rotation: TurnRotationMode;
-  shuffle_questions: boolean;
-  shuffle_choices: boolean;
 }
 
 export interface PlayerState {
@@ -81,7 +74,6 @@ export interface BoardCellView {
   cell_id: string;
   category_id: string;
   row_index: number;
-  points: number;
   status: CellStatus;
   answered_by_player_id: string | null;
   was_correct: boolean | null;
@@ -92,7 +84,6 @@ export interface ActiveQuestionView {
   category_id: string;
   category_name: string;
   category_icon: string;
-  points: number;
   prompt: string;
   choices: [string, string, string, string];
   answering_player_id: string;
@@ -102,16 +93,13 @@ export interface ActiveQuestionView {
   was_correct: boolean | null;
   explanation: string | null;
   outcome_message: string | null;
-  points_delta: number | null;
 }
 
 export interface HistoryEntry {
   cell_id: string;
   category_name: string;
-  points: number;
   player_name: string;
   was_correct: boolean;
-  points_delta: number;
 }
 
 export interface GameStateView {

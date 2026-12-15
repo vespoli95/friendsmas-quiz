@@ -1628,19 +1628,6 @@ code {
   border-radius: 4px;
 }
 
-.q-points-tag {
-  font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: 0.78rem;
-  padding: 0.28rem 0.62rem;
-  border-radius: 5px;
-  background: var(--lime);
-  color: var(--ink);
-  border: 2.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  transform: rotate(-2deg);
-}
-
 .q-player-pill {
   display: inline-flex;
   align-items: center;

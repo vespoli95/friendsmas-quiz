@@ -22,7 +22,7 @@ export function GameBoardView({
   busy,
 }: GameBoardViewProps) {
   const activePlayer = game.players[game.current_player_index];
-  const adjustStep = Math.max(1, Math.round(game.config.points_per_question / 2));
+  const adjustStep = 1;
 
   const getPlayerById = (id: string | null) =>
     id ? game.players.find((p) => p.id === id) : undefined;
@@ -88,7 +88,7 @@ export function GameBoardView({
                       type="button"
                       className="mini-adjust"
                       onClick={() => onAdjustScore(player.id, -adjustStep)}
-                      title={`Subtract ${adjustStep} points`}
+                      title="Subtract 1 point"
                       disabled={busy}
                     >
                       −{adjustStep}
@@ -98,7 +98,7 @@ export function GameBoardView({
                       type="button"
                       className="mini-adjust"
                       onClick={() => onAdjustScore(player.id, adjustStep)}
-                      title={`Add ${adjustStep} points`}
+                      title="Add 1 point"
                       disabled={busy}
                     >
                       +{adjustStep}
