@@ -17,8 +17,6 @@ pub struct Question {
     pub prompt: String,
     pub choices: [String; 4],
     pub correct_index: usize,
-    #[serde(default)]
-    pub explanation: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -158,7 +156,6 @@ pub struct ActiveQuestionView {
     pub correct_index: Option<usize>,
     pub selected_index: Option<usize>,
     pub was_correct: Option<bool>,
-    pub explanation: Option<String>,
     pub outcome_message: Option<String>,
 }
 
@@ -206,7 +203,6 @@ pub struct CreateQuestionRequest {
     pub prompt: String,
     pub choices: [String; 4],
     pub correct_index: usize,
-    pub explanation: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -215,7 +211,6 @@ pub struct UpdateQuestionRequest {
     pub prompt: String,
     pub choices: [String; 4],
     pub correct_index: usize,
-    pub explanation: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]

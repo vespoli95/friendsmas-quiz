@@ -37,522 +37,482 @@
     {
       "id": "padel-1",
       "category_id": "padel",
-      "prompt": "How does point scoring work inside a standard game of Padel?",
+      "prompt": "A second serve clips the net, lands in the correct box, then hits the metal fence before its second bounce. What is the ruling?",
       "choices": [
-        "Same as tennis: 15, 30, 40, game",
-        "Rally scoring to 11 points, win by 2",
-        "Rally scoring to 21 points like badminton",
-        "First to 5 points with alternating serves"
+        "Replay the second serve",
+        "Restart the point with two serves",
+        "Double fault",
+        "Play continues"
       ],
-      "correct_index": 0,
-      "explanation": "Padel borrows tennis scoring (15-30-40-game), with many social and tour matches using a Golden Point at 40-40."
+      "correct_index": 2
     },
     {
       "id": "padel-2",
       "category_id": "padel",
-      "prompt": "What is the name of the signature defensive overhead slice shot in padel, literally meaning 'tray' in Spanish?",
+      "prompt": "FIP rules allow out-of-court play. Above what height is the vertical post dividing the doors a neutral zone players may touch?",
       "choices": [
-        "Chiquita",
-        "Bandeja",
-        "Bajada",
-        "Globo"
+        "0.92 m",
+        "0.88 m",
+        "1.05 m",
+        "1.20 m"
       ],
-      "correct_index": 1,
-      "explanation": "The Bandeja keeps you at the net after a lob without giving opponents an easy counter off the back glass."
+      "correct_index": 0
     },
     {
       "id": "padel-3",
       "category_id": "padel",
-      "prompt": "Which serving technique is strictly required on every legal padel serve?",
+      "prompt": "Out-of-court play is authorized. After a legal bounce, a smash clears the end wall. When is the point decided?",
       "choices": [
-        "Overhead serve tossed above the shoulder",
-        "Underhand hit after one bounce at or below waist height",
-        "Direct volley serve without letting the ball bounce",
-        "Bouncing the ball off your own back glass first"
+        "When the ball bounces a second time",
+        "As soon as it clears the end wall",
+        "When it touches a fixture outside the court",
+        "When both defenders leave the court"
       ],
-      "correct_index": 1,
-      "explanation": "Padel serves must be struck underhand at or below waist level after bouncing once behind the service line."
+      "correct_index": 1
     },
     {
       "id": "padel-4",
       "category_id": "padel",
-      "prompt": "In padel tactics, what is a 'Chiquita'?",
+      "prompt": "A pair accidentally swaps its receiving order midway through a game. When must it switch back?",
       "choices": [
-        "A soft, low ball played slowly to the feet of opponents at the net",
-        "A smash that bounces out of the court over the 3-meter side fence",
-        "A high defensive lob hit off the back glass",
-        "A serve aimed directly at the side glass corner"
+        "Before the next point",
+        "At the next change of ends",
+        "At the start of the next set",
+        "At the start of its next return game in the set"
       ],
-      "correct_index": 0,
-      "explanation": "A crisp Chiquita forces net players to volley upwards from below net height, helping you reclaim the net."
+      "correct_index": 3
     },
     {
       "id": "padel-5",
       "category_id": "padel",
-      "prompt": "What are the official interior dimensions of a standard doubles padel court?",
+      "prompt": "A scheduled ball change falls at the start of a tiebreak. When are the new balls introduced?",
       "choices": [
-        "20 meters long by 10 meters wide",
-        "24 meters long by 12 meters wide",
-        "18 meters long by 9 meters wide",
-        "23.77 meters long by 10.97 meters wide"
+        "At the start of the tiebreak",
+        "At the start of the next set",
+        "At the start of the second game of the next set",
+        "At the first change of ends in the tiebreak"
       ],
-      "correct_index": 0,
-      "explanation": "A regulation padel court is 20m × 10m — roughly one-third the footprint of a full tennis court."
+      "correct_index": 2
     },
     {
       "id": "padel-6",
       "category_id": "padel",
-      "prompt": "In which country was modern padel invented by Enrique Corcuera in 1969?",
+      "prompt": "Under FIP Star Point scoring, how many advantage points can be lost back to deuce before the deciding point is played?",
       "choices": [
-        "Spain",
-        "Argentina",
-        "Mexico",
-        "Sweden"
+        "One",
+        "Two",
+        "Three",
+        "Four"
       ],
-      "correct_index": 2,
-      "explanation": "Enrique Corcuera built the very first enclosed padel court at his home in Acapulco, Mexico in 1969."
+      "correct_index": 1
     },
     {
       "id": "padel-7",
       "category_id": "padel",
-      "prompt": "How many players are on the court during a standard official padel match?",
+      "prompt": "Which pair gives the FIP service-line distance from the net and the net height at center?",
       "choices": [
-        "2 players (1v1 singles)",
-        "4 players (2v2 doubles)",
-        "6 players (3v3 triples)",
-        "Either 2 or 4 depending on the set"
+        "6.95 m and 0.88 m",
+        "6.95 m and 0.92 m",
+        "6.40 m and 0.88 m",
+        "6.40 m and 0.92 m"
       ],
-      "correct_index": 1,
-      "explanation": "Padel is almost exclusively played as 2v2 doubles on the standard 20m × 10m court."
+      "correct_index": 0
     },
     {
       "id": "padel-8",
       "category_id": "padel",
-      "prompt": "What happens if your shot hits the opponent's back glass directly BEFORE bouncing on their floor?",
+      "prompt": "Two partners swing simultaneously. One racket strikes the ball cleanly, and the other hits only their partner's racket. What's the call?",
       "choices": [
-        "Play continues normally off the rebound",
-        "It is a fault (out) and you lose the point",
-        "The point is replayed as a let",
-        "You win a bonus point for style"
+        "The pair loses the point for a double hit",
+        "Replay the point for accidental interference",
+        "The pair loses the point for simultaneous swings",
+        "Play continues if the return is otherwise legal"
       ],
-      "correct_index": 1,
-      "explanation": "You can rebound off your OWN glass to send the ball over the net, but it must always bounce on the opponent's floor before touching their walls."
+      "correct_index": 3
     },
     {
       "id": "padel-9",
       "category_id": "padel",
-      "prompt": "What is the faster, aggressive sidespin cousin of the Bandeja called in padel?",
+      "prompt": "Which national association joined Spain and Argentina in founding the International Padel Federation in 1991?",
       "choices": [
-        "Víbora ('Viper')",
-        "Globo ('Balloon')",
-        "Boast",
-        "Tweener"
+        "Mexico",
+        "Portugal",
+        "Uruguay",
+        "Brazil"
       ],
-      "correct_index": 0,
-      "explanation": "The Víbora cuts across the ball with heavy sidespin and pace so it skids low off the back glass instead of sitting up."
+      "correct_index": 2
     },
     {
       "id": "padel-10",
       "category_id": "padel",
-      "prompt": "What do padel players call a dramatic smash that bounces in the opponent's court and flies out over the 3-meter side wall?",
+      "prompt": "Which pair of cities hosted the inaugural World Padel Championships in 1992?",
       "choices": [
-        "Por Tres (x3)",
-        "Por Cuatro (x4)",
-        "Remate Plano",
-        "Salida de Pared"
+        "Madrid and Barcelona",
+        "Madrid and Seville",
+        "Barcelona and Valencia",
+        "Seville and Marbella"
       ],
-      "correct_index": 0,
-      "explanation": "'Por Tres' (x3) exits over the 3m side wall (allowing crazy out-of-court recoveries!), while 'Por Cuatro' (x4) clears the 4m back glass."
+      "correct_index": 1
     },
     {
       "id": "lol-1",
       "category_id": "lol",
-      "prompt": "Which epic neutral monster spawns in the top-side river pit and grants a minion-empowering siege buff?",
+      "prompt": "Which champion did Bin play when he scored the first pentakill in a Worlds final?",
       "choices": [
-        "Elder Dragon",
-        "Baron Nashor",
-        "Rift Scuttler",
-        "Blue Sentinel"
+        "Camille",
+        "Fiora",
+        "Jax",
+        "Gangplank"
       ],
-      "correct_index": 1,
-      "explanation": "Slaying Baron Nashor grants Hand of Baron: faster recall, adaptive stats, and supercharged nearby minions."
+      "correct_index": 1
     },
     {
       "id": "lol-2",
       "category_id": "lol",
-      "prompt": "How many Elemental Drakes must a single team slay to claim the permanent Dragon Soul?",
+      "prompt": "In Game 2 of the 2020 Worlds final, what did SofM pick into Canyon's Evelynn?",
       "choices": [
-        "2 drakes",
-        "3 drakes",
-        "4 drakes",
-        "5 drakes"
+        "Nidalee",
+        "Graves",
+        "Lee Sin",
+        "Rengar"
       ],
-      "correct_index": 2,
-      "explanation": "The first team to secure 4 Elemental Drakes claims the Rift's Dragon Soul, unlocking Elder Dragon spawns."
+      "correct_index": 3
     },
     {
       "id": "lol-3",
       "category_id": "lol",
-      "prompt": "Which champion's ultimate ability is called 'Chronobreak', rewinding them back 4 seconds in time?",
+      "prompt": "Which team did Taipei Assassins defeat in the Season 2 Worlds final?",
       "choices": [
-        "Zilean",
-        "Ekko",
-        "LeBlanc",
-        "Kassadin"
+        "Azubu Frost",
+        "Moscow Five",
+        "Najin Sword",
+        "Team WE"
       ],
-      "correct_index": 1,
-      "explanation": "Ekko returns to where his hologram was 4 seconds earlier, healing and blasting nearby enemies."
+      "correct_index": 0
     },
     {
       "id": "lol-4",
       "category_id": "lol",
-      "prompt": "Which iconic mage item activates Stasis for 2.5 seconds, making you untargetable and invulnerable?",
+      "prompt": "Which team took SK Telecom T1 to five games in the 2016 Worlds final?",
       "choices": [
-        "Rabadon's Deathcap",
-        "Zhonya's Hourglass",
-        "Banshee's Veil",
-        "Seraph's Embrace"
+        "ROX Tigers",
+        "KT Rolster",
+        "Samsung Galaxy",
+        "KOO Tigers"
       ],
-      "correct_index": 1,
-      "explanation": "Golden statue plays with Zhonya's Hourglass have saved (and occasionally doomed) countless teamfights."
+      "correct_index": 2
     },
     {
       "id": "lol-5",
       "category_id": "lol",
-      "prompt": "Which legendary mid-laner captained T1 to back-to-back Worlds titles in 2023 and 2024?",
+      "prompt": "Which opponent did DRX reverse-sweep in the 2022 Worlds quarterfinals?",
       "choices": [
-        "Chovy",
-        "Caps",
-        "Faker",
-        "ShowMaker"
+        "RNG",
+        "JD Gaming",
+        "Gen.G",
+        "Edward Gaming"
       ],
-      "correct_index": 2,
-      "explanation": "Lee 'Faker' Sang-hyeok claimed his fourth and fifth World Championships with T1 in 2023 and 2024."
+      "correct_index": 3
     },
     {
       "id": "lol-6",
       "category_id": "lol",
-      "prompt": "In Runeterra (and Arcane), which undercity region are sisters Vi and Jinx originally from?",
+      "prompt": "Which team swept Fnatic in the 2018 Worlds final?",
       "choices": [
-        "Noxus",
-        "Zaun",
-        "Demacia",
-        "Bilgewater"
+        "Royal Never Give Up",
+        "Invictus Gaming",
+        "EDward Gaming",
+        "FunPlus Phoenix"
       ],
-      "correct_index": 1,
-      "explanation": "Vi and Jinx grew up in the lanes of Zaun, beneath the gleaming spires of Piltover."
+      "correct_index": 1
     },
     {
       "id": "lol-7",
       "category_id": "lol",
-      "prompt": "What is the name of League of Legends' flagship 5v5 competitive map?",
+      "prompt": "In Riot's Shurima lore, who sealed the Tomb of the Emperors with Renekton and Xerath inside?",
       "choices": [
-        "Howling Abyss",
-        "Summoner's Rift",
-        "Twisted Treeline",
-        "Crystal Scar"
+        "Nasus",
+        "Azir",
+        "Sivir",
+        "Aatrox"
       ],
-      "correct_index": 1,
-      "explanation": "Summoner's Rift features Top, Jungle, Mid, Bot, and Support battling across three lanes to destroy the enemy Nexus."
+      "correct_index": 0
     },
     {
       "id": "lol-8",
       "category_id": "lol",
-      "prompt": "Which support champion throws a lantern ('Dark Passage') that allies can click to dash to safety — assuming they actually click it?",
+      "prompt": "Which city was engulfed when the Ruination began on the Blessed Isles?",
       "choices": [
-        "Blitzcrank",
-        "Thresh",
-        "Nautilus",
-        "Pyke"
+        "Noxus Prime",
+        "Nashramae",
+        "Helia",
+        "Bel'zhun"
       ],
-      "correct_index": 1,
-      "explanation": "Flashing right past Thresh's lantern instead of clicking it is a sacred League of Legends rite of passage."
+      "correct_index": 2
     },
     {
       "id": "lol-9",
       "category_id": "lol",
-      "prompt": "What does the popular single-lane, snowballs-flying game mode 'ARAM' stand for?",
+      "prompt": "Which champion survived the Ruination by keeping a vial of water from the Blessed Isles' sacred spring around his neck?",
       "choices": [
-        "All Ranked All Mid",
-        "All Random All Mid",
-        "Always Rush After Minions",
-        "Arena Rumble At Midnight"
+        "Thresh",
+        "Maokai",
+        "Hecarim",
+        "Yorick"
       ],
-      "correct_index": 1,
-      "explanation": "All Random All Mid takes place on the frozen bridge of the Howling Abyss with nonstop 5v5 skirmishes."
+      "correct_index": 3
     },
     {
       "id": "lol-10",
       "category_id": "lol",
-      "prompt": "Which early-game neutral monsters spawn in the Baron pit and grant a teamwide turret-melting Voidmite buff?",
+      "prompt": "Which future Shadow Isles champion worked as a corpse collector for the Noxian tally-men?",
       "choices": [
-        "Voidgrubs",
-        "Raptors",
-        "Gromps",
-        "Krugs"
+        "Yorick",
+        "Karthus",
+        "Thresh",
+        "Hecarim"
       ],
-      "correct_index": 0,
-      "explanation": "Securing Voidgrubs grants Touch of the Void, dealing bonus true damage to structures and summoning helpful Voidmites."
+      "correct_index": 1
     },
     {
       "id": "mtg-1",
       "category_id": "mtg",
-      "prompt": "What are the five classic colors of mana in Magic: The Gathering (WUBRG)?",
+      "prompt": "A 6/6 with deathtouch and trample is blocked by an undamaged, indestructible 4/4. What's the most damage it can assign to the defending player?",
       "choices": [
-        "White, Blue, Black, Red, Green",
-        "White, Gold, Black, Red, Green",
-        "Silver, Blue, Purple, Red, Green",
-        "White, Blue, Brown, Red, Yellow"
+        "0",
+        "2",
+        "4",
+        "5"
       ],
-      "correct_index": 0,
-      "explanation": "WUBRG stands for White, blUe, Black, Red, and Green — arranged in clockwise order on the back of every card."
+      "correct_index": 3
     },
     {
       "id": "mtg-2",
       "category_id": "mtg",
-      "prompt": "How much damage does the iconic 1-mana red instant 'Lightning Bolt' deal to any target?",
+      "prompt": "Your commander was cast once from the command zone and twice from your hand. What commander tax applies on its next cast from the command zone?",
       "choices": [
-        "2 damage",
-        "3 damage",
-        "4 damage",
-        "5 damage"
+        "{2}",
+        "{4}",
+        "{6}",
+        "{0}"
       ],
-      "correct_index": 1,
-      "explanation": "'Bolt the Bird!' — Lightning Bolt's clean 3 damage for 1 red mana is the gold standard of Magic efficiency."
+      "correct_index": 0
     },
     {
       "id": "mtg-3",
       "category_id": "mtg",
-      "prompt": "In the popular Commander (EDH) format, exactly how many cards make up a legal deck (including your commander)?",
+      "prompt": "An effect copies an instant spell on the stack with X chosen as 4. What value of X does the copy use?",
       "choices": [
-        "60 cards",
-        "80 cards",
-        "100 cards",
-        "120 cards"
+        "0",
+        "1",
+        "4",
+        "A new value chosen by the copy's controller"
       ],
-      "correct_index": 2,
-      "explanation": "Commander decks are strictly 100-card singleton decks (except basic lands), led by a legendary creature."
+      "correct_index": 2
     },
     {
       "id": "mtg-4",
       "category_id": "mtg",
-      "prompt": "In what order do spells and abilities resolve on the Stack in Magic: The Gathering?",
+      "prompt": "A black 2/2 blocks a green 3/3. After blockers are declared, the 3/3 gains protection from black. Neither has trample or first strike. What happens in combat damage?",
       "choices": [
-        "First-In, First-Out (FIFO)",
-        "Last-In, First-Out (LIFO)",
-        "Lowest mana value resolves first",
-        "Active player chooses the exact order"
+        "The 3/3 becomes unblocked and hits the defending player",
+        "The 3/3 deals 3 to the blocker, and the blocker's damage is prevented",
+        "Both creatures deal damage as usual",
+        "Both creatures' damage is prevented"
       ],
-      "correct_index": 1,
-      "explanation": "The Stack is Last-In, First-Out — which is why a Counterspell cast in response resolves before the spell below it."
+      "correct_index": 1
     },
     {
       "id": "mtg-5",
       "category_id": "mtg",
-      "prompt": "What does the keyword ability 'Trample' allow an attacking creature to do?",
+      "prompt": "A creature has ward {2}. An opponent targets it with a spell that can't be countered and declines to pay. What happens?",
       "choices": [
-        "Attack the same turn it enters the battlefield",
-        "Deal combat damage before creatures without First Strike",
-        "Assign excess combat damage past lethal blocker toughness to the defending player or planeswalker",
-        "Block creatures with Flying"
+        "The spell remains on the stack with its target unchanged",
+        "The spell is countered by ward",
+        "The spell loses its target but stays on the stack",
+        "The spell is returned to its owner's hand"
       ],
-      "correct_index": 2,
-      "explanation": "If a 6/6 with Trample is blocked by a 2/2, 2 lethal damage goes to the blocker and 4 tramples over."
+      "correct_index": 0
     },
     {
       "id": "mtg-6",
       "category_id": "mtg",
-      "prompt": "Which legendary 0-mana artifact from the Power Nine sacrifices to add three mana of any one color?",
+      "prompt": "A Clone copies an opponent's legendary creature. Each player controls one of the two creatures with that name. What does the legend rule do?",
       "choices": [
-        "Sol Ring",
-        "Black Lotus",
-        "Mox Sapphire",
-        "Mana Crypt"
+        "The Clone is put into its owner's graveyard",
+        "The active player chooses which creature to keep",
+        "Both creatures remain on the battlefield",
+        "Both creatures go to their owners' graveyards"
       ],
-      "correct_index": 1,
-      "explanation": "Black Lotus is Magic's most famous and valuable card, originally printed in Alpha, Beta, and Unlimited."
+      "correct_index": 2
     },
     {
       "id": "mtg-7",
       "category_id": "mtg",
-      "prompt": "In a standard 1v1 game of Magic: The Gathering (not Commander), how much starting life does each player begin with?",
+      "prompt": "You control two triggered abilities that trigger simultaneously during your opponent's turn, and they control one. In what order are the triggers put onto the stack?",
       "choices": [
-        "20 life",
-        "25 life",
-        "30 life",
-        "40 life"
+        "Yours first in your chosen order, then theirs",
+        "Theirs first, then yours in your chosen order",
+        "Theirs first, then yours in the order they choose",
+        "All three in the order the active player chooses"
       ],
-      "correct_index": 0,
-      "explanation": "Classic 1v1 constructed and Limited Magic start at 20 life, while multiplayer Commander starts at 40."
+      "correct_index": 1
     },
     {
       "id": "mtg-8",
       "category_id": "mtg",
-      "prompt": "What does the keyword ability 'Deathtouch' do when a creature deals any amount of damage to another creature?",
+      "prompt": "A 3/3 has two +1/+1 counters. A later effect sets its base power and toughness to 1/1 until end of turn. What is its final power and toughness this turn?",
       "choices": [
-        "Deals double damage to blocking creatures",
-        "Destroys that creature regardless of its toughness (unless indestructible)",
-        "Exiles the opposing player's graveyard",
-        "Gains you life equal to the damage dealt"
+        "1/1",
+        "2/2",
+        "5/5",
+        "3/3"
       ],
-      "correct_index": 1,
-      "explanation": "Even a humble 1/1 creature with Deathtouch can trade with a colossal 12/12 dragon in combat."
+      "correct_index": 3
     },
     {
       "id": "mtg-9",
       "category_id": "mtg",
-      "prompt": "Which 1-mana artifact — an auto-include in nearly every Commander deck — taps to add two colorless mana?",
+      "prompt": "An artifact token dies and goes to the graveyard. Can a triggered ability that watches for artifacts going from the battlefield to the graveyard see it?",
       "choices": [
-        "Arcane Signet",
-        "Sol Ring",
-        "Command Tower",
-        "Thought Vessel"
+        "Yes, it triggers before the token ceases to exist",
+        "No, tokens vanish instead of entering the graveyard",
+        "Only if the trigger specifically mentions tokens",
+        "Only if the token was a copy of an artifact card"
       ],
-      "correct_index": 1,
-      "explanation": "Turn-1 Land into Sol Ring is the universal signal for the entire Commander table to immediately target you."
+      "correct_index": 0
     },
     {
       "id": "mtg-10",
       "category_id": "mtg",
-      "prompt": "Under normal Magic rules, what happens if you must draw a card from an empty library?",
+      "prompt": "A 2/2 with lifelink takes lethal combat damage at the same time it deals 2 damage. When does its controller gain 2 life?",
       "choices": [
-        "You reshuffle your graveyard into a new library",
-        "You lose the game",
-        "You lose 5 life and skip your draw step",
-        "The game immediately ends in a draw"
+        "After the creature is put into the graveyard",
+        "When the lifelink trigger resolves",
+        "As part of dealing combat damage",
+        "At the end of the combat damage step"
       ],
-      "correct_index": 1,
-      "explanation": "Running out of cards to draw ('decking out') loses you the game — unless you have a sneaky win-con like Laboratory Maniac!"
+      "correct_index": 2
     },
     {
       "id": "lotr-1",
       "category_id": "lotr",
-      "prompt": "How many companions originally set out from Rivendell in the Fellowship of the Ring?",
+      "prompt": "In Tolkien's novel, who stays behind at Crickhollow to make it look like Frodo is still there?",
       "choices": [
-        "7 companions",
-        "8 companions",
-        "9 companions",
-        "12 companions"
+        "Folco Boffin",
+        "Fredegar Bolger",
+        "Hamfast Gamgee",
+        "Farmer Maggot"
       ],
-      "correct_index": 2,
-      "explanation": "Nine Walkers to stand against the Nine Riders: Frodo, Sam, Merry, Pippin, Gandalf, Aragorn, Legolas, Gimli, and Boromir."
+      "correct_index": 1
     },
     {
       "id": "lotr-2",
       "category_id": "lotr",
-      "prompt": "What Elvish word must be spoken to open the Doors of Durin into the Mines of Moria?",
+      "prompt": "Which Elf of the House of Finrod encounters Frodo, Sam, and Pippin in the Shire?",
       "choices": [
-        "Mellon ('Friend')",
-        "Mithril ('True-silver')",
-        "Elen ('Star')",
-        "Valar ('Powers')"
+        "Glorfindel",
+        "Erestor",
+        "Galdor",
+        "Gildor Inglorion"
       ],
-      "correct_index": 0,
-      "explanation": "Speak 'Friend' and enter — Frodo cracked the riddle that stumped even Gandalf outside the West-gate."
+      "correct_index": 3
     },
     {
       "id": "lotr-3",
       "category_id": "lotr",
-      "prompt": "What name is given to the sword reforged from the shards of Narsil for Aragorn?",
+      "prompt": "Who shelters Merry and Pippin while the other Ents are still deliberating at the Entmoot?",
       "choices": [
-        "Glamdring",
-        "Sting",
-        "Andúril",
-        "Orcrist"
+        "Bregalad",
+        "Skinbark",
+        "Leaflock",
+        "Beechbone"
       ],
-      "correct_index": 2,
-      "explanation": "Andúril means 'Flame of the West', forged anew by the Elven smiths of Rivendell for the heir of Isildur."
+      "correct_index": 0
     },
     {
       "id": "lotr-4",
       "category_id": "lotr",
-      "prompt": "What unforgettable parting gift does Lady Galadriel give to Gimli in Lothlórien?",
+      "prompt": "Who brings the Red Arrow from Denethor to Théoden at Dunharrow?",
       "choices": [
-        "An Elven-forged battle axe",
-        "Three strands of her golden hair",
-        "A phial of starlight",
-        "A silver belt of Lorien"
+        "Ingold",
+        "Beregond",
+        "Hirgon",
+        "Iorlas"
       ],
-      "correct_index": 1,
-      "explanation": "Gimli humbly asked for just one strand; Galadriel gave him three — a legendary honor she once denied even Fëanor."
+      "correct_index": 2
     },
     {
       "id": "lotr-5",
       "category_id": "lotr",
-      "prompt": "What is the name of the ancient giant spider lurking in the pass of Cirith Ungol?",
+      "prompt": "The inscription over Snowmane's grave names his sire. What was the sire's name?",
       "choices": [
-        "Ungoliant",
-        "Shelob",
-        "Glaurung",
-        "Caradhras"
+        "Windfola",
+        "Firefoot",
+        "Hasufel",
+        "Lightfoot"
       ],
-      "correct_index": 1,
-      "explanation": "Shelob is the last great offspring of Ungoliant, driven back by Samwise wielding Sting and the Phial of Galadriel."
+      "correct_index": 3
     },
     {
       "id": "lotr-6",
       "category_id": "lotr",
-      "prompt": "What was Gollum's original name before he encountered the One Ring?",
+      "prompt": "After Aragorn passes judgment on Beregond, which company does he give Beregond command of?",
       "choices": [
-        "Déagol",
-        "Sméagol",
-        "Bandobras",
-        "Beregond"
+        "The Grey Company",
+        "The White Company",
+        "The Rangers of the North",
+        "The Guard of the Citadel"
       ],
-      "correct_index": 1,
-      "explanation": "Sméagol's cousin Déagol actually fished the Ring out of the River Anduin on Sméagol's birthday."
+      "correct_index": 1
     },
     {
       "id": "lotr-7",
       "category_id": "lotr",
-      "prompt": "Which peaceful Shire village is home to Bilbo and Frodo Baggins at Bag End?",
+      "prompt": "Who became the first Ruling Steward of Gondor after Eärnur disappeared?",
       "choices": [
-        "Hobbiton",
-        "Bree",
-        "Edoras",
-        "Rivendell"
+        "Mardil",
+        "Vorondil",
+        "Eradan",
+        "Cirion"
       ],
-      "correct_index": 0,
-      "explanation": "Bag End sits proudly at the top of Bagshot Row in Hobbiton, famed for its round green door and well-stocked pantry."
+      "correct_index": 0
     },
     {
       "id": "lotr-8",
       "category_id": "lotr",
-      "prompt": "What is the name of Gandalf's swift, silver-grey steed, Lord of all horses?",
+      "prompt": "Where did the ship sent to rescue Arvedui founder, taking two palantíri with it?",
       "choices": [
-        "Brego",
-        "Shadowfax",
-        "Asfaloth",
-        "Bill"
+        "The Gulf of Lune",
+        "The Bay of Belfalas",
+        "The Icebay of Forochel",
+        "The Mouths of Anduin"
       ],
-      "correct_index": 1,
-      "explanation": "Shadowfax is one of the Mearas of Rohan, capable of understanding human speech and outrunning the wind."
+      "correct_index": 2
     },
     {
       "id": "lotr-9",
       "category_id": "lotr",
-      "prompt": "Who delivers the iconic line 'I am no man!' before vanquishing the Witch-king of Angmar at Pelennor Fields?",
+      "prompt": "Who foretold that the heir of Isildur would call the oathbreakers to the Stone of Erech?",
       "choices": [
-        "Arwen",
-        "Éowyn",
-        "Galadriel",
-        "Rosie Cotton"
+        "Glorfindel",
+        "Malbeth the Seer",
+        "Círdan",
+        "Elrond"
       ],
-      "correct_index": 1,
-      "explanation": "With crucial help from Merry's Barrow-blade, Éowyn fulfilled Glorfindel's ancient prophecy that no man could kill the Witch-king."
+      "correct_index": 1
     },
     {
       "id": "lotr-10",
       "category_id": "lotr",
-      "prompt": "Which treacherous mountain pass forces the Fellowship to turn back and brave the Mines of Moria instead?",
+      "prompt": "As Thorongil, Aragorn led a raid that burned enemy ships in which haven?",
       "choices": [
-        "The Pass of Caradhras",
-        "The Gap of Rohan",
-        "Cirith Ungol",
-        "The Paths of the Dead"
+        "Pelargir",
+        "Dol Amroth",
+        "Lond Daer",
+        "Umbar"
       ],
-      "correct_index": 0,
-      "explanation": "Caradhras ('the Cruel') buried the Misty Mountains pass in relentless snow, leaving Moria as the Fellowship's reluctant route."
+      "correct_index": 3
     },
     {
       "id": "friends-1",
@@ -564,8 +524,7 @@
         "Halfway down the block in a sprint",
         "Picking up snacks for everyone"
       ],
-      "correct_index": 1,
-      "explanation": "Universal friend-group physics! Tip: Open Question Studio anytime to swap Friends Lore questions with your own group's inside jokes."
+      "correct_index": 1
     },
     {
       "id": "friends-2",
@@ -577,8 +536,7 @@
         "'Let's review the VOD calmly'",
         "'I intentionally gave them a head start'"
       ],
-      "correct_index": 1,
-      "explanation": "Blaming the ISP or a mysterious lag spike is an unbroken tradition since the dawn of Discord."
+      "correct_index": 1
     },
     {
       "id": "friends-3",
@@ -590,8 +548,7 @@
         "Everyone agrees on the exact same weekend immediately",
         "The cabin owner sends a holiday discount"
       ],
-      "correct_index": 1,
-      "explanation": "Pour one out for the mythical group-trip Google Sheet. (Customize this question in Studio with your group's real trip chaos!)"
+      "correct_index": 1
     },
     {
       "id": "friends-4",
@@ -603,8 +560,7 @@
         "A custom oil painting of their pet",
         "First-edition hardcover books"
       ],
-      "correct_index": 1,
-      "explanation": "Zero shame — a great candle and good chocolate still beat an awkward novelty mug!"
+      "correct_index": 1
     },
     {
       "id": "friends-5",
@@ -616,8 +572,7 @@
         "The mysterious untouched fruitcake",
         "Plain sparkling water"
       ],
-      "correct_index": 1,
-      "explanation": "The kitchen counter graze tax claims at least 40% of appetizers before dinner is announced."
+      "correct_index": 1
     },
     {
       "id": "friends-6",
@@ -629,8 +584,7 @@
         "'We're all winners here'",
         "'Let's put on some lo-fi holiday jazz'"
       ],
-      "correct_index": 0,
-      "explanation": "'Super chill' is famous last words right before a three-way alliance betrayal! Edit Friends Lore in Studio to add your crew's stories."
+      "correct_index": 0
     },
     {
       "id": "friends-7",
@@ -642,8 +596,7 @@
         "Someone insists on paying exclusively in quarters",
         "The restaurant comps the meal out of admiration"
       ],
-      "correct_index": 1,
-      "explanation": "Even with a room full of engineers and spreadsheets, splitting shared apps + tip somehow takes 14 minutes."
+      "correct_index": 1
     },
     {
       "id": "friends-8",
@@ -655,8 +608,7 @@
         "'Zero drama to report today'",
         "'Please listen at 0.5x speed'"
       ],
-      "correct_index": 1,
-      "explanation": "'Super quick update' is universally followed by a 3-act screenplay with subplots."
+      "correct_index": 1
     },
     {
       "id": "friends-9",
@@ -668,8 +620,7 @@
         "'I misplaced every single shoe I own simultaneously'",
         "'My houseplant needed emotional support'"
       ],
-      "correct_index": 0,
-      "explanation": "Once sweatpants go on after 8 PM, the activation energy required to leave the house approaches infinity."
+      "correct_index": 0
     },
     {
       "id": "friends-10",
@@ -681,8 +632,7 @@
         "The quiet one who hasn't missed a single question yet",
         "Whoever loses the first round and locks in for revenge"
       ],
-      "correct_index": 2,
-      "explanation": "Tip: Swap these 4 choices in Question Studio with four real names from your friend group before party night!"
+      "correct_index": 2
     }
   ]
 }

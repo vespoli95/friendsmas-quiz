@@ -16,7 +16,6 @@ struct BoardCellInternal {
     prompt: String,
     choices: [String; 4],
     correct_index: usize,
-    explanation: Option<String>,
     status: CellStatus,
     answered_by_player_id: Option<String>,
     was_correct: Option<bool>,
@@ -102,7 +101,6 @@ impl GameEngine {
                     prompt: q.prompt,
                     choices,
                     correct_index,
-                    explanation: q.explanation,
                     status: CellStatus::Available,
                     answered_by_player_id: None,
                     was_correct: None,
@@ -422,11 +420,6 @@ impl GameEngine {
                 },
                 selected_index: aq.selected_index,
                 was_correct: aq.was_correct,
-                explanation: if aq.resolved {
-                    cell.explanation.clone()
-                } else {
-                    None
-                },
                 outcome_message: aq.outcome_message.clone(),
             }
         });
@@ -483,7 +476,6 @@ mod tests {
                 "Option D".to_string(),
             ],
             correct_index,
-            explanation: None,
         }
     }
 

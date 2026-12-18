@@ -32,7 +32,6 @@ interface QuestionDraft {
   prompt: string;
   choices: [string, string, string, string];
   correct_index: number;
-  explanation: string;
 }
 
 export function StudioModal({
@@ -85,7 +84,6 @@ export function StudioModal({
       prompt: '',
       choices: ['', '', '', ''],
       correct_index: 0,
-      explanation: '',
     });
   };
 
@@ -96,7 +94,6 @@ export function StudioModal({
       prompt: q.prompt,
       choices: [...q.choices] as [string, string, string, string],
       correct_index: q.correct_index,
-      explanation: q.explanation ?? '',
     });
   };
 
@@ -111,7 +108,6 @@ export function StudioModal({
         prompt: editingDraft.prompt,
         choices: editingDraft.choices,
         correct_index: editingDraft.correct_index,
-        explanation: editingDraft.explanation.trim() ? editingDraft.explanation.trim() : null,
       };
       if (editingDraft.id) {
         await api.updateQuestion(editingDraft.id, payload);
@@ -462,22 +458,6 @@ export function StudioModal({
                         </div>
                       </div>
                     ))}
-
-                    <div className="field-group full-span">
-                      <label className="field-label" htmlFor="q-draft-explanation">
-                        Optional Lore Note / Explanation (shown after reveal)
-                      </label>
-                      <input
-                        id="q-draft-explanation"
-                        type="text"
-                        className="text-input"
-                        value={editingDraft.explanation}
-                        onChange={(e) =>
-                          setEditingDraft({ ...editingDraft, explanation: e.target.value })
-                        }
-                        placeholder="Fun fact or story behind the answer..."
-                      />
-                    </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '1rem' }}>

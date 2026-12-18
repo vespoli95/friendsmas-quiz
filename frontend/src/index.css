@@ -1849,14 +1849,6 @@ code {
   color: var(--ink);
 }
 
-.resolution-explanation {
-  margin: 0;
-  font-size: 0.94rem;
-  font-weight: 500;
-  line-height: 1.48;
-  color: var(--ink-body);
-}
-
 .resolution-footer {
   margin-top: 1.3rem;
   display: flex;
