@@ -524,7 +524,8 @@
         "Halfway down the block in a sprint",
         "Picking up snacks for everyone"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "Universal friend-group physics! Tip: Open Question Studio anytime to swap Friends Lore questions with your own group's inside jokes."
     },
     {
       "id": "friends-2",
@@ -536,7 +537,8 @@
         "'Let's review the VOD calmly'",
         "'I intentionally gave them a head start'"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "Blaming the ISP or a mysterious lag spike is an unbroken tradition since the dawn of Discord."
     },
     {
       "id": "friends-3",
@@ -548,7 +550,8 @@
         "Everyone agrees on the exact same weekend immediately",
         "The cabin owner sends a holiday discount"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "Pour one out for the mythical group-trip Google Sheet. (Customize this question in Studio with your group's real trip chaos!)"
     },
     {
       "id": "friends-4",
@@ -560,7 +563,8 @@
         "A custom oil painting of their pet",
         "First-edition hardcover books"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "Zero shame — a great candle and good chocolate still beat an awkward novelty mug!"
     },
     {
       "id": "friends-5",
@@ -572,7 +576,8 @@
         "The mysterious untouched fruitcake",
         "Plain sparkling water"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "The kitchen counter graze tax claims at least 40% of appetizers before dinner is announced."
     },
     {
       "id": "friends-6",
@@ -584,7 +589,8 @@
         "'We're all winners here'",
         "'Let's put on some lo-fi holiday jazz'"
       ],
-      "correct_index": 0
+      "correct_index": 0,
+      "explanation": "'Super chill' is famous last words right before a three-way alliance betrayal! Edit Friends Lore in Studio to add your crew's stories."
     },
     {
       "id": "friends-7",
@@ -596,7 +602,8 @@
         "Someone insists on paying exclusively in quarters",
         "The restaurant comps the meal out of admiration"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "Even with a room full of engineers and spreadsheets, splitting shared apps + tip somehow takes 14 minutes."
     },
     {
       "id": "friends-8",
@@ -608,7 +615,8 @@
         "'Zero drama to report today'",
         "'Please listen at 0.5x speed'"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "'Super quick update' is universally followed by a 3-act screenplay with subplots."
     },
     {
       "id": "friends-9",
@@ -620,7 +628,8 @@
         "'I misplaced every single shoe I own simultaneously'",
         "'My houseplant needed emotional support'"
       ],
-      "correct_index": 0
+      "correct_index": 0,
+      "explanation": "Once sweatpants go on after 8 PM, the activation energy required to leave the house approaches infinity."
     },
     {
       "id": "friends-10",
@@ -632,7 +641,8 @@
         "The quiet one who hasn't missed a single question yet",
         "Whoever loses the first round and locks in for revenge"
       ],
-      "correct_index": 2
+      "correct_index": 2,
+      "explanation": "Tip: Swap these 4 choices in Question Studio with four real names from your friend group before party night!"
     }
   ]
 }

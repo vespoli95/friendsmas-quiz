@@ -407,6 +407,10 @@ async fn create_question(
             req.choices[3].trim().to_string(),
         ],
         correct_index: req.correct_index,
+        explanation: req
+            .explanation
+            .map(|e| e.trim().to_string())
+            .filter(|e| !e.is_empty()),
     };
 
     guard.pack.questions.push(question.clone());
@@ -450,6 +454,10 @@ async fn update_question(
             req.choices[3].trim().to_string(),
         ];
         q.correct_index = req.correct_index;
+        q.explanation = req
+            .explanation
+            .map(|e| e.trim().to_string())
+            .filter(|e| !e.is_empty());
         q.clone()
     };
 

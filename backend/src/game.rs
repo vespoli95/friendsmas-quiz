@@ -16,6 +16,7 @@ struct BoardCellInternal {
     prompt: String,
     choices: [String; 4],
     correct_index: usize,
+    explanation: Option<String>,
     status: CellStatus,
     answered_by_player_id: Option<String>,
     was_correct: Option<bool>,
@@ -101,6 +102,7 @@ impl GameEngine {
                     prompt: q.prompt,
                     choices,
                     correct_index,
+                    explanation: q.explanation,
                     status: CellStatus::Available,
                     answered_by_player_id: None,
                     was_correct: None,
@@ -420,6 +422,11 @@ impl GameEngine {
                 },
                 selected_index: aq.selected_index,
                 was_correct: aq.was_correct,
+                explanation: if aq.resolved {
+                    cell.explanation.clone()
+                } else {
+                    None
+                },
                 outcome_message: aq.outcome_message.clone(),
             }
         });
@@ -476,6 +483,7 @@ mod tests {
                 "Option D".to_string(),
             ],
             correct_index,
+            explanation: None,
         }
     }
 
@@ -535,6 +543,10 @@ mod tests {
     fn handles_correct_and_wrong_answer_flow() {
         let mut pack = make_two_cat_pack();
         pack.questions.retain(|q| q.id != "q-b2" && q.id != "q-b3");
+        let note = "A note about the answer";
+        for question in pack.questions.iter_mut().filter(|q| q.category_id == "cat-a") {
+            question.explanation = Some(note.to_string());
+        }
         let mut engine = GameEngine::new_lobby(&pack);
         let config = GameConfig::default_for_pack(&pack);
 
@@ -543,7 +555,9 @@ mod tests {
         // Player 1 selects cat-a
         engine.select_category("cat-a").unwrap();
         let v = engine.view();
-        assert!(v.active_question.as_ref().unwrap().correct_index.is_none());
+        let aq = v.active_question.as_ref().unwrap();
+        assert!(aq.correct_index.is_none());
+        assert!(aq.explanation.is_none());
 
         let first_correct = engine.board[engine.active_question.as_ref().unwrap().cell_index].correct_index;
         let wrong_idx = (first_correct + 1) % 4;
@@ -555,6 +569,7 @@ mod tests {
         assert!(aq.resolved);
         assert_eq!(aq.was_correct, Some(false));
         assert_eq!(aq.correct_index, Some(first_correct));
+        assert_eq!(aq.explanation.as_deref(), Some(note));
         assert_eq!(v.players[0].score, 0);
         assert_eq!(v.players[0].wrong_count, 1);
         assert_eq!(v.current_player_index, 1);

@@ -18,6 +18,7 @@ A configurable, category-deck multiple-choice quiz game built for Friendsmas gam
   - Pick any category deck on your turn to draw the next question immediately
   - 4 crisp multiple-choice answers (`A`–`D` or keyboard `1`–`4`)
   - Optional countdown timer with Pause/Resume
+  - Optional lore notes shown after the answer is revealed
 - **Super Configurable:**
   - **Players:** 1 to 12 players, editable names, holiday avatars, turn-order shuffle, plus host score and turn-override controls
   - **Rules:** All questions in each selected category deck, 1 point per correct answer, timer length, turn rotation (`Rotate Turns` vs `Winner Picks Next`), automatic deck & choice shuffling

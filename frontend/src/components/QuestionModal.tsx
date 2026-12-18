@@ -221,6 +221,9 @@ export function QuestionModal({
                   )}
                   {question.outcome_message}
                 </p>
+                {question.explanation && (
+                  <p className="resolution-explanation">{question.explanation}</p>
+                )}
               </div>
 
               <div className="resolution-footer">

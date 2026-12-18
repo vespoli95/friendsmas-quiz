@@ -35,6 +35,7 @@ interface BoardCellInternal {
   prompt: string;
   choices: [string, string, string, string];
   correct_index: number;
+  explanation: string | null;
   status: CellStatus;
   answered_by_player_id: string | null;
   was_correct: boolean | null;
@@ -54,8 +55,8 @@ function stripLegacyFields(pack: QuizPack): QuizPack {
   return {
     ...pack,
     questions: (pack.questions ?? []).map((q) => {
-      const { id, category_id, prompt, choices, correct_index } = q;
-      return { id, category_id, prompt, choices, correct_index };
+      const { id, category_id, prompt, choices, correct_index, explanation } = q;
+      return { id, category_id, prompt, choices, correct_index, explanation: explanation ?? null };
     }),
   };
 }
@@ -519,6 +520,7 @@ class LocalQuizEngine {
       prompt: payload.prompt.trim(),
       choices: payload.choices.map((c) => c.trim()) as [string, string, string, string],
       correct_index: payload.correct_index,
+      explanation: payload.explanation?.trim() ? payload.explanation.trim() : null,
     };
     this.pack.questions.push(question);
     this.savePack(this.pack);
@@ -537,6 +539,7 @@ class LocalQuizEngine {
     q.prompt = payload.prompt.trim();
     q.choices = payload.choices.map((c) => c.trim()) as [string, string, string, string];
     q.correct_index = payload.correct_index;
+    q.explanation = payload.explanation?.trim() ? payload.explanation.trim() : null;
     this.savePack(this.pack);
     return structuredClone(q);
   }
@@ -619,6 +622,7 @@ class LocalQuizEngine {
           prompt: q.prompt,
           choices,
           correct_index: correctIndex,
+          explanation: q.explanation ?? null,
           status: 'available',
           answered_by_player_id: null,
           was_correct: null,
@@ -859,6 +863,7 @@ class LocalQuizEngine {
         correct_index: aq.resolved ? cell.correct_index : null,
         selected_index: aq.selected_index,
         was_correct: aq.was_correct,
+        explanation: aq.resolved ? cell.explanation : null,
         outcome_message: aq.outcome_message,
       };
     }

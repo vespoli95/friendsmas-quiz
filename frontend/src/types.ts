@@ -11,6 +11,7 @@ export interface Question {
   prompt: string;
   choices: [string, string, string, string];
   correct_index: number;
+  explanation?: string | null;
 }
 
 export interface QuizPack {
@@ -90,6 +91,7 @@ export interface ActiveQuestionView {
   correct_index: number | null;
   selected_index: number | null;
   was_correct: boolean | null;
+  explanation: string | null;
   outcome_message: string | null;
 }
 
