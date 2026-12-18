@@ -155,6 +155,136 @@
       "correct_index": 1
     },
     {
+      "id": "padel-11",
+      "category_id": "padel",
+      "prompt": "The wrong player serves a first-serve fault. The umpire spots the error before the second serve. Who serves next, and with how many attempts?",
+      "choices": [
+        "The scheduled server, with one attempt",
+        "The scheduled server, with two attempts",
+        "The same player, with one attempt",
+        "The same player, with two attempts"
+      ],
+      "correct_index": 1,
+      "explanation": "FIP Rule 6.9 keeps completed points but discards the lone fault by the out-of-turn player. The scheduled server takes over immediately."
+    },
+    {
+      "id": "padel-12",
+      "category_id": "padel",
+      "prompt": "A shot bounces in your court and spins back over the net. You reach across and hit it into the opponents' court without touching the net, posts, or their court. What's the call?",
+      "choices": [
+        "Your team loses the point for reaching across",
+        "Replay the point",
+        "Your team wins the point automatically",
+        "The return is legal and play continues"
+      ],
+      "correct_index": 3,
+      "explanation": "FIP Rule 14.1(g) allows this return because the ball already bounced on your side and you avoided contact with the net, posts, and opposing court."
+    },
+    {
+      "id": "padel-13",
+      "category_id": "padel",
+      "prompt": "Rain suspends an FIP match for 18 minutes. How much warm-up time do the players get when play resumes?",
+      "choices": [
+        "One minute",
+        "Two minutes",
+        "Three minutes",
+        "No warm-up"
+      ],
+      "correct_index": 0,
+      "explanation": "FIP Rule 2.11 gives players one minute after a suspension in the five-to-20-minute range."
+    },
+    {
+      "id": "padel-14",
+      "category_id": "padel",
+      "prompt": "A rally ball bounces in the opponents' court, then lodges in a hole in the metal fence. How is the point decided?",
+      "choices": [
+        "Replay because the ball is trapped",
+        "The opponents win because the ball struck the fence",
+        "The striker's pair wins immediately",
+        "The opponents may knock it free before it drops"
+      ],
+      "correct_index": 2,
+      "explanation": "Under FIP Rule 15, a legal bounce followed by the ball getting stuck in or passing through a hole in the mesh wins the point."
+    },
+    {
+      "id": "padel-15",
+      "category_id": "padel",
+      "prompt": "A scheduled change of balls is missed and noticed after the other pair has already started serving the next game. When is the error corrected?",
+      "choices": [
+        "Before the next point",
+        "Immediately after the current game, regardless of who serves",
+        "At the start of the next set",
+        "When the pair originally due to serve with new balls next serves"
+      ],
+      "correct_index": 3,
+      "explanation": "FIP Rule 17.1(d) ties the correction to the serving turn of the pair that should have received the fresh balls."
+    },
+    {
+      "id": "padel-16",
+      "category_id": "padel",
+      "prompt": "A pair accidentally interferes with an opponent's shot for the second time in the same match. The first incident was ruled a let. What does the umpire do this time?",
+      "choices": [
+        "Call another let and give a warning",
+        "Award the point to the opponents",
+        "Replay the point with only one serve",
+        "Award the game to the opponents"
+      ],
+      "correct_index": 1,
+      "explanation": "FIP Rule 11 calls for a let on the first involuntary interference and loss of the point on the second by the same pair."
+    },
+    {
+      "id": "padel-17",
+      "category_id": "padel",
+      "prompt": "Who introduced the Crystal Palace, the first detachable, transportable glass padel court, in 1989?",
+      "choices": [
+        "Jorge Galeotti",
+        "Julio Menditeguy",
+        "Enrique Corcuera",
+        "Alfonso of Hohenlohe"
+      ],
+      "correct_index": 0,
+      "explanation": "Galeotti was a coach from Mar del Plata. His portable design helped the sport expand internationally."
+    },
+    {
+      "id": "padel-18",
+      "category_id": "padel",
+      "prompt": "In which city did Spain and Argentina agree in 1997 to unify their padel rules and standardize the sport's name?",
+      "choices": [
+        "Madrid",
+        "Buenos Aires",
+        "Barcelona",
+        "Seville"
+      ],
+      "correct_index": 2,
+      "explanation": "The two countries reached the agreement in Barcelona. Argentina had previously used the spelling Paddle."
+    },
+    {
+      "id": "padel-19",
+      "category_id": "padel",
+      "prompt": "For a court authorized for out-of-court play, what is the FIP minimum unobstructed width of the outside safety area?",
+      "choices": [
+        "2 metres",
+        "2.5 metres",
+        "4 metres",
+        "3 metres"
+      ],
+      "correct_index": 3,
+      "explanation": "The FIP sets the minimum width at 3 metres and recommends 4 metres. The safety area also has minimum length and height requirements."
+    },
+    {
+      "id": "padel-20",
+      "category_id": "padel",
+      "prompt": "A serve clears the net cleanly and hits the receiver's partner's racket before any bounce. Who wins the point?",
+      "choices": [
+        "The receiving pair",
+        "The serving pair",
+        "Neither pair, and the serve is replayed",
+        "It depends on whether it was the first or second serve"
+      ],
+      "correct_index": 1,
+      "explanation": "FIP Rule 8.5 awards the point to the server when a clean serve hits either receiving player or their racket before the bounce."
+    },
+    {
       "id": "lol-1",
       "category_id": "lol",
       "prompt": "Which champion did Bin play when he scored the first pentakill in a Worlds final?",
@@ -277,122 +407,132 @@
     {
       "id": "mtg-1",
       "category_id": "mtg",
-      "prompt": "A 6/6 with deathtouch and trample is blocked by an undamaged, indestructible 4/4. What's the most damage it can assign to the defending player?",
+      "prompt": "Humility enters the battlefield, then Opalescence enters. With no other relevant effects, what is Humility's power and toughness, and does it have abilities?",
       "choices": [
-        "0",
-        "2",
-        "4",
-        "5"
+        "1/1 with no abilities",
+        "4/4 with its printed ability",
+        "4/4 with no abilities",
+        "It remains a noncreature enchantment"
       ],
-      "correct_index": 3
+      "correct_index": 2,
+      "explanation": "Opalescence animates Humility in layer 4. Humility removes abilities in layer 6, and the newer Opalescence effect sets its base power and toughness to 4/4 in layer 7b."
     },
     {
       "id": "mtg-2",
       "category_id": "mtg",
-      "prompt": "Your commander was cast once from the command zone and twice from your hand. What commander tax applies on its next cast from the command zone?",
+      "prompt": "Blood Moon is already on the battlefield when you play Urza's Saga. Under current rules, what happens as the Saga enters?",
       "choices": [
-        "{2}",
-        "{4}",
-        "{6}",
-        "{0}"
+        "It stays as a Mountain with zero lore counters",
+        "It enters with one lore counter and is sacrificed",
+        "It enters with one lore counter and makes colorless mana",
+        "It stays as a Mountain with one lore counter"
       ],
-      "correct_index": 0
+      "correct_index": 0,
+      "explanation": "Blood Moon removes the intrinsic ability that gives a Saga its first lore counter. A Saga with no chapter abilities no longer gets sacrificed for lacking chapters."
     },
     {
       "id": "mtg-3",
       "category_id": "mtg",
-      "prompt": "An effect copies an instant spell on the stack with X chosen as 4. What value of X does the copy use?",
+      "prompt": "An untapped Trinisphere is in play. You cast Treasure Cruise with seven cards available to delve. What's the minimum mana you must actually spend?",
       "choices": [
-        "0",
-        "1",
-        "4",
-        "A new value chosen by the copy's controller"
+        "{2}{U}",
+        "{1}{U}",
+        "{3}{U}",
+        "{U}"
       ],
-      "correct_index": 2
+      "correct_index": 3,
+      "explanation": "Trinisphere checks the total cost before you pay it. Treasure Cruise still costs {7}{U}, and delve lets you cover the seven generic mana by exiling seven cards."
     },
     {
       "id": "mtg-4",
       "category_id": "mtg",
-      "prompt": "A black 2/2 blocks a green 3/3. After blockers are declared, the 3/3 gains protection from black. Neither has trample or first strike. What happens in combat damage?",
+      "prompt": "Your opponent controls Rest in Peace and Dauthi Voidwalker. A Counterspell counters an instant you own and control. Who chooses whether your card is exiled with a void counter?",
       "choices": [
-        "The 3/3 becomes unblocked and hits the defending player",
-        "The 3/3 deals 3 to the blocker, and the blocker's damage is prevented",
-        "Both creatures deal damage as usual",
-        "Both creatures' damage is prevented"
+        "The controller of Counterspell",
+        "You, as controller of the countered spell",
+        "The opponent who controls both replacement effects",
+        "The player whose turn it is"
       ],
-      "correct_index": 1
+      "correct_index": 1,
+      "explanation": "You control the object both replacement effects would move. Apply Rest in Peace first to exile it without a counter, or Dauthi Voidwalker first to add one."
     },
     {
       "id": "mtg-5",
       "category_id": "mtg",
-      "prompt": "A creature has ward {2}. An opponent targets it with a spell that can't be countered and declines to pay. What happens?",
+      "prompt": "In response to Walking Ballista cast with X = 3, an opponent resolves Dress Down. With no other relevant effects, what happens when the Ballista resolves?",
       "choices": [
-        "The spell remains on the stack with its target unchanged",
-        "The spell is countered by ward",
-        "The spell loses its target but stays on the stack",
-        "The spell is returned to its owner's hand"
+        "It enters with three counters and survives",
+        "It enters with three counters, then dies",
+        "It enters with zero counters, then dies",
+        "It goes straight from the stack to the graveyard"
       ],
-      "correct_index": 0
+      "correct_index": 2,
+      "explanation": "The game checks how Ballista would look on the battlefield. Dress Down removes the ability that gives it counters as it enters, and it dies as a 0/0."
     },
     {
       "id": "mtg-6",
       "category_id": "mtg",
-      "prompt": "A Clone copies an opponent's legendary creature. Each player controls one of the two creatures with that name. What does the legend rule do?",
+      "prompt": "Your counterless Young Wolf gains persist from Cauldron of Souls and dies. You resolve persist before the original undying trigger. What happens with no further interaction?",
       "choices": [
-        "The Clone is put into its owner's graveyard",
-        "The active player chooses which creature to keep",
-        "Both creatures remain on the battlefield",
-        "Both creatures go to their owners' graveyards"
+        "It returns as a 0/0, dies again, then returns as a 2/2",
+        "It returns as a 0/0, dies again, and stays in the graveyard",
+        "It returns as a 1/1 after the two counters cancel",
+        "It returns directly as a 2/2 because undying takes precedence"
       ],
-      "correct_index": 2
+      "correct_index": 0,
+      "explanation": "Persist gives the 1/1 Wolf a −1/−1 counter. It dies again with no +1/+1 counter, so a fresh undying trigger returns it as a 2/2."
     },
     {
       "id": "mtg-7",
       "category_id": "mtg",
-      "prompt": "You control two triggered abilities that trigger simultaneously during your opponent's turn, and they control one. In what order are the triggers put onto the stack?",
+      "prompt": "Your library is empty. In response to your Thassa's Oracle trigger, an opponent removes the Oracle and reduces your devotion to blue to zero. What happens when the trigger resolves?",
       "choices": [
-        "Yours first in your chosen order, then theirs",
-        "Theirs first, then yours in your chosen order",
-        "Theirs first, then yours in the order they choose",
-        "All three in the order the active player chooses"
+        "You lose because the ability tries to draw a card",
+        "The trigger is removed from the stack with the Oracle",
+        "The trigger resolves without a win because devotion is zero",
+        "You win because zero devotion is equal to your library size"
       ],
-      "correct_index": 1
+      "correct_index": 3,
+      "explanation": "Devotion is checked on resolution. The win condition is met when devotion is at least the number of cards in the library, even if both numbers are zero."
     },
     {
       "id": "mtg-8",
       "category_id": "mtg",
-      "prompt": "A 3/3 has two +1/+1 counters. A later effect sets its base power and toughness to 1/1 until end of turn. What is its final power and toughness this turn?",
+      "prompt": "You control Hardened Scales and Doubling Season. A spell would put exactly two +1/+1 counters on a creature you control. Which final numbers of counters can that spell add?",
       "choices": [
-        "1/1",
-        "2/2",
-        "5/5",
-        "3/3"
+        "4 or 5",
+        "5 or 6",
+        "4 or 6",
+        "6 or 8"
       ],
-      "correct_index": 3
+      "correct_index": 1,
+      "explanation": "You choose the order of the replacements. Doubling first gives 2 × 2 + 1 = 5. Adding one first gives (2 + 1) × 2 = 6."
     },
     {
       "id": "mtg-9",
       "category_id": "mtg",
-      "prompt": "An artifact token dies and goes to the graveyard. Can a triggered ability that watches for artifacts going from the battlefield to the graveyard see it?",
+      "prompt": "You cast Slip Out the Back on your equipped creature token with one +1/+1 counter. What phases in during your next untap step?",
       "choices": [
-        "Yes, it triggers before the token ceases to exist",
-        "No, tokens vanish instead of entering the graveyard",
-        "Only if the trigger specifically mentions tokens",
-        "Only if the token was a copy of an artifact card"
+        "The same token with two counters and its Equipment still attached",
+        "The same token with two counters, with its Equipment unattached",
+        "The same token with one counter and its Equipment still attached",
+        "Only the Equipment, because the token ceased to exist"
       ],
-      "correct_index": 0
+      "correct_index": 0,
+      "explanation": "Slip Out the Back adds a counter before phasing. Phasing keeps the token and its counters in the same zone, and attached Equipment phases with it."
     },
     {
       "id": "mtg-10",
       "category_id": "mtg",
-      "prompt": "A 2/2 with lifelink takes lethal combat damage at the same time it deals 2 damage. When does its controller gain 2 life?",
+      "prompt": "In a two-player game, you Twincast your opponent's overloaded Cyclonic Rift. With no further responses, what does your copy return first?",
       "choices": [
-        "After the creature is put into the graveyard",
-        "When the lifelink trigger resolves",
-        "As part of dealing combat damage",
-        "At the end of the combat damage step"
+        "Every nonland permanent you control",
+        "One nonland permanent your opponent controls",
+        "Every nonland permanent your opponent controls",
+        "Every nonland permanent both players control"
       ],
-      "correct_index": 2
+      "correct_index": 2,
+      "explanation": "The copy inherits the overload choice, and you control the copy. It resolves first and returns every nonland permanent controlled by your opponent."
     },
     {
       "id": "lotr-1",

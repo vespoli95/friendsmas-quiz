@@ -526,7 +526,7 @@ mod tests {
         let view = engine.view();
         assert_eq!(view.phase, GamePhase::Board);
         assert_eq!(view.categories.len(), 2);
-        assert_eq!(view.board.len(), 20);
+        assert_eq!(view.board.len(), 30);
 
         let custom_pack = make_two_cat_pack();
         let mut custom_engine = GameEngine::new_lobby(&custom_pack);

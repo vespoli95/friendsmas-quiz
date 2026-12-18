@@ -8,7 +8,7 @@ A configurable, category-deck multiple-choice quiz game built for Friendsmas gam
 
 ## Features
 
-- **5 Built-in Category Decks (50 sample questions ready to play — 10 per category):**
+- **5 Built-in Category Decks (60 questions ready to play, including 20 for Padel):**
   - 🎾 **Padel**
   - ⚔️ **League of Legends**
   - 🧙 **Magic: The Gathering**
