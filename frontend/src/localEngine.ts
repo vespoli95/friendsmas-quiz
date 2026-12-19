@@ -212,7 +212,24 @@ class LocalQuizEngine {
       if (raw) {
         const parsed = JSON.parse(raw) as QuizPack;
         if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
-          return stripLegacyFields(parsed);
+          const pack = stripLegacyFields(parsed);
+          if (pack.subtitle === 'Five realms, four choices, one holiday champion') {
+            const defaults = cloneDefaultPack();
+            const history = defaults.categories.find((category) => category.id === 'history');
+            const questions = defaults.questions.filter((q) => q.category_id === 'history');
+            const savedIds = new Set(pack.categories.map((category) => category.id));
+            const questionIds = new Set(pack.questions.map((q) => q.id));
+            const hasOriginalDecks = ['padel', 'lol', 'mtg', 'lotr', 'friends-lore']
+              .every((id) => savedIds.has(id));
+            if (history && hasOriginalDecks && !savedIds.has(history.id) &&
+                questions.every((q) => !questionIds.has(q.id))) {
+              pack.categories.push(history);
+              pack.questions.push(...questions);
+              pack.subtitle = defaults.subtitle;
+              this.savePack(pack);
+            }
+          }
+          return pack;
         }
       }
     } catch {

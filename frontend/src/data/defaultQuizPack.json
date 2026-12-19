@@ -1,6 +1,6 @@
 {
   "title": "Friendsmas Trivia",
-  "subtitle": "Five realms, four choices, one holiday champion",
+  "subtitle": "Six realms, four choices, one holiday champion",
   "categories": [
     {
       "id": "padel",
@@ -31,6 +31,12 @@
       "name": "Friends Lore",
       "icon": "🎄",
       "tagline": "Inside jokes & Friendsmas legends (editable!)"
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "icon": "🌍",
+      "tagline": "World leaders, revolutions, and the events that redrew borders"
     }
   ],
   "questions": [
@@ -783,6 +789,198 @@
       ],
       "correct_index": 2,
       "explanation": "Tip: Swap these 4 choices in Question Studio with four real names from your friend group before party night!"
+    },
+    {
+      "id": "history-1",
+      "category_id": "history",
+      "prompt": "Which English monarch lost the throne when William of Orange landed in England during the Glorious Revolution?",
+      "choices": [
+        "Charles I",
+        "James II",
+        "Charles II",
+        "James I"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": "history-2",
+      "category_id": "history",
+      "prompt": "Which war ended in 1721 with Sweden ceding Estonia and Livonia to Peter the Great's Russia?",
+      "choices": [
+        "The Seven Years' War",
+        "The War of the Polish Succession",
+        "The Great Northern War",
+        "The Thirty Years' War"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": "history-3",
+      "category_id": "history",
+      "prompt": "Which European country moved its royal court to Rio de Janeiro to escape a French invasion during the Napoleonic Wars?",
+      "choices": [
+        "Portugal",
+        "Spain",
+        "The Netherlands",
+        "Denmark"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": "history-4",
+      "category_id": "history",
+      "prompt": "Which battle in 1813 forced Napoleon to retreat west of the Rhine before his first abdication?",
+      "choices": [
+        "Waterloo",
+        "Borodino",
+        "Wagram",
+        "Leipzig"
+      ],
+      "correct_index": 3
+    },
+    {
+      "id": "history-5",
+      "category_id": "history",
+      "prompt": "Which South American leader served as president of Gran Colombia, a republic that included present-day Colombia, Venezuela, Ecuador, and Panama?",
+      "choices": [
+        "José de San Martín",
+        "Simón Bolívar",
+        "Bernardo O'Higgins",
+        "Pedro I"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": "history-6",
+      "category_id": "history",
+      "prompt": "Which uprising prompted Britain to transfer control of India from the East India Company to the Crown in 1858?",
+      "choices": [
+        "The Indian Rebellion of 1857",
+        "The Indigo Revolt",
+        "The Boxer Rebellion",
+        "The Salt March"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": "history-7",
+      "category_id": "history",
+      "prompt": "Which event saw a Métis-led provisional government under Louis Riel negotiate the terms under which Manitoba entered Confederation?",
+      "choices": [
+        "The Rebellions of 1837–1838",
+        "The Charlottetown Conference",
+        "The North-West Resistance of 1885",
+        "The Red River Resistance of 1869–1870"
+      ],
+      "correct_index": 3
+    },
+    {
+      "id": "history-8",
+      "category_id": "history",
+      "prompt": "Which German state supplied both the first emperor and the first chancellor of the German Empire in 1871?",
+      "choices": [
+        "Bavaria",
+        "Saxony",
+        "Prussia",
+        "Württemberg"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": "history-9",
+      "category_id": "history",
+      "prompt": "During which war did Japan capture Port Arthur and defeat a Russian fleet at Tsushima?",
+      "choices": [
+        "The First Sino-Japanese War",
+        "The Russo-Japanese War",
+        "The Crimean War",
+        "The First World War"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": "history-10",
+      "category_id": "history",
+      "prompt": "Who became provisional president of the Republic of China in January 1912, shortly before the last Qing emperor abdicated?",
+      "choices": [
+        "Chiang Kai-shek",
+        "Yuan Shikai",
+        "Mao Zedong",
+        "Sun Yat-sen"
+      ],
+      "correct_index": 3
+    },
+    {
+      "id": "history-11",
+      "category_id": "history",
+      "prompt": "Which event brought down Tsar Nicholas II and left a provisional government sharing power with the Petrograd Soviet?",
+      "choices": [
+        "The February Revolution",
+        "The October Revolution",
+        "Bloody Sunday",
+        "The Kornilov Affair"
+      ],
+      "correct_index": 0
+    },
+    {
+      "id": "history-12",
+      "category_id": "history",
+      "prompt": "Which territory did Italy annex in 1936, forcing Emperor Haile Selassie into exile?",
+      "choices": [
+        "Albania",
+        "Eritrea",
+        "Ethiopia",
+        "Libya"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": "history-13",
+      "category_id": "history",
+      "prompt": "Which event began as a military uprising against Spain's elected Republican government and ended with Francisco Franco ruling the country?",
+      "choices": [
+        "The Spanish-American War",
+        "The First Carlist War",
+        "The Peninsular War",
+        "The Spanish Civil War"
+      ],
+      "correct_index": 3
+    },
+    {
+      "id": "history-14",
+      "category_id": "history",
+      "prompt": "At which Pacific battle in June 1942 did Japan lose four aircraft carriers that had taken part in the attack on Pearl Harbor?",
+      "choices": [
+        "Battle of the Coral Sea",
+        "Battle of Midway",
+        "Battle of the Philippine Sea",
+        "Battle of Leyte Gulf"
+      ],
+      "correct_index": 1
+    },
+    {
+      "id": "history-15",
+      "category_id": "history",
+      "prompt": "Which Egyptian leader was president during both the Suez Crisis of 1956 and the Six-Day War of 1967?",
+      "choices": [
+        "Muhammad Naguib",
+        "Anwar Sadat",
+        "Gamal Abdel Nasser",
+        "Hosni Mubarak"
+      ],
+      "correct_index": 2
+    },
+    {
+      "id": "history-16",
+      "category_id": "history",
+      "prompt": "When British India was partitioned in 1947, Jawaharlal Nehru became India's prime minister. Who became Pakistan's first governor-general?",
+      "choices": [
+        "Liaquat Ali Khan",
+        "Iskander Mirza",
+        "Muhammad Ali Jinnah",
+        "Ayub Khan"
+      ],
+      "correct_index": 2
     }
   ]
 }

@@ -8,11 +8,12 @@ A configurable, category-deck multiple-choice quiz game built for Friendsmas gam
 
 ## Features
 
-- **5 Built-in Category Decks (60 questions ready to play, including 20 for Padel):**
+- **6 Built-in Category Decks (76 questions ready to play, including 20 for Padel):**
   - 🎾 **Padel**
   - ⚔️ **League of Legends**
   - 🧙 **Magic: The Gathering**
   - 💍 **Lord of the Rings**
+  - 🌍 **History** (16 questions)
   - 🎄 **Friends Lore** (playable out of the box & one-click customizable for your friend group's inside jokes!)
 - **Category-Deck Card Draw & 4-Choice Gameplay:**
   - Pick any category deck on your turn to draw the next question immediately
